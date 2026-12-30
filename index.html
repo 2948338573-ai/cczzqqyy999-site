@@ -650,13 +650,74 @@
       .brand small{display:none}
     .nav a{padding:0 5px;font-size:13px}
   }
+
+  /* ---------- 总分结构：首页 + 子页面 ---------- */
+  [hidden]{display:none !important}
+  html.routing main,html.routing #detail-root{visibility:hidden}
+  .nav a.active{color:#ffffff;background:#0f766e;font-weight:600}
+  .sec-head h1{margin:8px 0 0;font-size:clamp(26px,4.6vw,36px);line-height:1.25;font-weight:800}
+  .exp-head h1{margin:0;font-size:clamp(20px,3.6vw,25px);line-height:1.35}
+  .page .cases{margin-top:26px}
+  .home-sec{padding:38px 0 6px}
+  .home-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+  .home-head h2{margin:0;font-size:clamp(22px,4vw,29px)}
+  .more-link{color:var(--cyan-soft);text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap;padding:8px 2px}
+  .more-link:hover{text-decoration:underline}
+  .entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+  .entry-card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;text-decoration:none}
+  .entry-card:hover{border-color:var(--line)}
+  .entry-visual{display:block;height:118px;background:#2c3b47;position:relative}
+  .entry-grid.compact .entry-visual{height:96px}
+  .entry-visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .entry-body{display:flex;flex-direction:column;gap:3px;padding:16px 18px 18px}
+  .entry-no{font-family:var(--mono);font-size:12px;color:var(--amber);font-weight:700;letter-spacing:.08em}
+  .entry-body strong{font-size:18px}
+  .entry-desc{color:var(--muted);font-size:14px}
+  .entry-go{margin-top:8px;color:var(--cyan-soft);font-weight:700;font-size:14.5px}
+  .ep-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+  .ep-mini{display:flex;flex-direction:column;gap:2px;background:#fffdf8;border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:16px 18px;text-decoration:none}
+  .ep-mini:hover{border-color:var(--line)}
+  .ep-mini .ep-no{color:var(--cyan-soft);font-family:var(--mono);font-weight:700;font-size:12.5px}
+  .ep-mini strong{font-size:17px}
+  .ep-mini span:last-child{color:var(--muted);font-size:13.5px;font-family:var(--mono)}
+  .next-ep{margin:14px 2px 0;color:var(--muted);font-size:14.5px}
+  .next-ep strong{color:var(--text)}
+  .home-price{margin-top:20px}
+  .home-price .price-row{padding:14px 20px}
+  .mini-case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+  .mini-case{display:flex;flex-direction:column;gap:10px;background:#fffdf8;border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:16px 18px;text-decoration:none;min-width:0}
+  .mini-case:hover{border-color:var(--line)}
+  .mini-case-title{font-weight:700;font-size:16px}
+  .mini-case-foot{display:flex;align-items:center;justify-content:space-between}
+  .mini-case-price{font-family:var(--mono);font-weight:700;color:var(--amber)}
+  .mini-case-price small{color:var(--faint);font-family:var(--sans);font-weight:500;font-size:12px}
+  .mini-case-arrow{color:var(--cyan-soft);font-weight:700;font-size:18px}
+  .about-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;background:#fffdf8;
+    border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 20px}
+  .about-strip p{margin:0;flex:1 1 280px;color:var(--muted);font-size:15px}
+  .about-strip p strong{color:var(--text)}
+  @media (max-width:640px){
+    .nav a{padding:0 10px}
+    .entry-grid,.ep-mini-grid{grid-template-columns:minmax(0,1fr)}
+    .entry-grid.compact .entry-visual{height:80px}
+    .entry-visual{height:96px}
+    .mini-case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .home-sec{padding:30px 0 4px}
+    .home-price .price-row{padding:12px 14px;grid-template-columns:minmax(0,1fr) auto auto}
+    .home-price .price-row p{display:none}
+    .home-price .price-actions{grid-column:auto}
+  }
 </style>
+<script>document.documentElement.className+=" routing";setTimeout(function(){document.documentElement.classList.remove("routing")},1600);</script>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="#top" aria-label="计算成像研究所">
+    <a class="brand" href="#/" aria-label="计算成像研究所">
       <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <circle cx="20" cy="20" r="17" stroke="#0f766e" stroke-width="1.6" opacity=".5"/>
         <circle cx="20" cy="20" r="11.5" stroke="#128277" stroke-width="1.4" opacity=".8"/>
@@ -666,17 +727,19 @@
       <span>计算成像研究所<small>COMPUTATIONAL IMAGING LAB</small></span>
     </a>
     <nav class="nav" aria-label="站内导航">
-      <a href="#lab">实验室</a>
-      <a href="#episodes">科普栏目</a>
-      <a href="#services">接单服务</a>
-      <a href="#cases">案例</a>
-      <a href="#about">关于</a>
+      <a href="#/" data-nav="home">首页</a>
+      <a href="#/lab" data-nav="lab">实验室</a>
+      <a href="#/episodes" data-nav="episodes">科普</a>
+      <a href="#/services" data-nav="services">服务</a>
+      <a href="#/cases" data-nav="cases">案例</a>
+      <a href="#/about" data-nav="about">关于</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
 
+  <div class="page" data-page="home">
   <!-- ================= HERO ================= -->
   <div class="hero">
     <div class="hero-grid" aria-hidden="true"></div>
@@ -702,8 +765,8 @@
         视频里讲过的原理，网页上都能亲手玩；一边接单：网站、脚本、PPT、仿真辅导、简历优化。
       </p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#lab">进入实验室 ↓</a>
-        <a class="btn btn-ghost" href="#services">看接单服务</a>
+        <a class="btn btn-primary" href="#/lab">进入实验室 →</a>
+        <a class="btn btn-ghost" href="#/cases">看案例</a>
       </div>
       <ul class="hero-chips">
         <li><b>60 秒</b> 一集讲清原理</li>
@@ -713,21 +776,125 @@
     </div>
   </div>
 
-  <!-- ================= LAB ================= -->
-  <section class="sec" id="lab">
+    <section class="home-sec">
+      <div class="wrap">
+        <div class="home-head"><h2>实验室</h2><a class="more-link" href="#/lab">全部实验 →</a></div>
+        <div class="entry-grid compact">
+          <a class="entry-card" href="#/lab/single">
+            <span class="entry-visual" aria-hidden="true">
+              <svg viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice">
+                <g fill="#5fb3a6"><rect x="150" y="18" width="21" height="21"/><rect x="192" y="18" width="21" height="21"/><rect x="171" y="39" width="21" height="21"/><rect x="213" y="39" width="21" height="21"/><rect x="150" y="60" width="21" height="21"/><rect x="192" y="60" width="21" height="21"/><rect x="171" y="81" width="21" height="21"/><rect x="213" y="81" width="21" height="21"/></g>
+                <rect x="150" y="18" width="84" height="84" fill="none" stroke="rgba(143,211,199,.55)"/>
+                <path d="M262 60h40M290 48l14 12-14 12" stroke="#e8a33d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="326" y="82" font-size="52" font-weight="700" fill="#e8f2ff">光</text>
+              </svg>
+            </span>
+            <span class="entry-body"><strong>单像素相机</strong><span class="entry-desc">一个像素拍照片，拖滑杆看图像被算回来。</span><span class="entry-go">玩演示 →</span></span>
+          </a>
+          <a class="entry-card" href="#/lab/lensless">
+            <span class="entry-visual" aria-hidden="true">
+              <svg viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice">
+                <defs><radialGradient id="homeblur" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#8fd3c7" stop-opacity=".85"/><stop offset="55%" stop-color="#2a8a7f" stop-opacity=".28"/><stop offset="100%" stop-color="#2a8a7f" stop-opacity="0"/></radialGradient></defs>
+                <circle cx="190" cy="60" r="52" fill="url(#homeblur)"/><circle cx="238" cy="38" r="34" fill="url(#homeblur)" opacity=".7"/><circle cx="154" cy="82" r="28" fill="url(#homeblur)" opacity=".55"/>
+                <path d="M300 60h40M328 48l14 12-14 12" stroke="#e8a33d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="364" y="82" font-size="52" font-weight="700" fill="#e8f2ff">影</text>
+              </svg>
+            </span>
+            <span class="entry-body"><strong>无透镜成像</strong><span class="entry-desc">没有镜头，模糊也能算回清晰。</span><span class="entry-go">玩演示 →</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-sec">
+      <div class="wrap">
+        <div class="home-head"><h2>科普精选</h2><a class="more-link" href="#/episodes">全部科普 →</a></div>
+        <div class="ep-mini-grid">
+          <a class="ep-mini" href="#/episodes"><span class="ep-no">EP.01</span><strong>没有镜头，也能拍照？</strong><span>无透镜成像 · y = h * x</span></a>
+          <a class="ep-mini" href="#/episodes"><span class="ep-no">EP.02</span><strong>1 个像素拍照片？</strong><span>单像素相机 · y = A x</span></a>
+        </div>
+        <p class="next-ep">下一集预告：<strong>相位丢了，图像还能找回来吗？</strong>（相位恢复，筹备中）</p>
+      </div>
+    </section>
+
+    <section class="home-sec">
+      <div class="wrap">
+        <div class="home-head"><h2>接单服务</h2><a class="more-link" href="#/services">流程与常见问题 →</a></div>
+        <div class="price-list home-price">
+          <div class="price-row"><div><h3>网站搭建</h3><p>个人主页 / 作品集 / 工具演示站，手机适配。</p></div><span class="amount">¥299 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/web">看案例</a></div></div>
+          <div class="price-row"><div><h3>Python 脚本定制</h3><p>数据处理、批量文件、自动化小工具。</p></div><span class="amount">¥99 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/python">看案例</a></div></div>
+          <div class="price-row"><div><h3>PPT 美化 / 路演</h3><p>版式重排、图表重绘、路演逻辑梳理。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/ppt">看案例</a></div></div>
+          <div class="price-row"><div><h3>MATLAB 仿真辅导</h3><p>信号处理、成像仿真讲解与调试。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/matlab">看案例</a></div></div>
+          <div class="price-row"><div><h3>简历优化</h3><p>结构重排、经历提炼、成果量化。</p></div><span class="amount">¥49 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/resume">看案例</a></div></div>
+        </div>
+        <p class="svc-note">都在闲鱼上架，先私信聊需求、确认报价再拍，平台担保。价格为起价。</p>
+      </div>
+    </section>
+
+    <section class="home-sec">
+      <div class="wrap">
+        <div class="home-head"><h2>案例</h2><a class="more-link" href="#/cases">全部案例 →</a></div>
+        <div class="mini-case-grid">
+          <a class="mini-case" href="#/case/web"><span class="mini-case-title">网站搭建</span><span class="mini-case-foot"><span class="mini-case-price">¥299 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
+          <a class="mini-case" href="#/case/ppt"><span class="mini-case-title">PPT 美化 / 路演</span><span class="mini-case-foot"><span class="mini-case-price">¥199 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
+          <a class="mini-case" href="#/case/matlab"><span class="mini-case-title">MATLAB 仿真</span><span class="mini-case-foot"><span class="mini-case-price">¥199 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
+          <a class="mini-case" href="#/case/python"><span class="mini-case-title">Python 脚本</span><span class="mini-case-foot"><span class="mini-case-price">¥99 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
+          <a class="mini-case" href="#/case/resume"><span class="mini-case-title">简历优化</span><span class="mini-case-foot"><span class="mini-case-price">¥49 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-sec">
+      <div class="wrap">
+        <div class="about-strip">
+          <p><strong>关于研究所：</strong>通信工程在读，方向计算成像——硬件少测一点，算法多算一点。</p>
+          <a class="more-link" href="#/about">了解更多 →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec page" data-page="lab" hidden>
     <div class="wrap">
+      <a class="back-link" href="#/">← 返回首页</a>
       <div class="sec-head">
         <div class="sec-tag">INTERACTIVE LAB</div>
-        <h2>单像素实验室</h2>
-        <p class="sec-desc">
-          两个能亲手玩的成像实验，数学都是现场算的，不是录像：
-          一个用单个像素「测」出图像，一个不用镜头、把模糊「算」回清晰。
-        </p>
+        <h1>实验室</h1>
+        <p class="sec-desc">两个能亲手玩的成像实验，数学都是现场算的，不是录像。选一个进去拖滑杆。</p>
       </div>
+      <div class="entry-grid">
+          <a class="entry-card" href="#/lab/single">
+            <span class="entry-visual" aria-hidden="true">
+              <svg viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice">
+                <g fill="#5fb3a6"><rect x="150" y="18" width="21" height="21"/><rect x="192" y="18" width="21" height="21"/><rect x="171" y="39" width="21" height="21"/><rect x="213" y="39" width="21" height="21"/><rect x="150" y="60" width="21" height="21"/><rect x="192" y="60" width="21" height="21"/><rect x="171" y="81" width="21" height="21"/><rect x="213" y="81" width="21" height="21"/></g>
+                <rect x="150" y="18" width="84" height="84" fill="none" stroke="rgba(143,211,199,.55)"/>
+                <path d="M262 60h40M290 48l14 12-14 12" stroke="#e8a33d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="326" y="82" font-size="52" font-weight="700" fill="#e8f2ff">光</text>
+              </svg>
+            </span>
+            <span class="entry-body"><span class="entry-no">实验 01</span><strong>单像素相机</strong><span class="entry-desc">一个像素、成千上万次测量，靠数学拼出整张图。</span><span class="entry-go">进入演示 →</span></span>
+          </a>
+          <a class="entry-card" href="#/lab/lensless">
+            <span class="entry-visual" aria-hidden="true">
+              <svg viewBox="0 0 480 120" preserveAspectRatio="xMidYMid slice">
+                <defs><radialGradient id="llblur" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#8fd3c7" stop-opacity=".85"/><stop offset="55%" stop-color="#2a8a7f" stop-opacity=".28"/><stop offset="100%" stop-color="#2a8a7f" stop-opacity="0"/></radialGradient></defs>
+                <circle cx="190" cy="60" r="52" fill="url(#llblur)"/><circle cx="238" cy="38" r="34" fill="url(#llblur)" opacity=".7"/><circle cx="154" cy="82" r="28" fill="url(#llblur)" opacity=".55"/>
+                <path d="M300 60h40M328 48l14 12-14 12" stroke="#e8a33d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="364" y="82" font-size="52" font-weight="700" fill="#e8f2ff">影</text>
+              </svg>
+            </span>
+            <span class="entry-body"><span class="entry-no">实验 02</span><strong>无透镜成像</strong><span class="entry-desc">没有镜头，只剩一团编码过的模糊，算法把它算回清晰。</span><span class="entry-go">进入演示 →</span></span>
+          </a>
+        </div>
+    </div>
+  </section>
 
-      <div class="exp-head">
+  <section class="sec page" data-page="lab-single" hidden>
+    <div class="wrap">
+      <a class="back-link" href="#/lab">← 返回实验室</a>
+<div class="exp-head">
         <span class="exp-no">实验 01</span>
-        <h3>单像素相机：一个像素拍照片</h3>
+        <h1>单像素相机：一个像素拍照片</h1>
         <p>把一张张黑白图案投到目标上，每次只记一个总光强，攒够了靠数学反解出整张图。</p>
       </div>
 
@@ -828,10 +995,15 @@
       <p class="lab-note">
 简化演示：真实 DMD 用正、负图案差分得到等效 ±1 测量；这里直接用 ±1 Hadamard 图案做逆变换重建。图案由疏到密投影，采样率越低，先丢的正是边缘和笔画。
       </p>
+    </div>
+  </section>
 
-      <div class="exp-head">
+  <section class="sec page" data-page="lab-lensless" hidden>
+    <div class="wrap">
+      <a class="back-link" href="#/lab">← 返回实验室</a>
+<div class="exp-head">
         <span class="exp-no">实验 02</span>
-        <h3>无透镜成像：模糊也能算回来</h3>
+        <h1>无透镜成像：模糊也能算回来</h1>
         <p>没有镜头，传感器只收到一团编码过的模糊光斑。只要知道这团模糊的「配方」（PSF），就能反解出原图。</p>
       </div>
 
@@ -913,16 +1085,16 @@
       <p class="lab-note">
 简化演示：真实系统用扩散片或编码掩模产生 PSF 并提前标定；这里 PSF 由程序散斑模拟，读数加了少量噪声，重建用频域维纳去卷积。
       </p>
-
     </div>
   </section>
 
   <!-- ================= EPISODES ================= -->
-  <section class="sec" id="episodes">
+  <section class="sec page" data-page="episodes" hidden>
     <div class="wrap">
+      <a class="back-link" href="#/">← 返回首页</a>
       <div class="sec-head">
         <div class="sec-tag">60-SECOND SERIES</div>
-        <h2>科普栏目</h2>
+        <h1>科普栏目</h1>
         <p class="sec-desc">抖音每期 60 秒，不出镜，靠动画把数学过程演给你看。</p>
       </div>
 
@@ -955,7 +1127,7 @@
           <div class="ep-formula">y = h * x<small>模糊不是乱糊，是被 PSF 有规律地摊开，知道规律就能反解。</small></div>
           <div class="ep-actions">
             <a class="btn btn-ghost" href="https://www.douyin.com/video/7724716335766211882" target="_blank" rel="noopener">去抖音看这一集 ↗</a>
-            <a class="btn btn-ghost" href="#lab-lensless">配套演示：无透镜实验室 ↑</a>
+            <a class="btn btn-ghost" href="#/lab/lensless">配套演示：无透镜实验室 →</a>
           </div>
         </article>
 
@@ -986,7 +1158,7 @@
           <p>一个探测器、成千上万次测量，靠数学拼出整张图。</p>
           <div class="ep-formula">y = A x<small>每张图案只换回一个数，攒够了就能反解整张图。</small></div>
           <div class="ep-actions">
-            <a class="btn btn-ghost" href="#lab-single">配套演示：单像素实验室 ↑</a>
+            <a class="btn btn-ghost" href="#/lab/single">配套演示：单像素实验室 →</a>
           </div>
         </article>
 
@@ -1028,11 +1200,12 @@
   </section>
 
   <!-- ================= SERVICES ================= -->
-  <section class="sec" id="services">
+  <section class="sec page" data-page="services" hidden>
     <div class="wrap">
+      <a class="back-link" href="#/">← 返回首页</a>
       <div class="sec-head">
         <div class="sec-tag">SERVICES</div>
-        <h2>接单服务</h2>
+        <h1>接单服务</h1>
         <p class="sec-desc">都在闲鱼上架，先私信聊需求、确认报价再拍，平台担保。价格为起价，具体按需求复杂度定。</p>
       </div>
 
@@ -1074,11 +1247,32 @@
         <span class="p-step">交付</span>
       </div>
 
+      <div class="faq">
+        <details>
+          <summary>怎么报价？</summary>
+          <p>先在闲鱼私信说清需求：做什么、页数或功能大概多少、截止时间。信息越具体，报价越准；确认价格后再拍，不拍不做、拍了按约定的来。</p>
+        </details>
+        <details>
+          <summary>需要我提供什么？</summary>
+          <p>原始文件和素材：比如 PPT 的原稿与数据、脚本要处理的数据样本、网站的文案与图片，有参考样式也可以一起发。缺什么我会提前列清单，不会做到一半才找你要。</p>
+        </details>
+        <details>
+          <summary>能加急吗？</summary>
+          <p>先私信确认档期。能接的加急会明说时间和价格，接不了也会直接告诉你，不会先收钱再拖。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec page" data-page="cases" hidden>
+    <div class="wrap">
+      <a class="back-link" href="#/">← 返回首页</a>
       <!-- ================= CASES ================= -->
       <div class="cases" id="cases">
         <div class="sec-head">
           <div class="sec-tag">SHOWCASE</div>
-          <h2>案例展示</h2>
+          <h1>案例展示</h1>
           <p class="sec-desc">均为我自制的演示样例，展示交付长什么样；真实客户案例经同意后陆续补充。点进详情看做法与成果，交易走闲鱼担保。</p>
         </div>
 
@@ -1164,7 +1358,7 @@
                   </div>
                 </div>
                 <div style="text-align:center">
-                  <a class="try-lab" href="#lab">亲手试：上方实验室演示 ↑</a>
+                  <a class="try-lab" href="#/lab">亲手试：实验室演示 →</a>
                 </div>
               </div>
             </div>
@@ -1252,30 +1446,16 @@
         </div>
       </div>
 
-      <div class="faq">
-        <details>
-          <summary>怎么报价？</summary>
-          <p>先在闲鱼私信说清需求：做什么、页数或功能大概多少、截止时间。信息越具体，报价越准；确认价格后再拍，不拍不做、拍了按约定的来。</p>
-        </details>
-        <details>
-          <summary>需要我提供什么？</summary>
-          <p>原始文件和素材：比如 PPT 的原稿与数据、脚本要处理的数据样本、网站的文案与图片，有参考样式也可以一起发。缺什么我会提前列清单，不会做到一半才找你要。</p>
-        </details>
-        <details>
-          <summary>能加急吗？</summary>
-          <p>先私信确认档期。能接的加急会明说时间和价格，接不了也会直接告诉你，不会先收钱再拖。</p>
-        </details>
-      </div>
-
     </div>
   </section>
 
   <!-- ================= ABOUT / RESEARCH ================= -->
-  <section class="sec" id="about">
+  <section class="sec page" data-page="about" hidden>
     <div class="wrap">
+      <a class="back-link" href="#/">← 返回首页</a>
       <div class="sec-head" id="research" style="scroll-margin-top:76px">
         <div class="sec-tag">ABOUT &amp; RESEARCH</div>
-        <h2>关于研究所</h2>
+        <h1>关于研究所</h1>
         <p class="sec-desc">
           我是<strong>通信工程在读</strong>，方向是<strong>计算成像</strong>。科普栏目不出镜，AI 配音 + 真动画；
           一句话概括研究：<strong>硬件少测一点，算法多算一点</strong>。
@@ -1318,7 +1498,7 @@
   <!-- ============ DETAIL: WEB ============ -->
   <article class="detail" id="detail-web" hidden>
     <div class="wrap">
-      <a class="back-link" href="#cases">← 返回案例列表</a>
+      <a class="back-link" href="#/cases">← 返回案例列表</a>
       <div class="d-hero">
         <div class="mock-rings" aria-hidden="true"></div>
         <span class="case-tag">演示样例</span>
@@ -1414,7 +1594,7 @@
   <!-- ============ DETAIL: PPT ============ -->
   <article class="detail" id="detail-ppt" hidden>
     <div class="wrap">
-      <a class="back-link" href="#cases">← 返回案例列表</a>
+      <a class="back-link" href="#/cases">← 返回案例列表</a>
       <div class="d-hero">
         <div class="mock-rings" aria-hidden="true"></div>
         <span class="case-tag">演示样例 · 虚构题目</span>
@@ -1545,7 +1725,7 @@
   <!-- ============ DETAIL: MATLAB ============ -->
   <article class="detail" id="detail-matlab" hidden>
     <div class="wrap">
-      <a class="back-link" href="#cases">← 返回案例列表</a>
+      <a class="back-link" href="#/cases">← 返回案例列表</a>
       <div class="d-hero">
         <div class="mock-rings" aria-hidden="true"></div>
         <span class="case-tag">演示样例</span>
@@ -1608,7 +1788,7 @@
 <span class="kw">compare</span>([0.05 0.10 0.25 1.00]);                 <span class="cm">% 四档对比出图</span></pre>
           </div>
           <div style="text-align:center;margin-top:18px">
-            <a class="try-lab" href="#lab">亲手试：回主页实验室拖滑杆 ↑</a>
+            <a class="try-lab" href="#/lab/single">亲手试：去单像素实验室拖滑杆 →</a>
           </div>
         </div>
       </div>
@@ -1653,7 +1833,7 @@
   <!-- ============ DETAIL: PYTHON ============ -->
   <article class="detail" id="detail-python" hidden>
     <div class="wrap">
-      <a class="back-link" href="#cases">← 返回案例列表</a>
+      <a class="back-link" href="#/cases">← 返回案例列表</a>
       <div class="d-hero">
         <div class="mock-rings" aria-hidden="true"></div>
         <span class="case-tag">演示样例 · 样例数据</span>
@@ -1764,7 +1944,7 @@
   <!-- ============ DETAIL: RESUME ============ -->
   <article class="detail" id="detail-resume" hidden>
     <div class="wrap">
-      <a class="back-link" href="#cases">← 返回案例列表</a>
+      <a class="back-link" href="#/cases">← 返回案例列表</a>
       <div class="d-hero">
         <div class="mock-rings" aria-hidden="true"></div>
         <span class="case-tag">演示样例 · 虚构人物</span>
@@ -2107,6 +2287,16 @@
 
   setK(0.10 * TOTAL);
   setPlayUI();
+  window.__singleLab = {
+    redraw: function(){
+      paint(cvTarget, function(i){
+        var t = clamp01(target[i]);
+        return [44 + 199*t, 59 + 187*t, 71 + 173*t];
+      });
+      render();
+    },
+    stop: stopPlay
+  };
 })();
 </script>
 
@@ -2335,6 +2525,7 @@
   blurSlider.addEventListener("input", render);
   regSlider.addEventListener("input", render);
   render();
+  window.__lenslessLab = { redraw: render };
 })();
 </script>
 
@@ -2383,36 +2574,98 @@
 <script>
 (function(){
   "use strict";
-  /* ---------- case detail router: #/case/<slug> ---------- */
-  var slugs = ["web", "ppt", "matlab", "python", "resume"];
-  var main = document.querySelector("main");
+  /* ---------- 总分路由：#/ 首页，#/lab 等子页面，#/case/<slug> 案例详情 ---------- */
+  var caseSlugs = ["web", "ppt", "matlab", "python", "resume"];
+  var pages = document.querySelectorAll(".page[data-page]");
   var root = document.getElementById("detail-root");
+  var navLinks = document.querySelectorAll(".nav a[data-nav]");
+  var titles = {
+    "home": "计算成像研究所｜没有镜头，也能拍照",
+    "lab": "实验室｜计算成像研究所",
+    "lab-single": "单像素相机演示｜计算成像研究所",
+    "lab-lensless": "无透镜成像演示｜计算成像研究所",
+    "episodes": "科普栏目｜计算成像研究所",
+    "services": "接单服务｜计算成像研究所",
+    "cases": "案例展示｜计算成像研究所",
+    "about": "关于研究所｜计算成像研究所",
+    "case-web": "网站搭建案例｜计算成像研究所",
+    "case-ppt": "PPT 美化 / 路演案例｜计算成像研究所",
+    "case-matlab": "MATLAB 仿真案例｜计算成像研究所",
+    "case-python": "Python 脚本案例｜计算成像研究所",
+    "case-resume": "简历优化案例｜计算成像研究所"
+  };
+  var legacy = {
+    "#lab": "#/lab",
+    "#lab-single": "#/lab/single",
+    "#lab-lensless": "#/lab/lensless",
+    "#episodes": "#/episodes",
+    "#services": "#/services",
+    "#cases": "#/cases",
+    "#about": "#/about",
+    "#research": "#/about"
+  };
+  var routes = {
+    "#/lab": "lab",
+    "#/lab/single": "lab-single",
+    "#/lab/lensless": "lab-lensless",
+    "#/episodes": "episodes",
+    "#/services": "services",
+    "#/cases": "cases",
+    "#/about": "about"
+  };
   var current = null;
 
-  function route(){
-    var m = /^#\/case\/(web|ppt|matlab|python|resume)$/.exec(location.hash || "");
-    if (m){
-      var slug = m[1];
-      if (current !== slug){
-        for (var i = 0; i < slugs.length; i++){
-          document.getElementById("detail-" + slugs[i]).hidden = slugs[i] !== slug;
-        }
-        main.hidden = true;
-        root.hidden = false;
-        current = slug;
-      }
-      window.scrollTo({top:0,left:0,behavior:'instant'});
-    } else if (current !== null){
-      root.hidden = true;
-      main.hidden = false;
-      current = null;
-      /* let the browser land on the anchor (#cases, #lab, ...) after unhiding */
-      var id = (location.hash || "").slice(1);
-      if (id){
-        var el = document.getElementById(id);
-        if (el) requestAnimationFrame(function(){ el.scrollIntoView(); });
-      }
+  function parse(hash){
+    if (!hash || hash === "#" || hash === "#/" || hash === "#top") return {page:"home", nav:"home"};
+    if (legacy[hash]) return {redirect: legacy[hash]};
+    var m = /^#case-(web|ppt|matlab|python|resume)$/.exec(hash);
+    if (m) return {redirect: "#/case/" + m[1]};
+    m = /^#\/case\/(web|ppt|matlab|python|resume)$/.exec(hash);
+    if (m) return {page:"case-" + m[1], nav:"cases", detail:m[1]};
+    if (routes[hash]){
+      var p = routes[hash];
+      return {page:p, nav:(p.indexOf("lab") === 0 ? "lab" : p)};
     }
+    return {page:"home", nav:"home"};
+  }
+
+  function route(){
+    var r = parse(location.hash || "");
+    if (r.redirect){
+      history.replaceState(null, "", r.redirect);
+      r = parse(r.redirect);
+    }
+    if (current === "lab-single" && r.page !== "lab-single" && window.__singleLab){
+      window.__singleLab.stop();
+    }
+    for (var i = 0; i < pages.length; i++){
+      pages[i].hidden = pages[i].getAttribute("data-page") !== r.page;
+    }
+    if (r.detail){
+      for (var j = 0; j < caseSlugs.length; j++){
+        document.getElementById("detail-" + caseSlugs[j]).hidden = caseSlugs[j] !== r.detail;
+      }
+      root.hidden = false;
+    } else {
+      root.hidden = true;
+    }
+    for (var k = 0; k < navLinks.length; k++){
+      var on = navLinks[k].getAttribute("data-nav") === r.nav;
+      navLinks[k].classList.toggle("active", on);
+      if (on) navLinks[k].setAttribute("aria-current", "page");
+      else navLinks[k].removeAttribute("aria-current");
+    }
+    document.title = titles[r.page] || titles.home;
+    var changed = current !== r.page;
+    current = r.page;
+    if (changed) window.scrollTo({top:0, left:0, behavior:"instant"});
+    if (r.page === "lab-single" && window.__singleLab){
+      requestAnimationFrame(function(){ window.__singleLab.redraw(); });
+    }
+    if (r.page === "lab-lensless" && window.__lenslessLab){
+      requestAnimationFrame(function(){ window.__lenslessLab.redraw(); });
+    }
+    document.documentElement.classList.remove("routing");
   }
   window.addEventListener("hashchange", route);
   route();
