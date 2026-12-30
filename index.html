@@ -766,7 +766,10 @@
   .ep-mini:hover{border-color:var(--line)}
   .ep-mini .ep-no{color:var(--cyan-soft);font-family:var(--mono);font-weight:700;font-size:12.5px}
   .ep-mini strong{font-size:17px}
-  .ep-mini span:last-child{color:var(--muted);font-size:13.5px;font-family:var(--mono)}
+  .ep-mini span:last-child,.ep-mini-desc{color:var(--muted);font-size:13.5px;font-family:var(--mono)}
+  .ep-mini-main{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit}
+  .ep-mini-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--sans)}
+  .ep-mini-douyin{min-height:34px;padding:0 14px;font-size:13.5px;white-space:nowrap}
   .next-ep{margin:14px 2px 0;color:var(--muted);font-size:14.5px}
   .next-ep strong{color:var(--text)}
   .home-price{margin-top:20px}
@@ -895,7 +898,7 @@
         <div class="home-head"><h2>科普精选</h2><a class="more-link" href="#/episodes">全部科普 →</a></div>
         <div class="ep-mini-grid">
           <a class="ep-mini" href="#/episodes"><span class="ep-no">EP.01</span><strong>没有镜头，也能拍照？</strong><span>无透镜成像 · y = h * x</span></a>
-          <a class="ep-mini" href="#/episodes"><span class="ep-no">EP.02</span><strong>1 个像素拍照片？</strong><span>单像素相机 · y = A x</span></a>
+          <div class="ep-mini"><a class="ep-mini-main" href="#/episodes"><span class="ep-no">EP.02</span><strong>1 个像素拍照片？</strong></a><span class="ep-mini-foot"><span class="ep-mini-desc">单像素相机 · y = A x</span><a class="btn btn-ghost ep-mini-douyin" href="https://www.douyin.com/video/7724747847588990223" target="_blank" rel="noopener">去抖音看这一集 ↗</a></span></div>
         </div>
         <p class="next-ep">下一集预告：<strong>相位丢了，图像还能找回来吗？</strong>（相位恢复，筹备中）</p>
       </div>
@@ -1246,6 +1249,7 @@
           <p>一个探测器、成千上万次测量，靠数学拼出整张图。</p>
           <div class="ep-formula">y = A x<small>每张图案只换回一个数，攒够了就能反解整张图。</small></div>
           <div class="ep-actions">
+            <a class="btn btn-ghost" href="https://www.douyin.com/video/7724747847588990223" target="_blank" rel="noopener">去抖音看这一集 ↗</a>
             <a class="btn btn-ghost" href="#/lab/single">配套演示：单像素实验室 →</a>
           </div>
         </article>
