@@ -1,151 +1,1392 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>六级单词本</title>
-    <link rel="stylesheet" href="./src/styles.css" />
-  </head>
-  <body>
-    <div class="app-shell">
-      <aside class="sidebar" aria-label="学习概览">
-        <div class="brand">
-          <div class="brand-mark">C6</div>
-          <div>
-            <p class="eyebrow">本地六级词库</p>
-            <h1>六级单词本</h1>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>计算成像研究所｜没有镜头，也能拍照</title>
+<meta name="description" content="通信工程在读的计算成像个人站：每期 60 秒讲清一个成像黑科技，单像素相机与无透镜成像两个互动演示可亲手玩；另接网站搭建、Python 脚本、PPT 美化、MATLAB 仿真辅导与简历优化。" />
+<link rel="canonical" href="https://cczzqqyy999.me/" />
+<meta property="og:title" content="计算成像研究所｜没有镜头，也能拍照" />
+<meta property="og:description" content="通信工程在读的计算成像个人站：每期 60 秒讲清一个成像黑科技，单像素相机与无透镜成像两个互动演示可亲手玩；另接网站搭建、Python 脚本、PPT 美化、MATLAB 仿真辅导与简历优化。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cczzqqyy999.me/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a16'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%2322d3ee' stroke-opacity='.55' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%2367e8f9' stroke-opacity='.85' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7.5' fill='%23fbbf24'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#050a16;
+    --bg2:#081226;
+    --panel:#0a152c;
+    --panel2:#0d1a36;
+    --line:rgba(103,232,249,.16);
+    --line-soft:rgba(147,167,196,.16);
+    --text:#e8f2ff;
+    --muted:#9db1cf;
+    --faint:#6d82a3;
+    --cyan:#22d3ee;
+    --cyan-soft:#67e8f9;
+    --amber:#fbbf24;
+    --radius:18px;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+    line-height:1.65;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  section{scroll-margin-top:76px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(5,10,22,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topbar-in{display:flex;align-items:center;gap:14px;min-height:56px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+  .brand svg{flex:none}
+  .brand small{display:block;font-size:10px;font-weight:500;color:var(--faint);letter-spacing:.18em;line-height:1.2}
+  .nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{
+    display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;
+    color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap;
+  }
+  .nav a:hover{color:var(--cyan-soft);background:rgba(34,211,238,.08)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:64px 0 56px}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(560px 380px at 82% 18%,rgba(34,211,238,.16),transparent 65%),
+      radial-gradient(420px 320px at 8% 90%,rgba(251,191,36,.07),transparent 65%),
+      radial-gradient(900px 520px at 50% -10%,rgba(37,99,235,.14),transparent 70%);
+  }
+  .hero-grid{
+    position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(103,232,249,.16) 1px,transparent 1.4px);
+    background-size:26px 26px;
+    -webkit-mask-image:radial-gradient(720px 460px at 78% 30%,#000 0%,transparent 72%);
+            mask-image:radial-gradient(720px 460px at 78% 30%,#000 0%,transparent 72%);
+  }
+  .rings{position:absolute;right:-140px;top:-90px;width:520px;height:520px;pointer-events:none;opacity:.85}
+  .rings .spin{transform-origin:50% 50%;animation:spin 90s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.rings .spin{animation:none}html{scroll-behavior:auto}}
+  .hero-in{position:relative}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cyan-soft);
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(34,211,238,.06);
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+  h1{
+    margin:22px 0 0;font-size:clamp(38px,7.2vw,68px);line-height:1.14;font-weight:800;letter-spacing:.01em;
+  }
+  h1 .glow{color:var(--cyan-soft);text-shadow:0 0 26px rgba(34,211,238,.45)}
+  .hero-sub{margin:18px 0 0;max-width:640px;font-size:clamp(15px,2.4vw,17.5px);color:var(--muted)}
+  .hero-sub strong{color:var(--text);font-weight:600}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+    padding:0 24px;border-radius:999px;font-size:15.5px;font-weight:600;text-decoration:none;
+    border:1px solid transparent;cursor:pointer;font-family:inherit;
+    transition:transform .15s ease,background .15s ease,border-color .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:linear-gradient(135deg,#0ea5c9,#22d3ee);color:#03222e;box-shadow:0 8px 28px rgba(34,211,238,.28)}
+  .btn-primary:hover{background:linear-gradient(135deg,#22d3ee,#67e8f9)}
+  .btn-ghost{background:rgba(13,26,54,.6);color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{border-color:rgba(103,232,249,.45);color:var(--cyan-soft)}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+  .hero-chips li{
+    font-size:13px;color:var(--muted);border:1px solid var(--line-soft);
+    border-radius:999px;padding:5px 13px;background:rgba(10,21,44,.55);
+  }
+  .hero-chips b{color:var(--cyan-soft);font-weight:600}
+
+  /* ---------- sections ---------- */
+  .sec{padding:52px 0 8px}
+  .sec-head{max-width:680px}
+  .sec-tag{font-size:12.5px;letter-spacing:.22em;color:var(--cyan);font-weight:600}
+  h2{margin:8px 0 0;font-size:clamp(26px,4.6vw,36px);line-height:1.25;font-weight:800}
+  .sec-desc{margin:12px 0 0;color:var(--muted);font-size:15.5px}
+
+  /* ---------- lab ---------- */
+  .lab-panel{
+    margin-top:28px;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:22px;padding:22px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(103,232,249,.08);
+  }
+  .lab-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+  .lab-title{font-weight:700;font-size:15px}
+  .lab-title span{color:var(--faint);font-weight:500;font-size:13px;margin-left:8px}
+  .formula{
+    margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:15px;color:var(--muted);
+    border:1px dashed rgba(103,232,249,.35);border-radius:12px;padding:8px 14px;background:rgba(5,10,22,.45);
+  }
+  .formula .eq{font-size:19px;color:var(--text);font-weight:700;letter-spacing:.04em}
+  .formula .eq i{font-style:normal;color:var(--cyan-soft)}
+  .formula .eq b{color:var(--amber);font-weight:700}
+  .formula small{font-family:var(--sans);font-size:12px;color:var(--faint)}
+
+  .stage{
+    display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1.25fr);
+    align-items:start;gap:6px;margin-top:22px;
+  }
+  .cell{text-align:center;min-width:0}
+  .cell .frame{
+    border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:#04070f;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);
+  }
+  .cell canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated}
+  .cell.recon .frame{border-color:rgba(251,191,36,.4);box-shadow:0 0 0 1px rgba(251,191,36,.12),0 0 34px rgba(251,191,36,.08)}
+  .cell-label{margin-top:10px;font-size:13.5px;font-weight:600}
+  .cell-sub{font-size:12px;color:var(--faint);font-family:var(--mono);min-height:18px}
+  .cell-sub .yval{color:var(--amber)}
+  .arrow{align-self:center;text-align:center;color:var(--cyan);font-size:19px;padding-bottom:44px}
+  .recon-caption{font-size:12.5px;color:var(--amber);min-height:20px;margin-top:2px}
+
+  .strip-wrap{margin-top:20px}
+  .strip-label{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--faint);margin-bottom:6px}
+  .strip-label b{color:var(--muted);font-weight:600}
+  #strip{display:block;width:100%;height:56px;background:rgba(4,7,15,.7);border:1px solid var(--line-soft);border-radius:12px}
+
+  .controls{margin-top:22px}
+  .stats{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline}
+  .stat .num{font-family:var(--mono);font-size:clamp(24px,5vw,32px);font-weight:700;color:var(--cyan-soft);line-height:1.1}
+  .stat.amber .num{color:var(--amber)}
+  .stat .lab{font-size:12.5px;color:var(--faint)}
+  .slider-row{display:flex;align-items:center;gap:14px;margin-top:14px}
+  .slider-row .end{font-family:var(--mono);font-size:12.5px;color:var(--faint);flex:none}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:transparent;cursor:pointer;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{
+    height:8px;border-radius:999px;
+    background:linear-gradient(90deg,var(--cyan) var(--fill,10%),rgba(147,167,196,.22) var(--fill,10%));
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;
+    background:#eafcff;border:3px solid var(--cyan);box-shadow:0 2px 14px rgba(34,211,238,.55);
+  }
+  input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:rgba(147,167,196,.22)}
+  input[type=range]::-moz-range-progress{height:8px;border-radius:999px;background:var(--cyan)}
+  input[type=range]::-moz-range-thumb{
+    width:24px;height:24px;border-radius:50%;background:#eafcff;border:3px solid var(--cyan);
+    box-shadow:0 2px 14px rgba(34,211,238,.55);
+  }
+  .control-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;align-items:center}
+  .btn-play{
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;
+    background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#2a1a02;border:none;cursor:pointer;
+    font-family:inherit;font-size:15.5px;font-weight:700;box-shadow:0 8px 26px rgba(251,191,36,.25);
+  }
+  .btn-play:active{transform:scale(.98)}
+  .chip{
+    min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(10,21,44,.6);color:var(--muted);font-family:var(--mono);font-size:13.5px;cursor:pointer;
+  }
+  .chip:hover{color:var(--cyan-soft);border-color:rgba(103,232,249,.5)}
+  .hint{font-size:13px;color:var(--faint)}
+
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+  .step{background:rgba(10,21,44,.55);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px}
+  .step .no{
+    display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+    background:rgba(34,211,238,.12);color:var(--cyan-soft);font-family:var(--mono);font-weight:700;font-size:14px;
+    border:1px solid var(--line);
+  }
+  .step h3{margin:12px 0 6px;font-size:16px}
+  .step p{margin:0;font-size:14px;color:var(--muted)}
+  .lab-note{margin:18px 2px 0;font-size:13px;color:var(--faint)}
+
+  /* ---------- episodes ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;
+  }
+  .card:hover{border-color:var(--line)}
+  .ep-visual{height:104px;border-radius:12px;margin-bottom:18px;position:relative;overflow:hidden;background:#04070f;border:1px solid var(--line-soft)}
+  .ep-visual svg{position:absolute;inset:0;width:100%;height:100%}
+  .ep-meta{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--faint)}
+  .ep-meta .ep-no{color:var(--cyan-soft);font-family:var(--mono);font-weight:700}
+  .ep-meta .tag{border:1px solid var(--line-soft);border-radius:999px;padding:2px 10px}
+  .card h3{margin:10px 0 8px;font-size:20px;line-height:1.35}
+  .card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+  .card .btn{align-self:flex-start;margin-top:18px;min-height:46px;padding:0 20px;font-size:14.5px}
+
+  /* ---------- services ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .svc{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;
+  }
+  .svc:hover{border-color:var(--line)}
+  .svc .icon{
+    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:rgba(34,211,238,.1);border:1px solid var(--line);color:var(--cyan-soft);
+  }
+  .svc h3{margin:14px 0 6px;font-size:17.5px}
+  .svc p{margin:0;color:var(--muted);font-size:14px;flex:1}
+  .svc .fit{margin-top:10px;font-size:13px;color:var(--faint)}
+  .svc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+  .price{font-family:var(--mono);font-size:21px;font-weight:700;color:var(--amber)}
+  .price small{font-size:12.5px;color:var(--faint);font-family:var(--sans);font-weight:500}
+  .svc-link{
+    display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
+    border:1px solid var(--line);color:var(--cyan-soft);text-decoration:none;font-size:14px;font-weight:600;
+    background:rgba(34,211,238,.06);white-space:nowrap;
+  }
+  .svc-link:hover{background:rgba(34,211,238,.14)}
+  .process{
+    margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    background:rgba(10,21,44,.55);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 20px;
+  }
+  .process .p-title{font-weight:700;margin-right:6px}
+  .process .p-step{
+    font-size:13.5px;color:var(--muted);border:1px solid var(--line-soft);border-radius:999px;padding:6px 14px;
+    background:rgba(5,10,22,.5);
+  }
+  .process .p-arrow{color:var(--cyan);font-size:13px}
+
+
+  /* ---------- experiment subheads / lensless ---------- */
+  .exp-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-top:36px}
+  .exp-head .exp-no{font-family:var(--mono);color:var(--amber);font-weight:700;font-size:14px}
+  .exp-head h3{margin:0;font-size:clamp(20px,3.6vw,25px)}
+  .exp-head p{margin:0;color:var(--muted);font-size:14.5px;flex:1 1 280px}
+  .lab-panel{scroll-margin-top:76px}
+  .ctl-row{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;align-items:center;gap:12px;margin-top:6px}
+  .ctl-row label{font-size:14px;font-weight:600}
+  .ctl-row label small{display:block;font-weight:500;color:var(--faint);font-size:11.5px}
+  .ctl-val{font-family:var(--mono);font-size:13px;color:var(--cyan-soft);text-align:right;white-space:nowrap}
+  .psf-box{display:flex;align-items:center;gap:12px}
+  .psf-box canvas{width:56px;height:56px;border:1px solid var(--line-soft);border-radius:10px;background:#04070f;image-rendering:pixelated}
+  .psf-box .psf-lab{font-size:12.5px;color:var(--faint);max-width:150px;line-height:1.5}
+  .psf-box .psf-lab b{color:var(--muted)}
+
+  /* ---------- episode extras ---------- */
+  .ep-formula{
+    margin-top:14px;font-family:var(--mono);font-size:13.5px;color:var(--cyan-soft);
+    border:1px dashed rgba(103,232,249,.35);border-radius:10px;padding:8px 12px;background:rgba(5,10,22,.45);
+  }
+  .ep-formula small{display:block;font-family:var(--sans);color:var(--faint);font-size:12px;margin-top:2px}
+  .ep-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .ep-actions .btn{margin-top:0}
+  .card.next{border-style:dashed;border-color:rgba(251,191,36,.4)}
+  .soon{
+    display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;
+    border:1px dashed rgba(251,191,36,.5);color:var(--amber);font-size:14.5px;font-weight:600;
+  }
+
+  /* ---------- research / faq / about ---------- */
+  .dir-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .dir{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:22px;
+  }
+  .dir .dir-tag{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.08em}
+  .dir h3{margin:8px 0 8px;font-size:18px}
+  .dir p{margin:0;color:var(--muted);font-size:14.5px}
+  .svc .deliver{margin-top:6px;font-size:13px;color:var(--muted)}
+  .svc .deliver b{color:var(--cyan-soft);font-weight:600}
+  .faq{margin-top:22px;display:grid;gap:10px}
+  .faq details{
+    background:rgba(10,21,44,.55);border:1px solid var(--line-soft);border-radius:var(--radius);padding:4px 20px;
+  }
+  .faq summary{
+    cursor:pointer;font-weight:700;font-size:15.5px;padding:14px 0;list-style:none;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--cyan);font-size:20px;font-weight:500;flex:none}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
+  .about-panel{
+    margin-top:28px;border:1px solid var(--line);border-radius:22px;padding:26px;
+    background:
+      radial-gradient(460px 240px at 94% 0%,rgba(34,211,238,.13),transparent 65%),
+      linear-gradient(180deg,var(--panel2),var(--panel));
+  }
+  .about-panel p{margin:0;color:var(--muted);font-size:15.5px;max-width:760px}
+  .about-panel p + p{margin-top:12px}
+  .about-panel strong{color:var(--text);font-weight:600}
+  .toolbox{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+  .toolbox li{
+    font-size:13.5px;color:var(--cyan-soft);border:1px solid var(--line);
+    border-radius:999px;padding:6px 15px;background:rgba(34,211,238,.06);font-family:var(--mono);
+  }
+
+  footer{
+    margin-top:64px;border-top:1px solid var(--line-soft);padding:28px 0 40px;
+    color:var(--faint);font-size:13.5px;
+  }
+  .foot-in{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+  .foot-in .domain{font-family:var(--mono);color:var(--muted)}
+  .foot-note{margin-left:auto;font-size:12.5px}
+
+  @media (max-width:960px){
+    .cards{grid-template-columns:minmax(0,1fr)}
+    .dir-grid{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:860px){
+    .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    section{scroll-margin-top:118px}
+    .topbar-in{flex-wrap:wrap;gap:0 14px;padding-top:8px}
+    .nav{order:2;width:100%;margin-left:0;justify-content:space-between;overflow-x:visible}
+    .nav a{padding:0 8px;font-size:14px}
+    .hero{padding:44px 0 44px}
+    .rings{width:360px;height:360px;right:-150px;top:-70px;opacity:.6}
+    .steps{grid-template-columns:minmax(0,1fr)}
+    .ctl-row{grid-template-columns:78px minmax(0,1fr) 76px;gap:8px}
+    .lab-panel{scroll-margin-top:118px}
+    .lab-panel{padding:18px 14px}
+    .formula{margin-left:0}
+    .stage{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1.2fr);gap:3px}
+    .arrow{font-size:15px;padding-bottom:52px}
+    .cell-label{font-size:12.5px}
+    .cell-sub{font-size:11px}
+    .foot-note{margin-left:0}
+  }
+  @media (max-width:480px){
+    .svc-grid{grid-template-columns:minmax(0,1fr)}
+    .brand small{display:none}
+    .nav a{padding:0 9px;font-size:13.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="计算成像研究所">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="17" stroke="#22d3ee" stroke-width="1.6" opacity=".55"/>
+        <circle cx="20" cy="20" r="11.5" stroke="#67e8f9" stroke-width="1.4" opacity=".8"/>
+        <circle cx="20" cy="20" r="5.5" fill="#fbbf24"/>
+        <path d="M20 3v7M20 30v7M3 20h7M30 20h7" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span>计算成像研究所<small>COMPUTATIONAL IMAGING LAB</small></span>
+    </a>
+    <nav class="nav" aria-label="站内导航">
+      <a href="#lab">实验室</a>
+      <a href="#episodes">科普栏目</a>
+      <a href="#research">研究方向</a>
+      <a href="#services">接单服务</a>
+      <a href="#about">关于</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <svg class="rings" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <g class="spin">
+        <circle cx="200" cy="200" r="188" stroke="rgba(103,232,249,.14)" stroke-width="1" stroke-dasharray="3 9"/>
+        <circle cx="200" cy="200" r="152" stroke="rgba(103,232,249,.2)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="118" stroke="rgba(103,232,249,.26)" stroke-width="1" stroke-dasharray="42 14"/>
+        <circle cx="200" cy="200" r="84" stroke="rgba(103,232,249,.34)" stroke-width="1.2"/>
+        <circle cx="200" cy="200" r="52" stroke="rgba(251,191,36,.4)" stroke-width="1.2" stroke-dasharray="20 10"/>
+        <circle cx="200" cy="200" r="26" stroke="rgba(232,242,255,.5)" stroke-width="1.2"/>
+        <circle cx="200" cy="200" r="7" fill="#fbbf24"/>
+        <circle cx="352" cy="200" r="3.5" fill="#67e8f9"/>
+        <circle cx="200" cy="82" r="3" fill="#67e8f9"/>
+        <circle cx="116" cy="284" r="2.6" fill="#fbbf24"/>
+      </g>
+    </svg>
+    <div class="wrap hero-in">
+      <span class="eyebrow"><span class="dot"></span>通信工程在读 · 计算成像方向</span>
+      <h1>没有镜头，<br />也能<span class="glow">拍照</span>。</h1>
+      <p class="hero-sub">
+        这里是<strong>计算成像研究所</strong>——我的个人大本营。一边做科普：<strong>每期 60 秒，讲清一个成像黑科技</strong>，
+        视频里讲过的原理，网页上都能亲手玩；一边接单：网站、脚本、PPT、仿真辅导、简历优化。
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#lab">进入实验室 ↓</a>
+        <a class="btn btn-ghost" href="#services">看接单服务</a>
+      </div>
+      <ul class="hero-chips">
+        <li><b>60 秒</b> 一集讲清原理</li>
+        <li>演示<b>可交互</b>，不是图片</li>
+        <li>闲鱼下单，<b>平台担保</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= LAB ================= -->
+  <section class="sec" id="lab">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">INTERACTIVE LAB</div>
+        <h2>单像素实验室</h2>
+        <p class="sec-desc">
+          两个能亲手玩的成像实验，数学都是现场算的，不是录像：
+          一个用单个像素「测」出图像，一个不用镜头、把模糊「算」回清晰。
+        </p>
+      </div>
+
+      <div class="exp-head">
+        <span class="exp-no">实验 01</span>
+        <h3>单像素相机：一个像素拍照片</h3>
+        <p>把一张张黑白图案投到目标上，每次只记一个总光强，攒够了靠数学反解出整张图。</p>
+      </div>
+
+      <div class="lab-panel" id="lab-single">
+        <div class="lab-top">
+          <div class="lab-title">结构光单像素成像<span>32 × 32 · Hadamard / Walsh 图案</span></div>
+          <div class="formula" aria-label="测量公式 y 等于 A 乘 x">
+            <span class="eq"><b>y</b> = <i>A</i> x</span>
+            <small>y 测量值 · A 投影图案矩阵 · x 目标图像</small>
           </div>
         </div>
 
-        <section class="panel today-card">
-          <div class="section-title">
-            <span>今日计划</span>
-            <button class="icon-button" id="resetTodayButton" title="重新生成今日队列" aria-label="重新生成今日队列">↻</button>
+        <div class="stage">
+          <div class="cell">
+            <div class="frame"><canvas id="cv-target" width="32" height="32" aria-label="目标图像：汉字光"></canvas></div>
+            <div class="cell-label">目标物「光」</div>
+            <div class="cell-sub">32 × 32 灰度</div>
           </div>
-          <div class="plan-grid">
-            <div>
-              <span class="metric-label">待学习</span>
-              <strong id="queueCount">0</strong>
-            </div>
-            <div>
-              <span class="metric-label">待复习</span>
-              <strong id="dueCount">0</strong>
-            </div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="cell">
+            <div class="frame"><canvas id="cv-pattern" width="32" height="32" aria-label="当前投影的 Hadamard 图案"></canvas></div>
+            <div class="cell-label">当前投影图案</div>
+            <div class="cell-sub" id="pattern-sub">第 — 张</div>
           </div>
-          <label class="setting-row" for="dailyLimit">
-            <span>每日新词</span>
-            <input id="dailyLimit" type="number" min="5" max="80" step="5" value="30" />
-          </label>
-        </section>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="cell recon">
+            <div class="frame"><canvas id="cv-recon" width="32" height="32" aria-label="由测量值重建出的图像"></canvas></div>
+            <div class="cell-label">重建结果</div>
+            <div class="recon-caption" id="recon-caption"></div>
+          </div>
+        </div>
 
-        <section class="panel stats-card">
-          <div class="section-title">
-            <span>掌握进度</span>
-            <span id="todayText"></span>
+        <div class="strip-wrap">
+          <div class="strip-label">
+            <span><b>探测器读数</b>　每投一张图案，只得到一个数</span>
+            <span style="font-family:var(--mono)">y₁ … y<sub>m</sub></span>
           </div>
-          <div class="progress-ring" aria-label="掌握进度">
-            <svg viewBox="0 0 120 120" aria-hidden="true">
-              <circle class="ring-track" cx="60" cy="60" r="52"></circle>
-              <circle class="ring-fill" id="masteryRing" cx="60" cy="60" r="52"></circle>
-            </svg>
-            <div>
-              <strong id="masteryPercent">0%</strong>
-              <span>已掌握</span>
+          <canvas id="strip" width="1024" height="112" aria-label="探测器测量值序列"></canvas>
+        </div>
+
+        <div class="controls">
+          <div class="stats">
+            <div class="stat">
+              <div class="num" id="stat-rate">10.0%</div>
+              <div class="lab">采样率</div>
+            </div>
+            <div class="stat">
+              <div class="num" id="stat-count">102</div>
+              <div class="lab">已测次数 / 共 1024</div>
+            </div>
+            <div class="stat amber">
+              <div class="num" id="stat-y">—</div>
+              <div class="lab">最新一次测量值 y<sub>m</sub></div>
             </div>
           </div>
-          <dl class="stats-list">
-            <div>
-              <dt>已见过</dt>
-              <dd id="learnedCount">0</dd>
-            </div>
-            <div>
-              <dt>正确率</dt>
-              <dd id="accuracyText">0%</dd>
-            </div>
-            <div>
-              <dt>总词数</dt>
-              <dd id="totalCount">0</dd>
-            </div>
-          </dl>
-        </section>
 
-        <section class="panel mini-quiz">
-          <div class="section-title">
-            <span>快速复习</span>
-            <button id="quizButton" class="text-button">出题</button>
+          <div class="slider-row">
+            <span class="end">1%</span>
+            <input type="range" id="rate" min="1" max="100" step="0.1" value="10"
+                   aria-label="测量比例（采样率）" />
+            <span class="end">100%</span>
           </div>
-          <p id="quizPrompt">学过一些词后，这里会生成中文释义选择题。</p>
-          <div id="quizOptions" class="quiz-options"></div>
-        </section>
-      </aside>
 
-      <main class="study-area">
-        <header class="topbar">
-          <nav class="tabs" aria-label="学习模式">
-            <button class="tab active" data-view="study">背词</button>
-            <button class="tab" data-view="words">词表</button>
-          </nav>
-          <div class="top-actions">
-            <button id="exportButton" class="ghost-button">导出进度</button>
-            <button id="resetButton" class="danger-button">清空进度</button>
-          </div>
-        </header>
-
-        <section id="studyView" class="view active" aria-label="背词卡片">
-          <article class="word-card" id="wordCard">
-            <div class="card-meta">
-              <span id="cardIndex">0 / 0</span>
-              <span id="levelBadge">新词</span>
-            </div>
-            <div class="word-main">
-              <p id="phonetic">/ /</p>
-              <h2 id="wordText">准备开始</h2>
-              <button id="speakButton" class="sound-button" title="朗读单词" aria-label="朗读单词">▶</button>
-            </div>
-            <div class="answer" id="answerPanel" hidden>
-              <p class="meaning" id="meaningText"></p>
-              <p class="example" id="exampleText"></p>
-              <p class="note" id="noteText"></p>
-            </div>
-            <button id="flipButton" class="primary-button">查看释义</button>
-            <p class="shortcut-hint">Enter 查看释义 · ← 不认识 · ↓ 模糊 · → 认识</p>
-          </article>
-
-          <div class="rating-bar" id="ratingBar" hidden>
-            <button class="rating forgot" data-rating="forgot">
-              <span>不认识</span>
-              <small>今天再看</small>
+          <div class="control-btns">
+            <button class="btn-play" id="play" type="button">
+              <svg id="play-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                <path d="M3 1.5v11l9-5.5z" fill="currentColor"/>
+              </svg>
+              <span id="play-text">播放扫描</span>
             </button>
-            <button class="rating vague" data-rating="vague">
-              <span>模糊</span>
-              <small>明天复习</small>
-            </button>
-            <button class="rating known" data-rating="known">
-              <span>认识</span>
-              <small>逐步延后</small>
-            </button>
+            <button class="chip" type="button" data-pct="1">1%</button>
+            <button class="chip" type="button" data-pct="5">5%</button>
+            <button class="chip" type="button" data-pct="25">25%</button>
+            <button class="chip" type="button" data-pct="100">100%</button>
+            <span class="hint">拖动滑杆，看图像一点点被算回来</span>
           </div>
+        </div>
+      </div>
 
-          <div class="empty-state" id="emptyState" hidden>
-            <h2>今日计划完成</h2>
-            <p>你已经清掉今天的队列。可以调高每日新词，或者明天继续复习。</p>
-            <button class="primary-button" id="moreWordsButton">再加 10 个新词</button>
+      <div class="steps">
+        <div class="step">
+          <span class="no">1</span>
+          <h3>投影图案</h3>
+          <p>DMD 把一张张黑白条纹图案打到目标上。每张图案都像一道是非题：亮的地方，算不算数？</p>
+        </div>
+        <div class="step">
+          <span class="no">2</span>
+          <h3>只记一个数</h3>
+          <p>单像素探测器不拍照，只把反射回来的总光强记成一个数 y。图案越对上目标的亮部，这个数越大。</p>
+        </div>
+        <div class="step">
+          <span class="no">3</span>
+          <h3>数学算回来</h3>
+          <p>把上千个这样的数按各自的图案逐个「对账」——做一次 Hadamard 逆变换，图像就被算出来了。</p>
+        </div>
+      </div>
+
+      <p class="lab-note">
+        这是结构光单像素成像的简化演示：真实 DMD 只能投 0/1 图案，通常用正、负图案差分得到等效的 ±1 测量；
+        这里直接用 ±1 的 Hadamard 图案做逆变换重建，不是压缩感知的优化求解。图案按条纹由疏到密的顺序投影，
+        所以采样率越低，丢掉的细节越多——先丢的正是边缘和笔画。
+      </p>
+
+      <div class="exp-head">
+        <span class="exp-no">实验 02</span>
+        <h3>无透镜成像：模糊也能算回来</h3>
+        <p>没有镜头，传感器只收到一团编码过的模糊光斑。只要知道这团模糊的「配方」（PSF），就能反解出原图。</p>
+      </div>
+
+      <div class="lab-panel" id="lab-lensless">
+        <div class="lab-top">
+          <div class="lab-title">编码掩模 + 维纳去卷积<span>64 × 64 · 频域重建</span></div>
+          <div class="formula" aria-label="成像公式 y 等于 h 卷积 x">
+            <span class="eq"><b>y</b> = <i>h</i> * x</span>
+            <small>y 传感器读数 · h 点扩散函数 PSF · x 原图 · * 卷积</small>
           </div>
-        </section>
+        </div>
 
-        <section id="wordsView" class="view" aria-label="六级词表">
-          <div class="word-list-header">
-            <div>
-              <p class="eyebrow">CET-6 Bank</p>
-              <h2>六级词库</h2>
+        <div class="stage">
+          <div class="cell">
+            <div class="frame"><canvas id="ll-target" width="64" height="64" aria-label="原始目标图像：汉字影"></canvas></div>
+            <div class="cell-label">原始目标「影」</div>
+            <div class="cell-sub">x · 64 × 64 灰度</div>
+          </div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="cell">
+            <div class="frame"><canvas id="ll-sensor" width="64" height="64" aria-label="传感器直接记录的编码模糊图"></canvas></div>
+            <div class="cell-label">传感器看到的</div>
+            <div class="cell-sub">y = h * x + 噪声</div>
+          </div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="cell recon">
+            <div class="frame"><canvas id="ll-recon" width="64" height="64" aria-label="维纳去卷积重建出的图像"></canvas></div>
+            <div class="cell-label">算法重建</div>
+            <div class="recon-caption" id="ll-caption"></div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="stats">
+            <div class="stat">
+              <div class="num" id="ll-psnr">—</div>
+              <div class="lab">重建质量 PSNR（dB，越高越像原图）</div>
             </div>
-            <input id="searchInput" type="search" placeholder="搜索英文或中文释义" />
+            <div class="psf-box" style="margin-left:auto">
+              <canvas id="ll-psf" width="64" height="64" aria-label="当前点扩散函数 PSF 的形状"></canvas>
+              <div class="psf-lab"><b>当前 PSF</b>（放大）<br />一个光点在传感器上摊成的样子</div>
+            </div>
           </div>
-          <div class="word-list" id="wordList"></div>
-        </section>
-      </main>
+
+          <div class="ctl-row">
+            <label for="ll-blur">模糊强度<small>PSF 扩散范围</small></label>
+            <input type="range" id="ll-blur" min="0" max="100" step="1" value="54" aria-label="模糊强度" />
+            <span class="ctl-val" id="ll-blur-val"></span>
+          </div>
+          <div class="ctl-row">
+            <label for="ll-reg">重建强度<small>去卷积力度</small></label>
+            <input type="range" id="ll-reg" min="0" max="100" step="1" value="40" aria-label="重建强度" />
+            <span class="ctl-val" id="ll-reg-val"></span>
+          </div>
+          <p class="hint" style="margin:10px 2px 0">
+            试试把模糊拉满，再慢慢推重建强度：太弱图还是糊的，太猛噪声会被一起放大——中间那个「甜蜜区」，就是正则化在做的事。
+          </p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <span class="no">1</span>
+          <h3>没有镜头 ≠ 没有信息</h3>
+          <p>镜头的作用是把每个点的光收拢到一个像素上。拿掉镜头，光还是到了传感器，只是换了一种记法。</p>
+        </div>
+        <div class="step">
+          <span class="no">2</span>
+          <h3>每个点摊成一片编码</h3>
+          <p>掩模让每个光点在传感器上摊成一片特定的图案（PSF），整幅图就是所有图案叠在一起——糊，但糊得有规律。</p>
+        </div>
+        <div class="step">
+          <span class="no">3</span>
+          <h3>知道 PSF 就能反解</h3>
+          <p>在频域里把模糊「除掉」：x̂ = H*Y / (|H|² + λ)。λ 是刹车，防止把噪声也一起除出天际。</p>
+        </div>
+      </div>
+
+      <p class="lab-note">
+        这是无透镜成像的简化演示：真实系统用扩散片或编码掩模产生 PSF，并提前标定它；
+        这里的 PSF 由程序生成的散斑图案模拟，传感器读数加了少量噪声，重建用频域维纳去卷积。
+        真实产品还会用迭代优化和学习方法把画质再往上推。
+      </p>
+
     </div>
+  </section>
 
-    <script type="module" src="./src/app.js"></script>
-  </body>
+  <!-- ================= EPISODES ================= -->
+  <section class="sec" id="episodes">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">60-SECOND SERIES</div>
+        <h2>科普栏目</h2>
+        <p class="sec-desc">抖音上每期 60 秒，讲清一个成像黑科技：不用出镜，靠动画把数学过程演给你看。</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="ep-visual" aria-hidden="true">
+            <svg viewBox="0 0 480 104" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="blur1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#67e8f9" stop-opacity=".85"/>
+                  <stop offset="55%" stop-color="#22d3ee" stop-opacity=".28"/>
+                  <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="150" cy="52" r="46" fill="url(#blur1)"/>
+              <circle cx="196" cy="34" r="30" fill="url(#blur1)" opacity=".7"/>
+              <circle cx="112" cy="70" r="26" fill="url(#blur1)" opacity=".55"/>
+              <path d="M268 52h44M300 40l14 12-14 12" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <g stroke="rgba(103,232,249,.5)" fill="none">
+                <rect x="356" y="18" width="68" height="68" rx="6"/>
+                <path d="M373 18v68M390 18v68M407 18v68M356 35h68M356 52h68M356 69h68"/>
+              </g>
+              <rect x="390" y="35" width="17" height="17" fill="#fbbf24" opacity=".9"/>
+              <rect x="373" y="52" width="17" height="17" fill="#67e8f9" opacity=".75"/>
+            </svg>
+          </div>
+          <div class="ep-meta"><span class="ep-no">EP.01</span><span class="tag">无透镜成像</span></div>
+          <h3>没有镜头，也能拍照？</h3>
+          <p>拿掉镜头，传感器只收到一团模糊的光斑——但光斑里藏着整幅图的信息，靠算法就能把它算回来。</p>
+          <div class="ep-formula">y = h * x<small>一句话原理：模糊不是乱糊，是原图被 PSF 有规律地摊开，知道规律就能反解。</small></div>
+          <div class="ep-actions">
+            <a class="btn btn-ghost" href="https://www.douyin.com/video/7724716335766211882" target="_blank" rel="noopener">去抖音看这一集 ↗</a>
+            <a class="btn btn-ghost" href="#lab-lensless">配套演示：无透镜实验室 ↑</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="ep-visual" aria-hidden="true">
+            <svg viewBox="0 0 480 104" preserveAspectRatio="xMidYMid slice">
+              <g>
+                <rect x="52" y="14" width="76" height="76" rx="6" fill="none" stroke="rgba(103,232,249,.5)"/>
+                <path d="M52 33h76M52 52h76M52 71h76M71 14v76M90 14v76M109 14v76" stroke="rgba(103,232,249,.35)"/>
+                <rect x="52" y="14" width="19" height="19" fill="#67e8f9" opacity=".85"/>
+                <rect x="90" y="14" width="19" height="19" fill="#67e8f9" opacity=".85"/>
+                <rect x="71" y="33" width="19" height="19" fill="#67e8f9" opacity=".85"/>
+                <rect x="109" y="33" width="19" height="19" fill="#67e8f9" opacity=".85"/>
+                <rect x="52" y="52" width="19" height="19" fill="#67e8f9" opacity=".85"/>
+                <rect x="90" y="52" width="19" height="19" fill="#67e8f9" opacity=".85"/>
+                <rect x="71" y="71" width="19" height="19" fill="#67e8f9" opacity=".85"/>
+                <rect x="109" y="71" width="19" height="19" fill="#67e8f9" opacity=".85"/>
+              </g>
+              <path d="M160 52h52M200 40l14 12-14 12" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="268" cy="52" r="13" fill="#fbbf24"/>
+              <circle cx="268" cy="52" r="24" fill="none" stroke="rgba(251,191,36,.45)" stroke-dasharray="4 6"/>
+              <path d="M316 52h44M348 40l14 12-14 12" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="392" y="72" font-size="46" font-weight="700" fill="#e8f2ff" font-family="inherit">光</text>
+            </svg>
+          </div>
+          <div class="ep-meta"><span class="ep-no">EP.02</span><span class="tag">单像素相机 + 压缩感知</span><span>已在抖音发布</span></div>
+          <h3>1 个像素拍照片？</h3>
+          <p>一个探测器、成千上万次测量，靠数学拼出整张图。上面那个实验室，玩的就是这一集的原理。</p>
+          <div class="ep-formula">y = A x<small>一句话原理：每张图案只换回一个数，攒够足够多的数，就能把整张图反解出来。</small></div>
+          <div class="ep-actions">
+            <a class="btn btn-ghost" href="#lab-single">配套演示：单像素实验室 ↑</a>
+          </div>
+        </article>
+
+        <article class="card next">
+          <div class="ep-visual" aria-hidden="true">
+            <svg viewBox="0 0 480 104" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <radialGradient id="phase1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fbbf24" stop-opacity=".9"/>
+                  <stop offset="45%" stop-color="#fbbf24" stop-opacity=".25"/>
+                  <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <g fill="none" stroke="rgba(103,232,249,.55)">
+                <circle cx="150" cy="52" r="14"/>
+                <circle cx="150" cy="52" r="26" stroke-dasharray="5 6"/>
+                <circle cx="150" cy="52" r="38" stroke-dasharray="3 8"/>
+                <circle cx="150" cy="52" r="48" stroke-dasharray="2 10" opacity=".6"/>
+              </g>
+              <circle cx="150" cy="52" r="10" fill="url(#phase1)"/>
+              <path d="M232 52h44M264 40l14 12-14 12" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="316" y="74" font-size="52" font-weight="700" fill="#e8f2ff" font-family="inherit">?</text>
+              <g fill="#67e8f9" opacity=".8">
+                <circle cx="392" cy="30" r="2.4"/><circle cx="414" cy="58" r="1.8"/>
+                <circle cx="398" cy="78" r="2.1"/><circle cx="432" cy="38" r="1.6"/>
+              </g>
+            </svg>
+          </div>
+          <div class="ep-meta"><span class="ep-no">EP.03</span><span class="tag">相位恢复</span><span>下一集预告</span></div>
+          <h3>相位丢了，图像还能找回来吗？</h3>
+          <p>探测器只能测到光的强度，携带大量信息的相位却测不到。只靠强度、加上几条约束，居然能把相位「猜」回来。</p>
+          <div class="ep-formula">只测到 |·|²，相位 φ 丢了<small>一句话原理：在两个域之间来回投影，强度对上了，相位也就被逼出来了。</small></div>
+          <div class="ep-actions">
+            <span class="soon">筹备中，敬请期待</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section class="sec" id="research">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">RESEARCH</div>
+        <h2>研究方向</h2>
+        <p class="sec-desc">一句话：硬件少测一点，算法多算一点。三个方向互相咬合，科普和接单都从这里长出来。</p>
+      </div>
+
+      <div class="dir-grid">
+        <article class="dir">
+          <div class="dir-tag">COMPUTATIONAL IMAGING</div>
+          <h3>计算成像</h3>
+          <p>无透镜、单像素、相位恢复——当传统镜头装不下、太贵，或者某些波段根本没有好镜头时，用编码测量 + 算法重建把图像找回来。</p>
+        </article>
+        <article class="dir">
+          <div class="dir-tag">SIGNAL &amp; IMAGE PROCESSING</div>
+          <h3>信号与图像处理</h3>
+          <p>去噪、去卷积、频域分析：从一堆噪声、模糊和不完整的测量里，把真正有用的信息捞出来，并说清捞不回来的部分为什么捞不回来。</p>
+        </article>
+        <article class="dir">
+          <div class="dir-tag">SIMULATION &amp; REPRODUCTION</div>
+          <h3>仿真与算法复现</h3>
+          <p>把论文里的公式变成能跑的代码，先在仿真里验证、调参、看失效模式，再谈上硬件。MATLAB 与 Python 双栈，上面两个实验室就是这么来的。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">SERVICES</div>
+        <h2>接单服务</h2>
+        <p class="sec-desc">都在闲鱼上架，先私信聊需求、确认报价再拍，平台担保。价格为起价，具体按需求复杂度定。</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg>
+          </div>
+          <h3>网站搭建</h3>
+          <p>个人主页、作品集、活动页，响应式适配手机，交付可直接部署的站点。</p>
+          <div class="fit">适合：想有个自己链接的人</div>
+          <div class="deliver"><b>交付：</b>可直接部署的站点文件 + 上线说明</div>
+          <div class="svc-foot">
+            <span class="price">¥299 <small>起</small></span>
+            <a class="svc-link" href="https://www.goofish.com/item?id=1111189990696" target="_blank" rel="noopener">闲鱼查看 ↗</a>
+          </div>
+        </article>
+
+        <article class="svc">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
+          </div>
+          <h3>Python 脚本定制</h3>
+          <p>数据处理、批量文件、爬虫与自动化小工具，附使用说明，跑不通包调试。</p>
+          <div class="fit">适合：重复劳动想一键搞定的人</div>
+          <div class="deliver"><b>交付：</b>脚本源码 + 使用说明</div>
+          <div class="svc-foot">
+            <span class="price">¥99 <small>起</small></span>
+            <a class="svc-link" href="https://www.goofish.com/item?id=1112331621486" target="_blank" rel="noopener">闲鱼查看 ↗</a>
+          </div>
+        </article>
+
+        <article class="svc">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7.5 13.5v-3M12 13.5V8M16.5 13.5v-5"/></svg>
+          </div>
+          <h3>PPT 美化 / 路演</h3>
+          <p>版式重排、图表重绘、路演逻辑梳理，交付 PPT + PDF 两个版本。</p>
+          <div class="fit">适合：比赛路演、答辩汇报</div>
+          <div class="deliver"><b>交付：</b>PPT 源文件 + PDF 版</div>
+          <div class="svc-foot">
+            <span class="price">¥199 <small>起</small></span>
+            <a class="svc-link" href="https://www.goofish.com/item?id=1113460436159" target="_blank" rel="noopener">闲鱼查看 ↗</a>
+          </div>
+        </article>
+
+        <article class="svc">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 20c4-9 6-13 9-13s5 4 9 13"/><path d="M3 20h18M12 3v4"/></svg>
+          </div>
+          <h3>MATLAB 仿真辅导</h3>
+          <p>信号处理、成像仿真代码讲解与调试，陪你把图跑出来、把原理讲明白。</p>
+          <div class="fit">适合：毕设、课程设计卡在仿真的人</div>
+          <div class="deliver"><b>交付：</b>可运行的代码 + 原理讲解</div>
+          <div class="svc-foot">
+            <span class="price">¥199 <small>起</small></span>
+            <a class="svc-link" href="https://www.goofish.com/item?id=1110217263624" target="_blank" rel="noopener">闲鱼查看 ↗</a>
+          </div>
+        </article>
+
+        <article class="svc">
+          <div class="icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>
+          </div>
+          <h3>简历优化</h3>
+          <p>结构重排、经历提炼、针对岗位改关键词，交付可编辑源文件。</p>
+          <div class="fit">适合：投递前想把简历磨一遍的人</div>
+          <div class="deliver"><b>交付：</b>可编辑的简历源文件</div>
+          <div class="svc-foot">
+            <span class="price">¥49 <small>起</small></span>
+            <a class="svc-link" href="https://www.goofish.com/item?id=1112332589125" target="_blank" rel="noopener">闲鱼查看 ↗</a>
+          </div>
+        </article>
+
+        <article class="svc" style="justify-content:center;background:radial-gradient(300px 200px at 80% 0%,rgba(34,211,238,.14),transparent 65%),linear-gradient(180deg,var(--panel2),var(--panel))">
+          <h3 style="margin-top:0">没找到对口的？</h3>
+          <p>成像算法复现、代码讲解、数据可视化这类活儿也可以聊——先在闲鱼私信说说你的需求，能做就报价，做不了直说。</p>
+          <div class="svc-foot">
+            <span class="price" style="font-size:15px;font-family:var(--sans);color:var(--muted)">先聊需求，再定价</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="process" aria-label="接单流程">
+        <span class="p-title">接单流程</span>
+        <span class="p-step">闲鱼私信需求</span><span class="p-arrow">→</span>
+        <span class="p-step">报价确认</span><span class="p-arrow">→</span>
+        <span class="p-step">交初稿</span><span class="p-arrow">→</span>
+        <span class="p-step">修改</span><span class="p-arrow">→</span>
+        <span class="p-step">交付</span>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>怎么报价？</summary>
+          <p>先在闲鱼私信说清需求：做什么、页数或功能大概多少、截止时间。信息越具体，报价越准；确认价格后再拍，不拍不做、拍了按约定的来。</p>
+        </details>
+        <details>
+          <summary>需要我提供什么？</summary>
+          <p>原始文件和素材：比如 PPT 的原稿与数据、脚本要处理的数据样本、网站的文案与图片，有参考样式也可以一起发。缺什么我会提前列清单，不会做到一半才找你要。</p>
+        </details>
+        <details>
+          <summary>能加急吗？</summary>
+          <p>先私信确认档期。能接的加急会明说时间和价格，接不了也会直接告诉你，不会先收钱再拖。</p>
+        </details>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">ABOUT</div>
+        <h2>关于研究所</h2>
+      </div>
+
+      <div class="about-panel">
+        <p>
+          我是<strong>通信工程在读</strong>，方向是<strong>计算成像</strong>。抖音上的科普栏目不出镜：
+          <strong>AI 配音 + 真动画</strong>，每期 60 秒把一个成像原理的数学过程演出来，而不是念稿子配图片。
+        </p>
+        <p>
+          这个网站本身也是作品之一：上面两个互动演示都不是录像——滑杆每动一下，
+          浏览器都在现场做 Hadamard 逆变换和维纳去卷积。想验证？把采样率拖到 1%，再一点点拖回来。
+        </p>
+        <ul class="toolbox" aria-label="工具箱">
+          <li>Python</li>
+          <li>MATLAB</li>
+          <li>信号处理</li>
+          <li>图像重建</li>
+          <li>前端可视化</li>
+          <li>PPT 设计</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="domain">cczzqqyy999.me</span>
+    <span>计算成像研究所</span>
+    <span>每期 60 秒，讲清一个成像黑科技</span>
+    <span class="foot-note">演示均为浏览器现场计算</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var N = 32, TOTAL = N * N;
+
+  /* ---------- target image: program-generated 光, 32x32 grayscale ---------- */
+  var target = new Float32Array(TOTAL);
+  (function makeTarget(){
+    var c = document.createElement("canvas"); c.width = N; c.height = N;
+    var g = c.getContext("2d");
+    g.clearRect(0,0,N,N);
+    g.fillStyle = "#fff";
+    g.font = "700 27px 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("光", N/2, N/2 + 1);
+    var d = g.getImageData(0,0,N,N).data;
+    for (var i = 0; i < TOTAL; i++){
+      target[i] = Math.pow(d[i*4+3] / 255, 0.85);
+    }
+  })();
+
+  /* ---------- Walsh/Hadamard basis in sequency order ----------
+     Pattern k (sequency k) has sign (-1)^popcount(h(k) & x),
+     where h(k) = bitreverse5(gray(k)). Low k = coarse stripes. */
+  function rev5(v){
+    var r = 0;
+    for (var i = 0; i < 5; i++) r = (r << 1) | ((v >> i) & 1);
+    return r;
+  }
+  function parity(v){ v ^= v >> 4; v ^= v >> 2; v ^= v >> 1; return v & 1; }
+  var sign = []; // sign[k][x] = +1 / -1
+  for (var k = 0; k < N; k++){
+    var h = rev5(k ^ (k >> 1));
+    var row = new Int8Array(N);
+    for (var x = 0; x < N; x++) row[x] = parity(h & x) ? -1 : 1;
+    sign.push(row);
+  }
+
+  /* ---------- measurements y = A x (separable transform) ----------
+     coef[v][u] = (1/1024) * sum_{x,y} f[y][x] * sign[u][x] * sign[v][y]
+     detector reading for pattern (u,v) is y = coef * 1024. */
+  var tmp = new Float32Array(TOTAL); // tmp[y*N+u]
+  var coef = new Float32Array(TOTAL); // coef[v*N+u]
+  (function measure(){
+    var x, y, u, v, s;
+    for (y = 0; y < N; y++)
+      for (u = 0; u < N; u++){
+        s = 0;
+        for (x = 0; x < N; x++) s += target[y*N+x] * sign[u][x];
+        tmp[y*N+u] = s;
+      }
+    for (v = 0; v < N; v++)
+      for (u = 0; u < N; u++){
+        s = 0;
+        for (y = 0; y < N; y++) s += tmp[y*N+u] * sign[v][y];
+        coef[v*N+u] = s / TOTAL;
+      }
+  })();
+
+  /* projection order: coarse stripes first (u+v ascending) */
+  var order = [];
+  for (var v2 = 0; v2 < N; v2++)
+    for (var u2 = 0; u2 < N; u2++) order.push([u2, v2]);
+  order.sort(function(a,b){
+    var d = (a[0]+a[1]) - (b[0]+b[1]);
+    if (d) return d;
+    d = Math.max(a[0],a[1]) - Math.max(b[0],b[1]);
+    if (d) return d;
+    return a[0] - b[0];
+  });
+  var readings = new Float32Array(TOTAL); // y_k in projection order
+  var maxReading = 0;
+  for (var i = 0; i < TOTAL; i++){
+    readings[i] = coef[order[i][1]*N + order[i][0]] * TOTAL;
+    if (i > 0) maxReading = Math.max(maxReading, Math.abs(readings[i]));
+  }
+
+  /* ---------- incremental reconstruction ---------- */
+  var recon = new Float32Array(TOTAL);
+  var curK = 0;
+  function applyPattern(idx, dir){
+    var u = order[idx][0], v = order[idx][1];
+    var c = coef[v*N+u] * dir;
+    var sx = sign[u], sy = sign[v];
+    for (var y = 0; y < N; y++){
+      var cy = c * sy[y], base = y * N;
+      for (var x = 0; x < N; x++) recon[base+x] += cy * sx[x];
+    }
+  }
+  function setK(k){
+    k = Math.max(1, Math.min(TOTAL, Math.round(k)));
+    while (curK < k){ applyPattern(curK, 1); curK++; }
+    while (curK > k){ curK--; applyPattern(curK, -1); }
+    render();
+  }
+
+  /* ---------- rendering ---------- */
+  var cvTarget = document.getElementById("cv-target");
+  var cvPattern = document.getElementById("cv-pattern");
+  var cvRecon = document.getElementById("cv-recon");
+  var strip = document.getElementById("strip");
+  var patternSub = document.getElementById("pattern-sub");
+  var caption = document.getElementById("recon-caption");
+  var statRate = document.getElementById("stat-rate");
+  var statCount = document.getElementById("stat-count");
+  var statY = document.getElementById("stat-y");
+  var slider = document.getElementById("rate");
+
+  function paint(cv, painter){
+    var g = cv.getContext("2d");
+    var img = g.createImageData(N, N);
+    var d = img.data;
+    for (var i = 0; i < TOTAL; i++){
+      var rgb = painter(i);
+      d[i*4] = rgb[0]; d[i*4+1] = rgb[1]; d[i*4+2] = rgb[2]; d[i*4+3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+  }
+  function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  paint(cvTarget, function(i){
+    var t = clamp01(target[i]);
+    return [10 + 215*t, 18 + 228*t, 34 + 221*t];
+  });
+
+  function captionFor(pct){
+    if (pct < 3)  return "只有一团光晕，信息还太少";
+    if (pct < 8)  return "轮廓开始浮现";
+    if (pct < 20) return "字形已经可辨";
+    if (pct < 50) return "笔画逐渐成形";
+    if (pct < 100) return "边缘越来越锐利";
+    return "完整重建，和目标一模一样";
+  }
+
+  function render(){
+    var idx = Math.max(0, curK - 1);
+    var u = order[idx][0], v = order[idx][1];
+    paint(cvPattern, function(i){
+      var s = sign[u][i % N] * sign[v][(i / N) | 0];
+      return s > 0 ? [34, 211, 238] : [9, 20, 42];
+    });
+    paint(cvRecon, function(i){
+      var t = clamp01(recon[i]);
+      return [8 + 247*t, 12 + 232*t, 24 + 196*t];
+    });
+
+    /* measurement strip */
+    var g = strip.getContext("2d");
+    var W = strip.width, H = strip.height, mid = H / 2;
+    g.clearRect(0, 0, W, H);
+    g.strokeStyle = "rgba(147,167,196,.35)";
+    g.lineWidth = 1;
+    g.beginPath(); g.moveTo(0, mid); g.lineTo(W, mid); g.stroke();
+    for (var i = 0; i < curK; i++){
+      var val = readings[i];
+      var mag = Math.min(1, Math.abs(val) / (maxReading || 1));
+      var hgt = Math.max(2, Math.sqrt(mag) * (mid - 4));
+      g.fillStyle = val >= 0 ? "rgba(34,211,238,.85)" : "rgba(251,191,36,.9)";
+      if (val >= 0) g.fillRect(i, mid - hgt, 1, hgt);
+      else g.fillRect(i, mid, 1, hgt);
+    }
+
+    var pct = curK / TOTAL * 100;
+    statRate.textContent = pct.toFixed(1) + "%";
+    statCount.textContent = String(curK);
+    var yv = readings[idx];
+    statY.textContent = (yv >= 0 ? "+" : "") + yv.toFixed(1);
+    patternSub.innerHTML = "第 " + curK + " 张 · y<sub>" + curK + "</sub> = <span class='yval'>" +
+      (yv >= 0 ? "+" : "") + yv.toFixed(1) + "</span>";
+    caption.textContent = captionFor(pct);
+    slider.style.setProperty("--fill", pct + "%");
+  }
+
+  /* ---------- controls ---------- */
+  var playing = false, rafId = null, playStart = 0;
+  var PLAY_MS = 8000;
+  var playBtn = document.getElementById("play");
+  var playText = document.getElementById("play-text");
+  var playIcon = document.getElementById("play-icon");
+
+  function setPlayUI(){
+    playText.textContent = playing ? "暂停" : (curK >= TOTAL ? "重新播放扫描" : "播放扫描");
+    playIcon.innerHTML = playing
+      ? '<rect x="2.5" y="1.5" width="3.4" height="11" fill="currentColor"/><rect x="8.1" y="1.5" width="3.4" height="11" fill="currentColor"/>'
+      : '<path d="M3 1.5v11l9-5.5z" fill="currentColor"/>';
+  }
+  function stopPlay(){
+    playing = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
+    setPlayUI();
+  }
+  function playFrame(now){
+    if (!playing) return;
+    var t = Math.min(1, (now - playStart) / PLAY_MS);
+    var k = Math.round(10 + (TOTAL - 10) * Math.pow(t, 1.7));
+    slider.value = String(k / TOTAL * 100);
+    setK(k);
+    if (t < 1){ rafId = requestAnimationFrame(playFrame); }
+    else { stopPlay(); }
+  }
+  playBtn.addEventListener("click", function(){
+    if (playing){ stopPlay(); return; }
+    playing = true;
+    playStart = performance.now();
+    setPlayUI();
+    rafId = requestAnimationFrame(playFrame);
+  });
+
+  slider.addEventListener("input", function(){
+    if (playing) stopPlay();
+    setK(parseFloat(slider.value) / 100 * TOTAL);
+    setPlayUI();
+  });
+
+  var chips = document.querySelectorAll(".chip[data-pct]");
+  for (var ci = 0; ci < chips.length; ci++){
+    chips[ci].addEventListener("click", function(){
+      if (playing) stopPlay();
+      var pct = parseFloat(this.getAttribute("data-pct"));
+      slider.value = String(pct);
+      setK(pct / 100 * TOTAL);
+      setPlayUI();
+    });
+  }
+
+  setK(0.10 * TOTAL);
+  setPlayUI();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var N = 64, TOTAL = N * N;
+
+  /* deterministic RNG */
+  function mulberry32(seed){
+    return function(){
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var rng = mulberry32(20261230);
+
+  /* target: program-generated 影, 64x64 grayscale */
+  var target = new Float64Array(TOTAL);
+  (function makeTarget(){
+    var c = document.createElement("canvas"); c.width = N; c.height = N;
+    var g = c.getContext("2d");
+    g.clearRect(0,0,N,N);
+    g.fillStyle = "#fff";
+    g.font = "700 46px 'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("影", N/2, N/2 + 2);
+    var d = g.getImageData(0,0,N,N).data;
+    for (var i = 0; i < TOTAL; i++) target[i] = Math.pow(d[i*4+3] / 255, 0.9);
+  })();
+
+  /* fixed sensor noise (sigma = 0.022) */
+  var noise = new Float64Array(TOTAL);
+  (function makeNoise(){
+    for (var i = 0; i < TOTAL; i += 2){
+      var u = Math.max(rng(), 1e-9), v = rng();
+      var r = Math.sqrt(-2 * Math.log(u));
+      noise[i] = r * Math.cos(2 * Math.PI * v) * 0.022;
+      if (i + 1 < TOTAL) noise[i+1] = r * Math.sin(2 * Math.PI * v) * 0.022;
+    }
+  })();
+
+  /* PSF speckle points (fixed layout, radius scales with blur) */
+  var K = 70, speck = [];
+  for (var k = 0; k < K; k++){
+    speck.push({
+      ang: rng() * 2 * Math.PI,
+      frac: Math.pow(rng(), 0.6),
+      w: 0.3 + rng() * 1.5
+    });
+  }
+  function buildPSF(blur){ /* blur 0..100 */
+    var R = 1.5 + blur / 100 * 16.5;
+    var a = Math.min(1, 0.25 + 1.1 * blur / 100); /* diffuse fraction */
+    var h = new Float64Array(TOTAL), sig = 0.85, sum = 0;
+    for (var k = 0; k < K; k++){
+      var cx = Math.cos(speck[k].ang) * speck[k].frac * R;
+      var cy = Math.sin(speck[k].ang) * speck[k].frac * R;
+      var ix = Math.round(cx), iy = Math.round(cy);
+      for (var dy = -3; dy <= 3; dy++)
+        for (var dx = -3; dx <= 3; dx++){
+          var ddx = dx - (cx - ix), ddy = dy - (cy - iy);
+          var val = speck[k].w * Math.exp(-(ddx*ddx + ddy*ddy) / (2 * sig * sig));
+          h[((iy + dy + N) % N) * N + ((ix + dx + N) % N)] += val;
+          sum += val;
+        }
+    }
+    for (var i = 0; i < TOTAL; i++) h[i] = h[i] / sum * a;
+    h[0] += 1 - a; /* residual direct light */
+    return h;
+  }
+
+  /* iterative radix-2 FFT, in place on re/im Float64Arrays (length N) */
+  function fft1d(re, im, invert){
+    var n = re.length, i, j, len, ang, wr, wi, ur, ui, vr, vi, tr, ti;
+    for (i = 1, j = 0; i < n; i++){
+      var bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j){
+        tr = re[i]; re[i] = re[j]; re[j] = tr;
+        ti = im[i]; im[i] = im[j]; im[j] = ti;
+      }
+    }
+    for (len = 2; len <= n; len <<= 1){
+      ang = 2 * Math.PI / len * (invert ? 1 : -1);
+      wr = Math.cos(ang); wi = Math.sin(ang);
+      for (i = 0; i < n; i += len){
+        var cwr = 1, cwi = 0;
+        for (j = 0; j < len / 2; j++){
+          var a1 = i + j, a2 = i + j + len / 2;
+          ur = re[a1]; ui = im[a1];
+          vr = re[a2] * cwr - im[a2] * cwi;
+          vi = re[a2] * cwi + im[a2] * cwr;
+          re[a1] = ur + vr; im[a1] = ui + vi;
+          re[a2] = ur - vr; im[a2] = ui - vi;
+          tr = cwr * wr - cwi * wi; cwi = cwr * wi + cwi * wr; cwr = tr;
+        }
+      }
+    }
+    if (invert) for (i = 0; i < n; i++){ re[i] /= n; im[i] /= n; }
+  }
+  var rowRe = new Float64Array(N), rowIm = new Float64Array(N);
+  function fft2(re, im, invert){
+    var x, y;
+    for (y = 0; y < N; y++){
+      for (x = 0; x < N; x++){ rowRe[x] = re[y*N+x]; rowIm[x] = im[y*N+x]; }
+      fft1d(rowRe, rowIm, invert);
+      for (x = 0; x < N; x++){ re[y*N+x] = rowRe[x]; im[y*N+x] = rowIm[x]; }
+    }
+    for (x = 0; x < N; x++){
+      for (y = 0; y < N; y++){ rowRe[y] = re[y*N+x]; rowIm[y] = im[y*N+x]; }
+      fft1d(rowRe, rowIm, invert);
+      for (y = 0; y < N; y++){ re[y*N+x] = rowRe[y]; im[y*N+x] = rowIm[y]; }
+    }
+  }
+
+  /* target spectrum, computed once */
+  var Xre = new Float64Array(target), Xim = new Float64Array(TOTAL);
+  fft2(Xre, Xim, false);
+
+  var Hre, Him, Yre, Yim, sensor, psf;
+  function measure(blur){
+    psf = buildPSF(blur);
+    Hre = new Float64Array(psf); Him = new Float64Array(TOTAL);
+    fft2(Hre, Him, false);
+    var yre = new Float64Array(TOTAL), yim = new Float64Array(TOTAL);
+    for (var i = 0; i < TOTAL; i++){
+      yre[i] = Hre[i] * Xre[i] - Him[i] * Xim[i];
+      yim[i] = Hre[i] * Xim[i] + Him[i] * Xre[i];
+    }
+    fft2(yre, yim, true);
+    sensor = new Float64Array(TOTAL);
+    for (var j = 0; j < TOTAL; j++) sensor[j] = yre[j] + noise[j];
+    Yre = new Float64Array(sensor); Yim = new Float64Array(TOTAL);
+    fft2(Yre, Yim, false);
+  }
+  function reconstruct(lambda){
+    var re = new Float64Array(TOTAL), im = new Float64Array(TOTAL);
+    for (var i = 0; i < TOTAL; i++){
+      var den = Hre[i]*Hre[i] + Him[i]*Him[i] + lambda;
+      /* conj(H) * Y / (|H|^2 + lambda) */
+      re[i] = (Hre[i] * Yre[i] + Him[i] * Yim[i]) / den;
+      im[i] = (Hre[i] * Yim[i] - Him[i] * Yre[i]) / den;
+    }
+    fft2(re, im, true);
+    return re;
+  }
+
+  /* rendering */
+  var cvT = document.getElementById("ll-target");
+  var cvS = document.getElementById("ll-sensor");
+  var cvR = document.getElementById("ll-recon");
+  var cvP = document.getElementById("ll-psf");
+  var blurSlider = document.getElementById("ll-blur");
+  var regSlider = document.getElementById("ll-reg");
+  var blurVal = document.getElementById("ll-blur-val");
+  var regVal = document.getElementById("ll-reg-val");
+  var psnrEl = document.getElementById("ll-psnr");
+  var caption = document.getElementById("ll-caption");
+
+  function clamp01(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function paint(cv, fn){
+    var g = cv.getContext("2d");
+    var img = g.createImageData(N, N), d = img.data;
+    for (var i = 0; i < TOTAL; i++){
+      var rgb = fn(i);
+      d[i*4] = rgb[0]; d[i*4+1] = rgb[1]; d[i*4+2] = rgb[2]; d[i*4+3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+  }
+  paint(cvT, function(i){
+    var t = clamp01(target[i]);
+    return [10 + 215*t, 18 + 228*t, 34 + 221*t];
+  });
+
+  function lambdaOf(t){ return Math.pow(10, -0.5 - 4.5 * t / 100); }
+
+  function render(){
+    var blur = parseFloat(blurSlider.value);
+    var t = parseFloat(regSlider.value);
+    var lambda = lambdaOf(t);
+    blurSlider.style.setProperty("--fill", blur + "%");
+    regSlider.style.setProperty("--fill", t + "%");
+    blurVal.textContent = "半径 ≈ " + (1.5 + blur / 100 * 16.5).toFixed(0) + " px";
+    regVal.textContent = "λ = " + lambda.toExponential(0).replace("e", "×10^");
+
+    measure(blur);
+    var recon = reconstruct(lambda);
+
+    paint(cvS, function(i){
+      var v = clamp01(sensor[i] / 0.75);
+      return [6 + 60*v, 12 + 190*v, 26 + 212*v];
+    });
+    paint(cvR, function(i){
+      var v = clamp01(recon[i]);
+      return [8 + 247*v, 12 + 232*v, 24 + 196*v];
+    });
+    /* PSF thumbnail: fftshift so the center is in the middle */
+    var pmax = 0;
+    for (var i = 0; i < TOTAL; i++) if (psf[i] > pmax) pmax = psf[i];
+    paint(cvP, function(i){
+      /* zoom into the central 36x36 so the spread is visible */
+      var x = Math.round(((i % N) - N/2) * 36 / N), y = Math.round((((i / N) | 0) - N/2) * 36 / N);
+      var v = Math.pow(clamp01(psf[((y + N) % N)*N + ((x + N) % N)] / (pmax || 1)), 0.35);
+      return [6 + 40*v, 12 + 199*v, 26 + 212*v];
+    });
+
+    var mse = 0;
+    for (var j = 0; j < TOTAL; j++){
+      var diff = clamp01(recon[j]) - target[j];
+      mse += diff * diff;
+    }
+    mse /= TOTAL;
+    var psnr = 10 * Math.log10(1 / Math.max(mse, 1e-9));
+    psnrEl.textContent = psnr.toFixed(1);
+
+    if (lambda > 0.02) caption.textContent = "刹车踩太狠：图被抹平了";
+    else if (lambda < 2e-4 && blur > 55) caption.textContent = "去卷积太猛：噪声被放大了";
+    else if (blur < 25) caption.textContent = "模糊很轻，几乎不用算";
+    else caption.textContent = "甜蜜区：糊图被算回来了";
+  }
+
+  blurSlider.addEventListener("input", render);
+  regSlider.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
 </html>
