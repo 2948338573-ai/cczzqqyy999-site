@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <title>计算成像研究所｜没有镜头，也能拍照</title>
-<meta name="description" content="通信工程在读的计算成像个人站：每期 60 秒讲清一个成像黑科技，单像素相机与无透镜成像两个互动演示可亲手玩；另接网站搭建、Python 脚本、PPT 美化、MATLAB 仿真辅导与简历优化。" />
+<meta name="description" content="通信工程在读的计算成像个人站：每期 60 秒讲清一个成像黑科技，单像素相机与无透镜成像两个互动演示可亲手玩；另接网站搭建、Python 脚本、PPT 美化、MATLAB、STM32/单片机与通信系统仿真辅导、简历优化。" />
 <link rel="canonical" href="https://cczzqqyy999.me/" />
 <meta property="og:title" content="计算成像研究所｜没有镜头，也能拍照" />
-<meta property="og:description" content="通信工程在读的计算成像个人站：每期 60 秒讲清一个成像黑科技，单像素相机与无透镜成像两个互动演示可亲手玩；另接网站搭建、Python 脚本、PPT 美化、MATLAB 仿真辅导与简历优化。" />
+<meta property="og:description" content="通信工程在读的计算成像个人站：每期 60 秒讲清一个成像黑科技，单像素相机与无透镜成像两个互动演示可亲手玩；另接网站搭建、Python 脚本、PPT 美化、MATLAB、STM32/单片机与通信系统仿真辅导、简历优化。" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://cczzqqyy999.me/" />
 <meta property="og:image" content="https://cczzqqyy999.me/og-cover.png" />
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="计算成像研究所｜没有镜头，也能拍照" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="计算成像研究所｜没有镜头，也能拍照" />
-<meta name="twitter:description" content="通信工程在读的计算成像个人站：每期 60 秒讲清一个成像黑科技，单像素相机与无透镜成像两个互动演示可亲手玩；另接网站搭建、Python 脚本、PPT 美化、MATLAB 仿真辅导与简历优化。" />
+<meta name="twitter:description" content="通信工程在读的计算成像个人站：每期 60 秒讲清一个成像黑科技，单像素相机与无透镜成像两个互动演示可亲手玩；另接网站搭建、Python 脚本、PPT 美化、MATLAB、STM32/单片机与通信系统仿真辅导、简历优化。" />
 <meta name="twitter:image" content="https://cczzqqyy999.me/og-cover.png" />
 <script type="application/ld+json">
 {
@@ -25,7 +25,7 @@
   "@type": "WebSite",
   "name": "计算成像研究所",
   "url": "https://cczzqqyy999.me/",
-  "description": "通信工程在读的计算成像个人站：每期 60 秒讲清一个成像黑科技，单像素相机与无透镜成像两个互动演示可亲手玩；另接网站搭建、Python 脚本、PPT 美化、MATLAB 仿真辅导与简历优化。",
+  "description": "通信工程在读的计算成像个人站：每期 60 秒讲清一个成像黑科技，单像素相机与无透镜成像两个互动演示可亲手玩；另接网站搭建、Python 脚本、PPT 美化、MATLAB、STM32/单片机与通信系统仿真辅导、简历优化。",
   "inLanguage": "zh-CN"
 }
 </script>
@@ -438,6 +438,89 @@
     .term-body{font-size:10.5px;padding:11px 12px}
   }
 
+
+  /* ---------- STM32 chip / OLED mockup (pure CSS) ---------- */
+  .stm-scene{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+  .stm-mod{text-align:center;flex:none;min-width:0}
+  .stm-cap{font-size:11px;color:#9fb4c0;font-family:var(--mono);margin-top:7px;white-space:nowrap}
+  .stm-wire{flex:0 1 24px;min-width:10px;height:2px;
+    background:repeating-linear-gradient(90deg,#e8a33d 0 5px,transparent 5px 9px)}
+  .sensor{width:50px;height:74px;margin:0 auto;border-radius:8px;position:relative;
+    background:radial-gradient(rgba(255,255,255,.28) 1.6px,transparent 2.2px) 0 0/11px 11px,
+      linear-gradient(180deg,#2a8a7f,#1c6a61);
+    border:1px solid #3fae9f;display:flex;align-items:center;justify-content:center}
+  .sensor b{color:#ffffff;font-size:11.5px;letter-spacing:.06em;background:rgba(20,60,55,.55);
+    border-radius:5px;padding:2px 5px}
+  .sensor-pins{display:flex;gap:7px;justify-content:center;margin-top:3px}
+  .sensor-pins i{width:3.5px;height:11px;background:#c8b98a;border-radius:2px}
+  .chip-wrap{display:flex;align-items:center}
+  .chip-pins{display:grid;gap:7px}
+  .chip-pins i{width:11px;height:4px;background:#c8b98a;border-radius:2px}
+  .chip{width:86px;height:86px;border-radius:10px;position:relative;
+    background:linear-gradient(150deg,#37485a,#1e2933);border:1px solid #54687a;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e8f2ff}
+  .chip::before{content:"";position:absolute;top:8px;left:8px;width:7px;height:7px;border-radius:50%;
+    border:1.5px solid #8fd3c7}
+  .chip b{font-size:16px;letter-spacing:.05em}
+  .chip span{font-family:var(--mono);font-size:10px;color:#8fd3c7}
+  .oled{width:112px;border-radius:8px;background:#10181f;border:2px solid #43545f;
+    padding:9px 11px;font-family:var(--mono);text-align:left}
+  .oled .oled-t{font-size:9.5px;letter-spacing:.16em;color:#5f7a89}
+  .oled .oled-v{font-size:14px;font-weight:700;line-height:1.5;color:#8fd3c7;white-space:nowrap}
+  .oled .oled-v.amber{color:#f0b35e}
+  .stm-scene.big{gap:12px}
+  .stm-scene.big .sensor{width:84px;height:124px}
+  .stm-scene.big .sensor b{font-size:15px;padding:3px 8px}
+  .stm-scene.big .chip{width:148px;height:148px}
+  .stm-scene.big .chip b{font-size:25px}
+  .stm-scene.big .chip span{font-size:12.5px}
+  .stm-scene.big .chip-pins{gap:11px}
+  .stm-scene.big .chip-pins i{width:16px;height:5px}
+  .stm-scene.big .oled{width:186px;padding:14px 16px}
+  .stm-scene.big .oled .oled-t{font-size:11px}
+  .stm-scene.big .oled .oled-v{font-size:22px}
+  .stm-scene.big .stm-cap{font-size:12.5px}
+  .curve-box{margin-top:18px;background:#2c3b47;border:1px solid var(--line-soft);
+    border-radius:14px;padding:16px 18px 10px}
+  .curve-box svg{display:block;width:100%;height:auto}
+  .curve-cap{font-size:12.5px;color:#9fb4c0;margin:6px 0 4px;font-family:var(--mono)}
+  .cta-note{margin:14px 0 0;font-size:13.5px;color:var(--faint)}
+  .cta-note a{color:var(--cyan-soft);font-weight:600}
+  @media (max-width:640px){
+    .stm-scene{gap:5px}
+    .sensor{width:42px;height:64px}
+    .chip{width:72px;height:72px}
+    .chip b{font-size:13.5px}
+    .oled{width:96px;padding:7px 8px}
+    .oled .oled-v{font-size:11px}
+    .stm-scene.big{gap:5px}
+    .stm-scene.big .sensor{width:50px;height:78px}
+    .stm-scene.big .sensor b{font-size:11px;padding:2px 4px}
+    .stm-scene.big .chip{width:90px;height:90px}
+    .stm-scene.big .chip b{font-size:16px}
+    .stm-scene.big .chip span{font-size:10px}
+    .stm-scene.big .chip-pins{gap:7px}
+    .stm-scene.big .chip-pins i{width:10px;height:4px}
+    .stm-scene.big .oled{width:112px;padding:9px 10px}
+    .stm-scene.big .oled .oled-v{font-size:12.5px}
+    .stm-scene.big .stm-cap{font-size:10.5px}
+  }
+
+
+  /* ---------- comm constellation / BER mockup ---------- */
+  .comm-scene{display:flex;gap:12px;width:100%;align-items:flex-start}
+  .comm-panel{flex:1;min-width:0;text-align:center}
+  .comm-panel canvas{display:block;width:100%;height:auto;border:1px solid rgba(143,211,199,.25);
+    border-radius:12px;background:#22303c}
+  .comm-cap{font-size:11.5px;color:#9fb4c0;font-family:var(--mono);margin-top:7px}
+  .comm-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+  .comm-row .comm-cap{color:var(--faint);font-size:12.5px}
+  .mini-case-grid .mini-case:last-child{grid-column:1 / -1}
+  @media (max-width:640px){
+    .comm-row{grid-template-columns:minmax(0,1fr)}
+    .comm-scene{gap:8px}
+  }
+
   /* ---------- case detail pages ---------- */
   .btn-detail{
     display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:14px;
@@ -762,7 +845,7 @@
       <h1>没有镜头，<br />也能<span class="glow">拍照</span>。</h1>
       <p class="hero-sub">
         这里是<strong>计算成像研究所</strong>——我的个人大本营。一边做科普：<strong>每期 60 秒，讲清一个成像黑科技</strong>，
-        视频里讲过的原理，网页上都能亲手玩；一边接单：网站、脚本、PPT、仿真辅导、简历优化。
+        视频里讲过的原理，网页上都能亲手玩；一边接单：网站、脚本、PPT、MATLAB、单片机与通信仿真辅导、简历优化。
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#/lab">进入实验室 →</a>
@@ -824,10 +907,12 @@
           <div class="price-row"><div><h3>网站搭建</h3><p>个人主页 / 作品集 / 工具演示站，手机适配。</p></div><span class="amount">¥299 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/web">看案例</a></div></div>
           <div class="price-row"><div><h3>Python 脚本定制</h3><p>数据处理、批量文件、自动化小工具。</p></div><span class="amount">¥99 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/python">看案例</a></div></div>
           <div class="price-row"><div><h3>PPT 美化 / 路演</h3><p>版式重排、图表重绘、路演逻辑梳理。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/ppt">看案例</a></div></div>
-          <div class="price-row"><div><h3>MATLAB 仿真辅导</h3><p>信号处理、成像仿真讲解与调试。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/matlab">看案例</a></div></div>
+          <div class="price-row"><div><h3>MATLAB 仿真辅导</h3><p>图像 / 计算成像仿真：重建、去卷积与算法复现讲解。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/matlab">看案例</a></div></div>
+          <div class="price-row"><div><h3>STM32 / 单片机仿真辅导</h3><p>Proteus 仿真、传感器采集、串口与显示调试讲解。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/stm32">看案例</a></div></div>
+          <div class="price-row"><div><h3>通信系统仿真</h3><p>调制解调、星座图、误码率曲线、OFDM 基础仿真讲解。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/comm">看案例</a></div></div>
           <div class="price-row"><div><h3>简历优化</h3><p>结构重排、经历提炼、成果量化。</p></div><span class="amount">¥49 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/resume">看案例</a></div></div>
         </div>
-        <p class="svc-note">都在闲鱼上架，先私信聊需求、确认报价再拍，平台担保。价格为起价。</p>
+        <p class="svc-note">先私信聊需求、确认报价再拍，闲鱼平台担保。价格为起价；STM32 与通信仿真闲鱼帖筹备中，可先看案例。</p>
       </div>
     </section>
 
@@ -838,6 +923,8 @@
           <a class="mini-case" href="#/case/web"><span class="mini-case-title">网站搭建</span><span class="mini-case-foot"><span class="mini-case-price">¥299 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
           <a class="mini-case" href="#/case/ppt"><span class="mini-case-title">PPT 美化 / 路演</span><span class="mini-case-foot"><span class="mini-case-price">¥199 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
           <a class="mini-case" href="#/case/matlab"><span class="mini-case-title">MATLAB 仿真</span><span class="mini-case-foot"><span class="mini-case-price">¥199 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
+          <a class="mini-case" href="#/case/stm32"><span class="mini-case-title">STM32 单片机仿真</span><span class="mini-case-foot"><span class="mini-case-price">¥199 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
+          <a class="mini-case" href="#/case/comm"><span class="mini-case-title">通信系统仿真</span><span class="mini-case-foot"><span class="mini-case-price">¥199 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
           <a class="mini-case" href="#/case/python"><span class="mini-case-title">Python 脚本</span><span class="mini-case-foot"><span class="mini-case-price">¥99 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
           <a class="mini-case" href="#/case/resume"><span class="mini-case-title">简历优化</span><span class="mini-case-foot"><span class="mini-case-price">¥49 <small>起</small></span><span class="mini-case-arrow" aria-hidden="true">→</span></span></a>
         </div>
@@ -1206,7 +1293,7 @@
       <div class="sec-head">
         <div class="sec-tag">SERVICES</div>
         <h1>接单服务</h1>
-        <p class="sec-desc">都在闲鱼上架，先私信聊需求、确认报价再拍，平台担保。价格为起价，具体按需求复杂度定。</p>
+        <p class="sec-desc">先私信聊需求、确认报价再拍，平台担保。价格为起价，具体按需求复杂度定；STM32 与通信仿真闲鱼帖筹备中，可先看案例了解。</p>
       </div>
 
       <div class="price-list">
@@ -1226,9 +1313,19 @@
           <div class="price-actions"><a class="svc-link" href="#/case/ppt">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1113460436159" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div>
         </div>
         <div class="price-row">
-          <div><h3>MATLAB 仿真辅导</h3><p>信号处理、成像仿真代码讲解与调试，陪你把图跑出来。</p></div>
+          <div><h3>MATLAB 仿真辅导</h3><p>图像 / 计算成像仿真代码讲解与调试，陪你把图跑出来。</p></div>
           <span class="amount">¥199 <small>起</small></span>
           <div class="price-actions"><a class="svc-link" href="#/case/matlab">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1110217263624" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div>
+        </div>
+        <div class="price-row">
+          <div><h3>STM32 / 单片机仿真辅导</h3><p>Proteus 仿真、传感器采集、串口与显示调试讲解，51 单片机同理。</p></div>
+          <span class="amount">¥199 <small>起</small></span>
+          <div class="price-actions"><a class="svc-link" href="#/case/stm32">看案例</a></div>
+        </div>
+        <div class="price-row">
+          <div><h3>通信系统仿真</h3><p>通信原理专项：调制解调、星座图、误码率曲线、OFDM 基础仿真讲解。</p></div>
+          <span class="amount">¥199 <small>起</small></span>
+          <div class="price-actions"><a class="svc-link" href="#/case/comm">看案例</a></div>
         </div>
         <div class="price-row">
           <div><h3>简历优化</h3><p>结构重排、经历提炼、成果量化，交付可编辑源文件。</p></div>
@@ -1368,6 +1465,65 @@
             </div>
           </article>
 
+          <article class="case-card" id="case-stm32">
+            <span class="case-tag">演示样例</span>
+            <h3>STM32 温湿度监测仿真</h3>
+            <p class="case-scene">课设环境监测样例：DHT11 采集温湿度，STM32 处理后 OLED 显示、串口上报，Proteus 里全程仿真跑通。</p>
+            <div class="case-visual" aria-hidden="true">
+              <div class="stm-scene">
+                <div class="stm-mod">
+                  <div class="sensor"><b>DHT11</b></div>
+                  <div class="sensor-pins"><i></i><i></i><i></i></div>
+                  <div class="stm-cap">温湿度传感器</div>
+                </div>
+                <div class="stm-wire"></div>
+                <div class="stm-mod">
+                  <div class="chip-wrap">
+                    <div class="chip-pins"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="chip"><b>STM32</b><span>F103C8T6</span></div>
+                    <div class="chip-pins"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="stm-cap">主控芯片</div>
+                </div>
+                <div class="stm-wire"></div>
+                <div class="stm-mod">
+                  <div class="oled">
+                    <div class="oled-t">ENV MONITOR</div>
+                    <div class="oled-v">TEMP 26.4°C</div>
+                    <div class="oled-v amber">HUMI 58%</div>
+                  </div>
+                  <div class="stm-cap">OLED 显示</div>
+                </div>
+              </div>
+            </div>
+            <div class="case-foot">
+              <span class="case-price">¥199 <small>起</small></span>
+              <a class="btn-detail" href="#/case/stm32">查看案例详情 →</a>
+            </div>
+          </article>
+
+          <article class="case-card" id="case-comm">
+            <span class="case-tag">演示样例</span>
+            <h3>QPSK 误码率仿真</h3>
+            <p class="case-scene">通信原理课设样例：QPSK 调制过 AWGN 信道，画星座图、统计误码率，再和理论曲线对一对。</p>
+            <div class="case-visual">
+              <div class="comm-scene">
+                <div class="comm-panel">
+                  <canvas width="360" height="360" data-comm="constellation" aria-label="QPSK 星座图示意：四个象限各一团散点"></canvas>
+                  <div class="comm-cap">QPSK 星座图</div>
+                </div>
+                <div class="comm-panel">
+                  <canvas width="420" height="360" data-comm="ber" aria-label="误码率随信噪比下降的曲线示意"></canvas>
+                  <div class="comm-cap">BER vs Eb/N0</div>
+                </div>
+              </div>
+            </div>
+            <div class="case-foot">
+              <span class="case-price">¥199 <small>起</small></span>
+              <a class="btn-detail" href="#/case/comm">查看案例详情 →</a>
+            </div>
+          </article>
+
           <article class="case-card" id="case-python">
             <span class="case-tag">演示样例</span>
             <h3>Python 脚本：数据清洗自动化</h3>
@@ -1471,12 +1627,12 @@
         <article class="dir">
           <div class="dir-tag">SIGNAL &amp; IMAGE PROCESSING</div>
           <h3>信号与图像处理</h3>
-          <p>去噪、去卷积、频域分析：从噪声、模糊和不完整的测量里捞出有用信息。</p>
+          <p>去噪、去卷积、频域分析：从噪声、模糊和不完整的测量里捞出有用信息；通信原理的调制解调与误码率分析也在这一块。</p>
         </article>
         <article class="dir">
           <div class="dir-tag">SIMULATION &amp; REPRODUCTION</div>
           <h3>仿真与算法复现</h3>
-          <p>把论文公式变成能跑的代码，先仿真验证再谈硬件。MATLAB 与 Python 双栈。</p>
+          <p>把论文公式变成能跑的代码，先仿真验证再谈硬件；也做嵌入式与信号采集：STM32 / 51 单片机、传感器采集与串口调试。</p>
         </article>
       </div>
 
@@ -1485,6 +1641,11 @@
         <li>MATLAB</li>
         <li>信号处理</li>
         <li>图像重建</li>
+        <li>通信原理</li>
+        <li>信号与系统</li>
+        <li>STM32</li>
+        <li>Proteus</li>
+        <li>Keil</li>
         <li>前端可视化</li>
         <li>PPT 设计</li>
       </ul>
@@ -1825,6 +1986,259 @@
 
       <nav class="case-nav" aria-label="案例导航">
         <a href="#/case/ppt"><span>←<small>上一个案例</small>PPT 美化 / 路演</span></a>
+        <a class="next" href="#/case/stm32"><span><small>下一个案例</small>STM32 单片机仿真</span>→</a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- ============ DETAIL: STM32 ============ -->
+  <article class="detail" id="detail-stm32" hidden>
+    <div class="wrap">
+      <a class="back-link" href="#/cases">← 返回案例列表</a>
+      <div class="d-hero">
+        <div class="mock-rings" aria-hidden="true"></div>
+        <span class="case-tag">演示样例</span>
+        <h1>STM32 温湿度监测仿真：从电路到串口数据</h1>
+        <p class="d-value">DHT11 采集、OLED 显示、串口上报，一条链路在 Proteus 里仿真跑通——每一步为什么这样接、代码为什么这样写，都讲清楚。</p>
+        <div class="d-hero-foot">
+          <span class="d-price">¥199 <small>起</small></span>
+        </div>
+      </div>
+
+      <div class="d-sec">
+        <h2>项目背景</h2>
+        <p>课设要做环境监测，题目不难，卡点全在细节：<strong>仿真跑不通、OLED 不亮、串口没数据</strong>，还分不清是电路接错、时序不对还是波特率没对齐。这个样例就是把「传感器 → 主控 → 显示 / 上报」整条链路拆开，一段一段验证到通。</p>
+      </div>
+
+      <div class="d-sec">
+        <h2>我的做法</h2>
+        <div class="d-steps">
+          <div class="step"><span class="no">1</span><h3>需求拆解</h3><p>先把题目拆成模块：采集什么、显示什么、要不要上报与报警，逐项对到外设。</p></div>
+          <div class="step"><span class="no">2</span><h3>Proteus 电路搭建</h3><p>主控、传感器、OLED、串口虚拟终端逐个接好，引脚分配先画表再连线。</p></div>
+          <div class="step"><span class="no">3</span><h3>Keil 程序编写与讲解</h3><p>初始化、采集、显示、上报分层写，关键时序和寄存器配置逐段讲清。</p></div>
+          <div class="step"><span class="no">4</span><h3>仿真调试与现象验证</h3><p>改传感器数值看显示跟随、看串口输出格式，现象对上了才算跑通。</p></div>
+        </div>
+      </div>
+
+      <div class="d-sec">
+        <h2>成果展示</h2>
+        <div class="showcase">
+          <div class="stm-scene big" aria-hidden="true">
+            <div class="stm-mod">
+              <div class="sensor"><b>DHT11</b></div>
+              <div class="sensor-pins"><i></i><i></i><i></i></div>
+              <div class="stm-cap">单总线采集</div>
+            </div>
+            <div class="stm-wire"></div>
+            <div class="stm-mod">
+              <div class="chip-wrap">
+                <div class="chip-pins"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="chip"><b>STM32</b><span>F103C8T6</span></div>
+                <div class="chip-pins"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="stm-cap">主控 · 阈值判断</div>
+            </div>
+            <div class="stm-wire"></div>
+            <div class="stm-mod">
+              <div class="oled">
+                <div class="oled-t">ENV MONITOR</div>
+                <div class="oled-v">TEMP 26.4°C</div>
+                <div class="oled-v amber">HUMI 58%</div>
+              </div>
+              <div class="stm-cap">OLED · I2C 显示</div>
+            </div>
+          </div>
+          <div class="curve-box">
+            <svg viewBox="0 0 560 170" role="img" aria-label="仿真温度曲线示意：温度缓慢上升，超过 30 度阈值触发报警">
+              <line x1="48" y1="18" x2="48" y2="140" stroke="rgba(159,180,192,.45)" />
+              <line x1="48" y1="140" x2="536" y2="140" stroke="rgba(159,180,192,.45)" />
+              <line x1="48" y1="52" x2="536" y2="52" stroke="#f0b35e" stroke-dasharray="6 6" opacity=".75" />
+              <text x="54" y="44" font-size="12" fill="#f0b35e">报警阈值 30°C</text>
+              <polyline points="48,116 130,108 212,100 294,88 376,70 440,54 492,40 536,34" fill="none" stroke="#5fb3a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="440" cy="54" r="5" fill="#f0b35e" />
+              <text x="448" y="76" font-size="12" fill="#e8f2ff">超阈值 → 蜂鸣器报警</text>
+              <text x="10" y="26" font-size="12" fill="#9fb4c0">温度</text>
+              <text x="500" y="162" font-size="12" fill="#9fb4c0">时间 →</text>
+            </svg>
+            <p class="curve-cap">仿真现象示意：改传感器数值，显示与串口同步跟随；超阈值触发报警。</p>
+          </div>
+          <div class="d-table" aria-label="仿真参数表">
+            <div class="tr"><span class="th">主控</span><span class="td">STM32F103C8T6（51 单片机同理）</span></div>
+            <div class="tr"><span class="th">传感器</span><span class="td">DHT11 温湿度，单总线时序</span></div>
+            <div class="tr"><span class="th">显示</span><span class="td">0.96" OLED，I2C 接口</span></div>
+            <div class="tr"><span class="th">串口上报</span><span class="td">USART1 · 115200 · 周期输出温湿度</span></div>
+            <div class="tr"><span class="th">工具</span><span class="td">Proteus 仿真 + Keil 编译调试</span></div>
+          </div>
+          <div class="code-box" aria-label="代码结构示意">
+            <pre><span class="cm">// 代码结构示意（伪代码级，交付为带注释的完整工程）</span>
+<span class="kw">init</span>();            <span class="cm">// 时钟 / GPIO / I2C / USART 初始化</span>
+<span class="kw">while</span> (1) {
+  <span class="kw">read_sensor</span>();   <span class="cm">// DHT11 采集温湿度</span>
+  <span class="kw">oled_show</span>();     <span class="cm">// OLED 刷新显示</span>
+  <span class="kw">uart_report</span>();   <span class="cm">// 串口周期上报</span>
+  <span class="kw">check_alarm</span>();   <span class="cm">// 超阈值报警</span>
+}</pre>
+          </div>
+          <ul class="tech-row" aria-label="技术栈">
+            <li>Proteus</li><li>Keil MDK</li><li>C</li><li>GPIO / PWM / ADC</li><li>I2C</li><li>USART</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d-sec">
+        <h2>能做的范围</h2>
+        <div class="feat-grid">
+          <div class="feat"><h3>外设与采样</h3><p>GPIO 输入输出、PWM 调光调速、ADC 采样（光敏、电压、电位器等模拟量）。</p></div>
+          <div class="feat"><h3>传感器与显示</h3><p>DHT11 / DS18B20 等传感器采集，OLED / LCD 显示与菜单刷新。</p></div>
+          <div class="feat"><h3>通信模块</h3><p>串口通信与上位机联调，蓝牙 / WiFi 模块 AT 指令调试。51 单片机同理。</p></div>
+        </div>
+      </div>
+
+      <div class="d-two">
+        <div class="d-panel">
+          <h3>交付清单</h3>
+          <ul>
+            <li>Proteus 仿真工程，能自己改参数、改数值</li>
+            <li>程序源码 + 逐段注释，关键时序讲清</li>
+            <li>调试讲解：现象怎么验证、报错怎么定位</li>
+            <li>现象截图 / 录屏说明，对照着复现</li>
+          </ul>
+        </div>
+        <div class="d-panel">
+          <h3>适合谁</h3>
+          <p>课设、实验卡在仿真跑不通的人；电路接了、代码写了，但显示不亮、串口没数据，想有人陪着一段一段排查、把原理讲明白的人。</p>
+        </div>
+      </div>
+
+      <div class="d-sec">
+        <h2>报价说明</h2>
+        <p>最终报价看：功能模块数（采集 / 显示 / 通信 / 报警各算一块）、是否带讲解、截止时间。把题目、已有电路图或代码发我，先判断能不能做、卡在哪。</p>
+      </div>
+
+      <div class="d-cta">
+        <h2>你的仿真卡在哪一步？</h2>
+        <p>复制需求模板，填好后私信咨询，附上题目或已有电路 / 代码截图。交易走闲鱼担保。</p>
+        <div class="case-btns">
+          <button class="btn btn-primary" type="button" data-copy>复制需求模板</button>
+        </div>
+        <textarea class="tpl-box" readonly aria-label="单片机仿真需求模板">我想做单片机仿真：芯片型号（STM32/51）｜要实现的功能｜已有材料（题目/电路图/代码）｜截止时间</textarea>
+        <p class="cta-note">闲鱼帖子筹备中，可先借 <a href="https://www.goofish.com/item?id=1110217263624" target="_blank" rel="noopener">MATLAB 仿真帖</a> 私信咨询（借帖联系，不是 STM32 帖）。</p>
+      </div>
+
+      <nav class="case-nav" aria-label="案例导航">
+        <a href="#/case/matlab"><span>←<small>上一个案例</small>MATLAB 仿真</span></a>
+        <a class="next" href="#/case/comm"><span><small>下一个案例</small>通信系统仿真</span>→</a>
+      </nav>
+    </div>
+  </article>
+
+  <!-- ============ DETAIL: COMM ============ -->
+  <article class="detail" id="detail-comm" hidden>
+    <div class="wrap">
+      <a class="back-link" href="#/cases">← 返回案例列表</a>
+      <div class="d-hero">
+        <div class="mock-rings" aria-hidden="true"></div>
+        <span class="case-tag">演示样例</span>
+        <h1>QPSK 误码率仿真：星座图与 BER 曲线</h1>
+        <p class="d-value">通信原理专项，和 MATLAB 成像仿真分开：比特流调制、加噪、解调判决，再把误码率和理论曲线对上——每一步的公式和代码对应着讲。</p>
+        <div class="d-hero-foot">
+          <span class="d-price">¥199 <small>起</small></span>
+        </div>
+      </div>
+
+      <div class="d-sec">
+        <h2>项目背景</h2>
+        <p>通信原理课设要仿真调制解调并分析误码率，最常见的卡点是：<strong>星座图散成一团分不清、BER 曲线和理论对不上、信噪比定义搞混</strong>（Eb/N0 和 SNR 差一个比特率因子）。这个样例把 QPSK 链路完整跑一遍，并逐项对齐理论。</p>
+      </div>
+
+      <div class="d-sec">
+        <h2>我的做法</h2>
+        <div class="d-steps">
+          <div class="step"><span class="no">1</span><h3>信号建模</h3><p>随机比特流、格雷映射，符号能量归一化，先把 Eb/N0 的定义定死。</p></div>
+          <div class="step"><span class="no">2</span><h3>调制与加噪</h3><p>QPSK 映射到 I/Q 两路，过 AWGN 信道，按目标 Eb/N0 算噪声方差。</p></div>
+          <div class="step"><span class="no">3</span><h3>解调判决</h3><p>按象限硬判决还原比特，星座图上看散点离判决边界有多远。</p></div>
+          <div class="step"><span class="no">4</span><h3>BER 统计与理论对比</h3><p>逐个 SNR 点统计误码率，和 Q 函数理论曲线画在一起，偏差讲清来源。</p></div>
+        </div>
+      </div>
+
+      <div class="d-sec">
+        <h2>成果展示</h2>
+        <div class="showcase">
+          <div class="comm-row">
+            <div class="comm-panel">
+              <canvas width="560" height="560" data-comm="constellation" aria-label="QPSK 星座图：四个象限各一团高斯散点，中心为理想星座点"></canvas>
+              <div class="comm-cap">接收星座图（示意）· 四团散点对应 00 / 01 / 11 / 10</div>
+            </div>
+            <div class="comm-panel">
+              <canvas width="640" height="560" data-comm="ber" aria-label="BER 随 Eb/N0 变化曲线：仿真点与理论曲线基本重合"></canvas>
+              <div class="comm-cap">BER vs Eb/N0（示意）· 仿真点贴合理论曲线</div>
+            </div>
+          </div>
+          <p style="margin:16px 0 0;color:var(--muted);font-size:14px">上面两张图是浏览器现场按同一原理画的示意：星座图看判决裕量，BER 曲线看仿真与理论是否对齐——这正是交付时要验证的两件事。</p>
+          <div class="d-table" aria-label="仿真参数表">
+            <div class="tr"><span class="th">调制方式</span><span class="td">QPSK，格雷映射</span></div>
+            <div class="tr"><span class="th">信道</span><span class="td">AWGN 加性高斯白噪声</span></div>
+            <div class="tr"><span class="th">符号数</span><span class="td">每 SNR 点 2×10^5 符号（可调）</span></div>
+            <div class="tr"><span class="th">SNR 范围</span><span class="td">Eb/N0 = 0–10 dB，步进 1 dB</span></div>
+            <div class="tr"><span class="th">对比基准</span><span class="td">理论 BER = Q(√(2Eb/N0))</span></div>
+          </div>
+          <div class="code-box" aria-label="代码结构示意">
+            <pre><span class="cm">% 代码结构示意（伪代码级，交付为完整可运行代码）</span>
+<span class="kw">bits</span>    = rand_bits(N);              <span class="cm">% 随机比特流</span>
+<span class="kw">symbols</span> = qpsk_mod(bits);            <span class="cm">% 格雷映射到 I/Q</span>
+<span class="kw">for</span> ebno = 0:10
+  <span class="kw">rx</span>   = awgn(symbols, ebno);        <span class="cm">% 按 Eb/N0 加噪</span>
+  <span class="kw">ber</span>  = count_errors(qpsk_demod(rx), bits);
+<span class="kw">end</span>
+<span class="kw">plot</span>(ber, theory_qpsk);             <span class="cm">% 仿真 vs 理论</span></pre>
+          </div>
+          <ul class="tech-row" aria-label="技术栈">
+            <li>MATLAB / Python</li><li>QPSK / QAM</li><li>AWGN</li><li>BER 分析</li><li>FFT 频谱</li><li>OFDM 基础</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="d-sec">
+        <h2>能做的范围</h2>
+        <div class="feat-grid">
+          <div class="feat"><h3>调制解调</h3><p>AM / FM 模拟调制，ASK / FSK / PSK / QAM 数字调制，调制—信道—解调全链路。</p></div>
+          <div class="feat"><h3>图形与指标分析</h3><p>星座图、眼图、BER 曲线，采样与 FFT 频谱分析，仿真与理论对照。</p></div>
+          <div class="feat"><h3>系统专题</h3><p>信道编码基础（汉明码、卷积码入门）、OFDM 基础仿真（子载波、循环前缀）。</p></div>
+        </div>
+      </div>
+
+      <div class="d-two">
+        <div class="d-panel">
+          <h3>交付清单</h3>
+          <ul>
+            <li>仿真代码 + 逐段注释，能自己改参数</li>
+            <li>结果图：星座图 / BER 曲线，可进报告</li>
+            <li>原理讲解：公式与代码逐段对应</li>
+          </ul>
+        </div>
+        <div class="d-panel">
+          <h3>适合谁</h3>
+          <p>通信原理、信号与系统课设卡在仿真的人；曲线画出来了但和理论对不上、不知道错在哪一步的人。</p>
+        </div>
+      </div>
+
+      <div class="d-sec">
+        <h2>报价说明</h2>
+        <p>最终报价看：调制方式与模块数（单链路还是带编码 / OFDM）、是否带讲解、截止时间。把题目发我，先判断能不能做。</p>
+      </div>
+
+      <div class="d-cta">
+        <h2>你的通信仿真卡在哪一步？</h2>
+        <p>复制需求模板，填好后私信咨询，附上题目或已有代码截图。交易走闲鱼担保。</p>
+        <div class="case-btns">
+          <button class="btn btn-primary" type="button" data-copy>复制需求模板</button>
+        </div>
+        <textarea class="tpl-box" readonly aria-label="通信仿真需求模板">我想做通信仿真：题目/调制方式｜已有材料｜要交付什么｜截止时间</textarea>
+        <p class="cta-note">闲鱼帖子筹备中，可先借 <a href="https://www.goofish.com/item?id=1110217263624" target="_blank" rel="noopener">MATLAB 仿真帖</a> 私信咨询（借帖联系，不是通信仿真帖）。</p>
+      </div>
+
+      <nav class="case-nav" aria-label="案例导航">
+        <a href="#/case/stm32"><span>←<small>上一个案例</small>STM32 单片机仿真</span></a>
         <a class="next" href="#/case/python"><span><small>下一个案例</small>Python 脚本</span>→</a>
       </nav>
     </div>
@@ -1935,7 +2349,7 @@
       </div>
 
       <nav class="case-nav" aria-label="案例导航">
-        <a href="#/case/matlab"><span>←<small>上一个案例</small>MATLAB 仿真</span></a>
+        <a href="#/case/comm"><span>←<small>上一个案例</small>通信系统仿真</span></a>
         <a class="next" href="#/case/resume"><span><small>下一个案例</small>简历优化</span>→</a>
       </nav>
     </div>
@@ -2575,7 +2989,7 @@
 (function(){
   "use strict";
   /* ---------- 总分路由：#/ 首页，#/lab 等子页面，#/case/<slug> 案例详情 ---------- */
-  var caseSlugs = ["web", "ppt", "matlab", "python", "resume"];
+  var caseSlugs = ["web", "ppt", "matlab", "stm32", "comm", "python", "resume"];
   var pages = document.querySelectorAll(".page[data-page]");
   var root = document.getElementById("detail-root");
   var navLinks = document.querySelectorAll(".nav a[data-nav]");
@@ -2591,6 +3005,8 @@
     "case-web": "网站搭建案例｜计算成像研究所",
     "case-ppt": "PPT 美化 / 路演案例｜计算成像研究所",
     "case-matlab": "MATLAB 仿真案例｜计算成像研究所",
+    "case-stm32": "STM32 单片机仿真案例｜计算成像研究所",
+    "case-comm": "通信系统仿真案例｜计算成像研究所",
     "case-python": "Python 脚本案例｜计算成像研究所",
     "case-resume": "简历优化案例｜计算成像研究所"
   };
@@ -2618,9 +3034,9 @@
   function parse(hash){
     if (!hash || hash === "#" || hash === "#/" || hash === "#top") return {page:"home", nav:"home"};
     if (legacy[hash]) return {redirect: legacy[hash]};
-    var m = /^#case-(web|ppt|matlab|python|resume)$/.exec(hash);
+    var m = /^#case-(web|ppt|matlab|stm32|comm|python|resume)$/.exec(hash);
     if (m) return {redirect: "#/case/" + m[1]};
-    m = /^#\/case\/(web|ppt|matlab|python|resume)$/.exec(hash);
+    m = /^#\/case\/(web|ppt|matlab|stm32|comm|python|resume)$/.exec(hash);
     if (m) return {page:"case-" + m[1], nav:"cases", detail:m[1]};
     if (routes[hash]){
       var p = routes[hash];
@@ -2729,6 +3145,96 @@
   }
   for (var i = 0; i < canvases.length; i++){
     paint(canvases[i], parseFloat(canvases[i].getAttribute("data-recon-rate")));
+  }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  /* ---------- comm case: constellation + BER (deterministic, illustrative) ---------- */
+  var seed = 20261230;
+  function rand(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  function gauss(){
+    var u = Math.max(rand(), 1e-9), v = rand();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function drawConstellation(cv){
+    var g = cv.getContext("2d"), W = cv.width, H = cv.height;
+    var cx = W/2, cy = H/2, scale = W * 0.30, sigma = W * 0.045;
+    g.fillStyle = "#22303c"; g.fillRect(0,0,W,H);
+    g.strokeStyle = "rgba(159,180,192,.35)"; g.setLineDash([5,5]); g.lineWidth = 1;
+    g.beginPath(); g.moveTo(cx, 14); g.lineTo(cx, H-14); g.moveTo(14, cy); g.lineTo(W-14, cy); g.stroke();
+    g.setLineDash([]);
+    var centers = [[1,1],[ -1,1],[-1,-1],[1,-1]];
+    var labels = ["10","00","01","11"];
+    var n = W > 450 ? 1100 : 520;
+    g.fillStyle = "rgba(95,179,166,.55)";
+    for (var i = 0; i < n; i++){
+      var c = centers[i % 4];
+      var x = cx + c[0]*scale*0.7071 + gauss()*sigma;
+      var y = cy - c[1]*scale*0.7071 + gauss()*sigma;
+      g.beginPath(); g.arc(x, y, W > 450 ? 2.4 : 1.9, 0, 6.2832); g.fill();
+    }
+    g.font = "600 " + Math.round(W*0.038) + "px ui-monospace,monospace";
+    for (var j = 0; j < 4; j++){
+      var px = cx + centers[j][0]*scale*0.7071, py = cy - centers[j][1]*scale*0.7071;
+      g.strokeStyle = "#f0b35e"; g.lineWidth = 2.4;
+      g.beginPath();
+      g.moveTo(px-9, py); g.lineTo(px+9, py); g.moveTo(px, py-9); g.lineTo(px, py+9);
+      g.stroke();
+      g.fillStyle = "#c9d4dd";
+      g.fillText(labels[j], px + (centers[j][0] > 0 ? 14 : -34), py + (centers[j][1] > 0 ? -14 : 26));
+    }
+    g.fillStyle = "#9fb4c0";
+    g.fillText("I", W-26, cy-10); g.fillText("Q", cx+10, 28);
+  }
+  function qfunc(x){
+    var t = 1 / (1 + 0.2316419 * x);
+    var d = 0.3989423 * Math.exp(-x*x/2);
+    return d * t * (0.3193815 + t*(-0.3565638 + t*(1.781478 + t*(-1.821256 + t*1.330274))));
+  }
+  function drawBer(cv){
+    var g = cv.getContext("2d"), W = cv.width, H = cv.height;
+    var L = W*0.14, R = W*0.95, T = H*0.10, B = H*0.84;
+    g.fillStyle = "#22303c"; g.fillRect(0,0,W,H);
+    function X(db){ return L + (db/10) * (R-L); }
+    function Y(ber){
+      var lo = -5, hi = -0.7;
+      var v = Math.max(lo, Math.min(hi, Math.log10(ber)));
+      return B - ((v - lo) / (hi - lo)) * (B - T);
+    }
+    g.font = Math.round(W*0.032) + "px ui-monospace,monospace";
+    g.strokeStyle = "rgba(159,180,192,.22)"; g.fillStyle = "#9fb4c0"; g.lineWidth = 1;
+    for (var e = -1; e >= -5; e--){
+      var y = Y(Math.pow(10, e));
+      g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke();
+      g.fillText("1e" + e, W*0.03, y + 4);
+    }
+    for (var db = 0; db <= 10; db += 2){
+      g.fillText(String(db), X(db) - 4, B + H*0.07);
+    }
+    g.fillText("Eb/N0 (dB)", R - W*0.24, H*0.985);
+    g.save(); g.translate(W*0.045, (T+B)/2); g.rotate(-Math.PI/2);
+    g.fillText("BER", -14, 0); g.restore();
+    g.strokeStyle = "#5fb3a6"; g.lineWidth = 3; g.beginPath();
+    for (var d2 = 0; d2 <= 10.01; d2 += 0.25){
+      var ber = qfunc(Math.sqrt(2 * Math.pow(10, d2/10)));
+      if (d2 === 0) g.moveTo(X(d2), Y(ber)); else g.lineTo(X(d2), Y(ber));
+    }
+    g.stroke();
+    var jitter = [1.12, 0.92, 1.18, 0.88, 1.10, 0.95, 1.22, 0.90, 1.15, 1.05, 0.98];
+    g.fillStyle = "#f0b35e";
+    for (var k = 0; k <= 10; k++){
+      var b2 = qfunc(Math.sqrt(2 * Math.pow(10, k/10))) * jitter[k];
+      g.beginPath(); g.arc(X(k), Y(b2), W > 500 ? 5 : 4, 0, 6.2832); g.fill();
+    }
+    g.fillStyle = "#8fd3c7"; g.fillText("— 理论", L + W*0.05, T + H*0.05);
+    g.fillStyle = "#f0b35e"; g.fillText("● 仿真", L + W*0.05, T + H*0.13);
+  }
+  var cvs = document.querySelectorAll("canvas[data-comm]");
+  for (var i = 0; i < cvs.length; i++){
+    if (cvs[i].getAttribute("data-comm") === "ber") drawBer(cvs[i]);
+    else drawConstellation(cvs[i]);
   }
 })();
 </script>
