@@ -825,6 +825,27 @@
   .ep-mini-douyin{min-height:34px;padding:0 14px;font-size:13.5px;white-space:nowrap}
   .next-ep{margin:14px 2px 0;color:var(--muted);font-size:14.5px}
   .next-ep strong{color:var(--text)}
+  /* ---------- 小红书笔记 ---------- */
+  .xhs-sub{margin-top:26px}
+  .xhs-sub-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .xhs-sub-head h3{margin:0;font-size:18px}
+  .xhs-sub-head span{color:var(--faint);font-size:13.5px}
+  .xhs-mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+  .xhs-mini{display:flex;flex-direction:column;gap:3px;background:#fffdf8;border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:16px 18px;text-decoration:none;min-width:0}
+  .xhs-mini:hover{border-color:rgba(185,74,72,.45)}
+  .xhs-mini .xhs-no{color:#a83a38;font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.06em}
+  .xhs-mini strong{font-size:16.5px;line-height:1.45}
+  .xhs-mini .xhs-desc{color:var(--muted);font-size:14px}
+  .xhs-mini .xhs-go{margin-top:8px;color:#a83a38;font-weight:700;font-size:14.5px}
+  .xhs-sec{margin-top:44px}
+  .xhs-sec h2{font-size:clamp(22px,4vw,29px)}
+  .xhs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+  .xhs-grid .card p{flex:1}
+  .xhs-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .xhs-tags span{font-size:13px;color:#a83a38;border:1px solid rgba(185,74,72,.35);
+    background:rgba(185,74,72,.05);border-radius:999px;padding:3px 12px}
+  @media (max-width:640px){.xhs-mini-grid,.xhs-grid{grid-template-columns:minmax(0,1fr)}}
   .home-price{margin-top:20px}
   .home-price .price-row{padding:14px 20px}
   .mini-case-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:20px}
@@ -954,6 +975,13 @@
           <div class="ep-mini"><a class="ep-mini-main" href="#/episodes"><span class="ep-no">EP.02</span><strong>1 个像素拍照片？</strong></a><span class="ep-mini-foot"><span class="ep-mini-desc">单像素相机 · y = A x</span><a class="btn btn-ghost ep-mini-douyin" href="https://www.douyin.com/video/7724747847588990223" target="_blank" rel="noopener">去抖音看这一集 ↗</a></span></div>
         </div>
         <p class="next-ep">下一集预告：<strong>相位丢了，图像还能找回来吗？</strong>（相位恢复，筹备中）</p>
+        <div class="xhs-sub">
+          <div class="xhs-sub-head"><h3>小红书笔记</h3><span>图文拆解，改前改后直接看</span></div>
+          <div class="xhs-mini-grid">
+            <a class="xhs-mini" href="https://www.xiaohongshu.com/explore/6b34af030000000016009c84?xsec_token=ABK272h_GF7bmOG8HXEKR6p04_FXQ4eKvGQtDI_3UUCTk=&amp;xsec_source=pc_user" target="_blank" rel="noopener"><span class="xhs-no">小红书 · 01</span><strong>路演PPT高级感，来自克制｜改前改后拆解</strong><span class="xhs-desc">同一页路演 PPT，改前改后差在哪</span><span class="xhs-go">去小红书看 ↗</span></a>
+            <a class="xhs-mini" href="https://www.xiaohongshu.com/explore/6b34afbc000000001201f85d?xsec_token=ABK272h_GF7bmOG8HXEKR6pzdIMiLtyjeLnG3eejdjgq4=&amp;xsec_source=pc_user" target="_blank" rel="noopener"><span class="xhs-no">小红书 · 02</span><strong>课设仿真高分，差在最后一张图｜论文图</strong><span class="xhs-desc">仿真跑通只是及格，图讲清楚才拿高分</span><span class="xhs-go">去小红书看 ↗</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1346,6 +1374,34 @@
             <span class="soon">筹备中，敬请期待</span>
           </div>
         </article>
+      </div>
+
+      <div class="xhs-sec">
+        <div class="sec-head">
+          <div class="sec-tag">XIAOHONGSHU</div>
+          <h2>小红书专栏</h2>
+          <p class="sec-desc">账号「计算成像研究所Wick」，图文拆解改前改后，慢慢翻着看。</p>
+        </div>
+        <div class="xhs-grid">
+          <article class="card">
+            <div class="ep-meta"><span class="ep-no">小红书 · 01</span><span class="tag">PPT 美化</span></div>
+            <h3>路演PPT高级感，来自克制｜改前改后拆解</h3>
+            <p>同一页路演 PPT，改前改后差在哪。</p>
+            <div class="xhs-tags"><span>#PPT美化</span><span>#路演PPT</span></div>
+            <div class="ep-actions">
+              <a class="btn btn-ghost" href="https://www.xiaohongshu.com/explore/6b34af030000000016009c84?xsec_token=ABK272h_GF7bmOG8HXEKR6p04_FXQ4eKvGQtDI_3UUCTk=&amp;xsec_source=pc_user" target="_blank" rel="noopener">去小红书看 ↗</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="ep-meta"><span class="ep-no">小红书 · 02</span><span class="tag">课设仿真</span></div>
+            <h3>课设仿真高分，差在最后一张图｜论文图</h3>
+            <p>仿真跑通只是及格，图讲清楚才拿高分。</p>
+            <div class="xhs-tags"><span>#课设</span><span>#MATLAB仿真</span></div>
+            <div class="ep-actions">
+              <a class="btn btn-ghost" href="https://www.xiaohongshu.com/explore/6b34afbc000000001201f85d?xsec_token=ABK272h_GF7bmOG8HXEKR6pzdIMiLtyjeLnG3eejdjgq4=&amp;xsec_source=pc_user" target="_blank" rel="noopener">去小红书看 ↗</a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
