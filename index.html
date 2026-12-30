@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light" />
 <title>计算成像研究所｜没有镜头，也能拍照</title>
 <meta name="description" content="通信工程在读的计算成像个人站：每期 60 秒讲清一个成像黑科技，单像素相机与无透镜成像两个互动演示可亲手玩；另接网站搭建、Python 脚本、PPT 美化、MATLAB 仿真辅导与简历优化。" />
 <link rel="canonical" href="https://cczzqqyy999.me/" />
@@ -29,21 +29,22 @@
   "inLanguage": "zh-CN"
 }
 </script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050a16'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%2322d3ee' stroke-opacity='.55' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%2367e8f9' stroke-opacity='.85' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7.5' fill='%23fbbf24'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f5f0'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%230f766e' stroke-opacity='.55' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%232a9d8f' stroke-opacity='.85' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='7.5' fill='%23d97706'/%3E%3C/svg%3E" />
 <style>
   :root{
-    --bg:#050a16;
-    --bg2:#081226;
-    --panel:#0a152c;
-    --panel2:#0d1a36;
-    --line:rgba(103,232,249,.16);
-    --line-soft:rgba(147,167,196,.16);
-    --text:#e8f2ff;
-    --muted:#9db1cf;
-    --faint:#6d82a3;
-    --cyan:#22d3ee;
-    --cyan-soft:#67e8f9;
-    --amber:#fbbf24;
+    --bg:#f7f5f0;
+    --bg2:#f1ede3;
+    --panel:#fffdf8;
+    --panel2:#ffffff;
+    --line:rgba(15,118,110,.28);
+    --line-soft:#e2dccc;
+    --text:#22303c;
+    --muted:#4c5b68;
+    --faint:#687885;
+    --cyan:#0f766e;
+    --cyan-soft:#0d6b64;
+    --amber:#b45309;
+    --slate:#2c3b47;
     --radius:18px;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
     --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
@@ -52,7 +53,7 @@
   html{scroll-behavior:smooth}
   body{
     margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
-    line-height:1.65;-webkit-font-smoothing:antialiased;
+    line-height:1.75;font-size:16.5px;-webkit-font-smoothing:antialiased;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     overflow-x:hidden;
   }
@@ -63,7 +64,7 @@
   /* ---------- top bar ---------- */
   .topbar{
     position:sticky;top:0;z-index:50;
-    background:rgba(5,10,22,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(247,245,240,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line-soft);
   }
   .topbar-in{display:flex;align-items:center;gap:14px;min-height:56px}
@@ -76,38 +77,38 @@
     display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;
     color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap;
   }
-  .nav a:hover{color:var(--cyan-soft);background:rgba(34,211,238,.08)}
+  .nav a:hover{color:var(--cyan-soft);background:rgba(15,118,110,.08)}
 
   /* ---------- hero ---------- */
   .hero{position:relative;overflow:hidden;padding:64px 0 56px}
   .hero::before{
     content:"";position:absolute;inset:0;pointer-events:none;
     background:
-      radial-gradient(560px 380px at 82% 18%,rgba(34,211,238,.16),transparent 65%),
-      radial-gradient(420px 320px at 8% 90%,rgba(251,191,36,.07),transparent 65%),
-      radial-gradient(900px 520px at 50% -10%,rgba(37,99,235,.14),transparent 70%);
+      radial-gradient(560px 380px at 82% 18%,rgba(15,118,110,.08),transparent 65%),
+      radial-gradient(420px 320px at 8% 90%,rgba(194,105,14,.07),transparent 65%),
+      radial-gradient(900px 520px at 50% -10%,rgba(15,118,110,.06),transparent 70%);
   }
   .hero-grid{
     position:absolute;inset:0;pointer-events:none;opacity:.5;
-    background-image:radial-gradient(rgba(103,232,249,.16) 1px,transparent 1.4px);
+    background-image:radial-gradient(rgba(15,118,110,.16) 1px,transparent 1.4px);
     background-size:26px 26px;
     -webkit-mask-image:radial-gradient(720px 460px at 78% 30%,#000 0%,transparent 72%);
             mask-image:radial-gradient(720px 460px at 78% 30%,#000 0%,transparent 72%);
   }
-  .rings{position:absolute;right:-140px;top:-90px;width:520px;height:520px;pointer-events:none;opacity:.85}
+  .rings{position:absolute;right:-140px;top:-90px;width:520px;height:520px;pointer-events:none;opacity:.55}
   .rings .spin{transform-origin:50% 50%;animation:spin 90s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){.rings .spin{animation:none}html{scroll-behavior:auto}}
   .hero-in{position:relative}
   .eyebrow{
     display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--cyan-soft);
-    border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(34,211,238,.06);
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(15,118,110,.06);
   }
-  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#d97706}
   h1{
     margin:22px 0 0;font-size:clamp(38px,7.2vw,68px);line-height:1.14;font-weight:800;letter-spacing:.01em;
   }
-  h1 .glow{color:var(--cyan-soft);text-shadow:0 0 26px rgba(34,211,238,.45)}
+  h1 .glow{color:var(--cyan)}
   .hero-sub{margin:18px 0 0;max-width:640px;font-size:clamp(15px,2.4vw,17.5px);color:var(--muted)}
   .hero-sub strong{color:var(--text);font-weight:600}
   .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
@@ -118,14 +119,14 @@
     transition:transform .15s ease,background .15s ease,border-color .15s ease;
   }
   .btn:active{transform:scale(.98)}
-  .btn-primary{background:linear-gradient(135deg,#0ea5c9,#22d3ee);color:#03222e;box-shadow:0 8px 28px rgba(34,211,238,.28)}
-  .btn-primary:hover{background:linear-gradient(135deg,#22d3ee,#67e8f9)}
-  .btn-ghost{background:rgba(13,26,54,.6);color:var(--text);border-color:var(--line)}
-  .btn-ghost:hover{border-color:rgba(103,232,249,.45);color:var(--cyan-soft)}
+  .btn-primary{background:#0f766e;color:#ffffff;box-shadow:0 4px 14px rgba(15,118,110,.22)}
+  .btn-primary:hover{background:#0b5f59}
+  .btn-ghost{background:#ffffff;color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{border-color:rgba(15,118,110,.45);color:var(--cyan-soft)}
   .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
   .hero-chips li{
     font-size:13px;color:var(--muted);border:1px solid var(--line-soft);
-    border-radius:999px;padding:5px 13px;background:rgba(10,21,44,.55);
+    border-radius:999px;padding:5px 13px;background:#fffdf8;
   }
   .hero-chips b{color:var(--cyan-soft);font-weight:600}
 
@@ -140,7 +141,7 @@
   .lab-panel{
     margin-top:28px;background:linear-gradient(180deg,var(--panel2),var(--panel));
     border:1px solid var(--line);border-radius:22px;padding:22px;
-    box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(103,232,249,.08);
+    box-shadow:0 10px 30px rgba(90,75,50,.08);
   }
   .lab-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
   .lab-title{font-weight:700;font-size:15px}
@@ -148,7 +149,7 @@
   .formula{
     margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
     font-family:var(--mono);font-size:15px;color:var(--muted);
-    border:1px dashed rgba(103,232,249,.35);border-radius:12px;padding:8px 14px;background:rgba(5,10,22,.45);
+    border:1px dashed rgba(15,118,110,.35);border-radius:12px;padding:8px 14px;background:#f3efe4;
   }
   .formula .eq{font-size:19px;color:var(--text);font-weight:700;letter-spacing:.04em}
   .formula .eq i{font-style:normal;color:var(--cyan-soft)}
@@ -161,11 +162,11 @@
   }
   .cell{text-align:center;min-width:0}
   .cell .frame{
-    border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:#04070f;
-    box-shadow:inset 0 0 0 1px rgba(0,0,0,.4);
+    border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:#2c3b47;
+    box-shadow:inset 0 0 0 1px rgba(90,75,50,.10);
   }
   .cell canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated}
-  .cell.recon .frame{border-color:rgba(251,191,36,.4);box-shadow:0 0 0 1px rgba(251,191,36,.12),0 0 34px rgba(251,191,36,.08)}
+  .cell.recon .frame{border-color:rgba(194,105,14,.4);box-shadow:0 0 0 1px rgba(194,105,14,.12),0 0 34px rgba(194,105,14,.08)}
   .cell-label{margin-top:10px;font-size:13.5px;font-weight:600}
   .cell-sub{font-size:12px;color:var(--faint);font-family:var(--mono);min-height:18px}
   .cell-sub .yval{color:var(--amber)}
@@ -175,7 +176,7 @@
   .strip-wrap{margin-top:20px}
   .strip-label{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--faint);margin-bottom:6px}
   .strip-label b{color:var(--muted);font-weight:600}
-  #strip{display:block;width:100%;height:56px;background:rgba(4,7,15,.7);border:1px solid var(--line-soft);border-radius:12px}
+  #strip{display:block;width:100%;height:56px;background:#2c3b47;border:1px solid var(--line-soft);border-radius:12px}
 
   .controls{margin-top:22px}
   .stats{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline}
@@ -189,37 +190,37 @@
   }
   input[type=range]::-webkit-slider-runnable-track{
     height:8px;border-radius:999px;
-    background:linear-gradient(90deg,var(--cyan) var(--fill,10%),rgba(147,167,196,.22) var(--fill,10%));
+    background:linear-gradient(90deg,var(--cyan) var(--fill,10%),rgba(104,120,133,.22) var(--fill,10%));
   }
   input[type=range]::-webkit-slider-thumb{
     -webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;
-    background:#eafcff;border:3px solid var(--cyan);box-shadow:0 2px 14px rgba(34,211,238,.55);
+    background:#ffffff;border:3px solid var(--cyan);box-shadow:0 2px 8px rgba(15,118,110,.3);
   }
-  input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:rgba(147,167,196,.22)}
+  input[type=range]::-moz-range-track{height:8px;border-radius:999px;background:rgba(104,120,133,.22)}
   input[type=range]::-moz-range-progress{height:8px;border-radius:999px;background:var(--cyan)}
   input[type=range]::-moz-range-thumb{
-    width:24px;height:24px;border-radius:50%;background:#eafcff;border:3px solid var(--cyan);
-    box-shadow:0 2px 14px rgba(34,211,238,.55);
+    width:24px;height:24px;border-radius:50%;background:#ffffff;border:3px solid var(--cyan);
+    box-shadow:0 2px 8px rgba(15,118,110,.3);
   }
   .control-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;align-items:center}
   .btn-play{
     display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;
-    background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#2a1a02;border:none;cursor:pointer;
-    font-family:inherit;font-size:15.5px;font-weight:700;box-shadow:0 8px 26px rgba(251,191,36,.25);
+    background:#b45309;color:#ffffff;border:none;cursor:pointer;
+    font-family:inherit;font-size:15.5px;font-weight:700;box-shadow:0 4px 14px rgba(180,83,9,.22);
   }
   .btn-play:active{transform:scale(.98)}
   .chip{
     min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);
-    background:rgba(10,21,44,.6);color:var(--muted);font-family:var(--mono);font-size:13.5px;cursor:pointer;
+    background:#ffffff;color:var(--muted);font-family:var(--mono);font-size:13.5px;cursor:pointer;
   }
-  .chip:hover{color:var(--cyan-soft);border-color:rgba(103,232,249,.5)}
+  .chip:hover{color:var(--cyan-soft);border-color:rgba(15,118,110,.5)}
   .hint{font-size:13px;color:var(--faint)}
 
   .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
-  .step{background:rgba(10,21,44,.55);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px}
+  .step{background:#fffdf8;border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px}
   .step .no{
     display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
-    background:rgba(34,211,238,.12);color:var(--cyan-soft);font-family:var(--mono);font-weight:700;font-size:14px;
+    background:rgba(15,118,110,.12);color:var(--cyan-soft);font-family:var(--mono);font-weight:700;font-size:14px;
     border:1px solid var(--line);
   }
   .step h3{margin:12px 0 6px;font-size:16px}
@@ -233,7 +234,7 @@
     border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;
   }
   .card:hover{border-color:var(--line)}
-  .ep-visual{height:104px;border-radius:12px;margin-bottom:18px;position:relative;overflow:hidden;background:#04070f;border:1px solid var(--line-soft)}
+  .ep-visual{height:104px;border-radius:12px;margin-bottom:18px;position:relative;overflow:hidden;background:#2c3b47;border:1px solid var(--line-soft)}
   .ep-visual svg{position:absolute;inset:0;width:100%;height:100%}
   .ep-meta{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--faint)}
   .ep-meta .ep-no{color:var(--cyan-soft);font-family:var(--mono);font-weight:700}
@@ -243,36 +244,20 @@
   .card .btn{align-self:flex-start;margin-top:18px;min-height:46px;padding:0 20px;font-size:14.5px}
 
   /* ---------- services ---------- */
-  .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
-  .svc{
-    background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
-    border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;
-  }
-  .svc:hover{border-color:var(--line)}
-  .svc .icon{
-    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-    background:rgba(34,211,238,.1);border:1px solid var(--line);color:var(--cyan-soft);
-  }
-  .svc h3{margin:14px 0 6px;font-size:17.5px}
-  .svc p{margin:0;color:var(--muted);font-size:14px;flex:1}
-  .svc .fit{margin-top:10px;font-size:13px;color:var(--faint)}
-  .svc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
-  .price{font-family:var(--mono);font-size:21px;font-weight:700;color:var(--amber)}
-  .price small{font-size:12.5px;color:var(--faint);font-family:var(--sans);font-weight:500}
   .svc-link{
     display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;
     border:1px solid var(--line);color:var(--cyan-soft);text-decoration:none;font-size:14px;font-weight:600;
-    background:rgba(34,211,238,.06);white-space:nowrap;
+    background:rgba(15,118,110,.06);white-space:nowrap;
   }
-  .svc-link:hover{background:rgba(34,211,238,.14)}
+  .svc-link:hover{background:rgba(15,118,110,.14)}
   .process{
     margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-    background:rgba(10,21,44,.55);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 20px;
+    background:#fffdf8;border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 20px;
   }
   .process .p-title{font-weight:700;margin-right:6px}
   .process .p-step{
     font-size:13.5px;color:var(--muted);border:1px solid var(--line-soft);border-radius:999px;padding:6px 14px;
-    background:rgba(5,10,22,.5);
+    background:#f3efe4;
   }
   .process .p-arrow{color:var(--cyan);font-size:13px}
 
@@ -288,22 +273,22 @@
   .ctl-row label small{display:block;font-weight:500;color:var(--faint);font-size:11.5px}
   .ctl-val{font-family:var(--mono);font-size:13px;color:var(--cyan-soft);text-align:right;white-space:nowrap}
   .psf-box{display:flex;align-items:center;gap:12px}
-  .psf-box canvas{width:56px;height:56px;border:1px solid var(--line-soft);border-radius:10px;background:#04070f;image-rendering:pixelated}
+  .psf-box canvas{width:56px;height:56px;border:1px solid var(--line-soft);border-radius:10px;background:#2c3b47;image-rendering:pixelated}
   .psf-box .psf-lab{font-size:12.5px;color:var(--faint);max-width:150px;line-height:1.5}
   .psf-box .psf-lab b{color:var(--muted)}
 
   /* ---------- episode extras ---------- */
   .ep-formula{
     margin-top:14px;font-family:var(--mono);font-size:13.5px;color:var(--cyan-soft);
-    border:1px dashed rgba(103,232,249,.35);border-radius:10px;padding:8px 12px;background:rgba(5,10,22,.45);
+    border:1px dashed rgba(15,118,110,.35);border-radius:10px;padding:8px 12px;background:#f3efe4;
   }
   .ep-formula small{display:block;font-family:var(--sans);color:var(--faint);font-size:12px;margin-top:2px}
   .ep-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
   .ep-actions .btn{margin-top:0}
-  .card.next{border-style:dashed;border-color:rgba(251,191,36,.4)}
+  .card.next{border-style:dashed;border-color:rgba(194,105,14,.4)}
   .soon{
     display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;
-    border:1px dashed rgba(251,191,36,.5);color:var(--amber);font-size:14.5px;font-weight:600;
+    border:1px dashed rgba(194,105,14,.5);color:var(--amber);font-size:14.5px;font-weight:600;
   }
 
   /* ---------- research / faq / about ---------- */
@@ -315,11 +300,9 @@
   .dir .dir-tag{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.08em}
   .dir h3{margin:8px 0 8px;font-size:18px}
   .dir p{margin:0;color:var(--muted);font-size:14.5px}
-  .svc .deliver{margin-top:6px;font-size:13px;color:var(--muted)}
-  .svc .deliver b{color:var(--cyan-soft);font-weight:600}
   .faq{margin-top:22px;display:grid;gap:10px}
   .faq details{
-    background:rgba(10,21,44,.55);border:1px solid var(--line-soft);border-radius:var(--radius);padding:4px 20px;
+    background:#fffdf8;border:1px solid var(--line-soft);border-radius:var(--radius);padding:4px 20px;
   }
   .faq summary{
     cursor:pointer;font-weight:700;font-size:15.5px;padding:14px 0;list-style:none;
@@ -329,19 +312,10 @@
   .faq summary::after{content:"+";color:var(--cyan);font-size:20px;font-weight:500;flex:none}
   .faq details[open] summary::after{content:"–"}
   .faq details p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
-  .about-panel{
-    margin-top:28px;border:1px solid var(--line);border-radius:22px;padding:26px;
-    background:
-      radial-gradient(460px 240px at 94% 0%,rgba(34,211,238,.13),transparent 65%),
-      linear-gradient(180deg,var(--panel2),var(--panel));
-  }
-  .about-panel p{margin:0;color:var(--muted);font-size:15.5px;max-width:760px}
-  .about-panel p + p{margin-top:12px}
-  .about-panel strong{color:var(--text);font-weight:600}
   .toolbox{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
   .toolbox li{
     font-size:13.5px;color:var(--cyan-soft);border:1px solid var(--line);
-    border-radius:999px;padding:6px 15px;background:rgba(34,211,238,.06);font-family:var(--mono);
+    border-radius:999px;padding:6px 15px;background:rgba(15,118,110,.06);font-family:var(--mono);
   }
 
   /* ---------- cases ---------- */
@@ -351,54 +325,50 @@
     background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
     border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;scroll-margin-top:76px;min-width:0;
   }
-  .case-card:target{border-color:rgba(251,191,36,.65);box-shadow:0 0 0 1px rgba(251,191,36,.3),0 18px 44px rgba(0,0,0,.4)}
+  .case-card:target{border-color:rgba(194,105,14,.65);box-shadow:0 0 0 1px rgba(194,105,14,.3),0 18px 44px rgba(90,75,50,.10)}
   .case-tag{
-    align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.14em;color:#2a1a02;
-    background:linear-gradient(135deg,#f59e0b,#fbbf24);border-radius:999px;padding:4px 12px;
+    align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.14em;background:#f7e3c2;color:#8a4a08;border:1px solid #e8c98f;border-radius:999px;padding:4px 12px;
   }
   .case-card h3{margin:12px 0 6px;font-size:19px;line-height:1.35}
   .case-scene{margin:0;color:var(--muted);font-size:14px}
   .case-visual{
-    margin-top:16px;border:1px solid var(--line-soft);border-radius:14px;background:#04070f;
+    margin-top:16px;border:1px solid var(--line-soft);border-radius:14px;background:#2c3b47;
     min-height:198px;padding:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;
   }
-  .case-deliver{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
-  .case-deliver li{padding-left:22px;position:relative}
-  .case-deliver li::before{content:"✓";position:absolute;left:2px;color:var(--cyan-soft);font-weight:700}
   .case-foot{margin-top:auto;padding-top:18px}
   .case-price{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--amber)}
   .case-price small{font-size:12.5px;color:var(--faint);font-family:var(--sans);font-weight:500}
   .case-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
   .case-btns .btn{min-height:46px;padding:0 18px;font-size:14.5px;flex:1 1 140px}
-  .btn-copy{background:rgba(13,26,54,.6);color:var(--text);border-color:var(--line)}
-  .btn-copy:hover{border-color:rgba(103,232,249,.45);color:var(--cyan-soft)}
-  .btn-copy.copied{background:rgba(34,211,238,.16);color:var(--cyan-soft);border-color:rgba(103,232,249,.55)}
+  .btn-copy{background:#ffffff;color:var(--text);border-color:var(--line)}
+  .btn-copy:hover{border-color:rgba(15,118,110,.45);color:var(--cyan-soft)}
+  .btn-copy.copied{background:rgba(15,118,110,.16);color:var(--cyan-soft);border-color:rgba(15,118,110,.55)}
   .tpl-box{
     display:none;width:100%;margin-top:12px;min-height:64px;resize:vertical;
-    background:rgba(5,10,22,.7);color:var(--text);border:1px dashed rgba(103,232,249,.45);
+    background:#fffdf8;color:var(--text);border:1px dashed rgba(15,118,110,.45);
     border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13.5px;line-height:1.6;
   }
   .tpl-box.show{display:block}
 
   /* mini mockups (pure CSS) */
-  .mock-browser{width:100%;max-width:420px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#081226}
-  .mock-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:rgba(13,26,54,.9);border-bottom:1px solid var(--line-soft)}
-  .mock-bar i{width:9px;height:9px;border-radius:50%;background:rgba(147,167,196,.45);flex:none}
-  .mock-bar i:first-child{background:#f87171}.mock-bar i:nth-child(2){background:#fbbf24}.mock-bar i:nth-child(3){background:#34d399}
+  .mock-browser{width:100%;max-width:420px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#ffffff}
+  .mock-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#ece5d5;border-bottom:1px solid var(--line-soft)}
+  .mock-bar i{width:9px;height:9px;border-radius:50%;background:rgba(104,120,133,.45);flex:none}
+  .mock-bar i:first-child{background:#f87171}.mock-bar i:nth-child(2){background:#d97706}.mock-bar i:nth-child(3){background:#34d399}
   .mock-url{margin-left:6px;flex:1;min-width:0;font-family:var(--mono);font-size:11px;color:var(--faint);
-    background:rgba(5,10,22,.65);border-radius:999px;padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    background:#fffdf8;border-radius:999px;padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mock-hero{position:relative;padding:20px 18px 18px;overflow:hidden;
-    background:radial-gradient(220px 150px at 88% 20%,rgba(34,211,238,.22),transparent 65%),linear-gradient(180deg,#0a1730,#050a16)}
+    background:radial-gradient(220px 150px at 88% 20%,rgba(15,118,110,.10),transparent 65%),linear-gradient(180deg,#fbf9f3,#f3efe4)}
   .mock-rings{position:absolute;right:-34px;top:-34px;width:150px;height:150px;border-radius:50%;
-    border:1px solid rgba(103,232,249,.4);box-shadow:0 0 0 18px rgba(34,211,238,.05),0 0 0 38px rgba(34,211,238,.04),inset 0 0 0 16px rgba(34,211,238,.06)}
-  .mock-rings::after{content:"";position:absolute;inset:58px;border-radius:50%;background:var(--amber)}
+    border:1px solid rgba(15,118,110,.4);box-shadow:0 0 0 18px rgba(15,118,110,.05),0 0 0 38px rgba(15,118,110,.04),inset 0 0 0 16px rgba(15,118,110,.06)}
+  .mock-rings::after{content:"";position:absolute;inset:58px;border-radius:50%;background:#e8a33d;opacity:.8}
   .mock-eyebrow{display:inline-block;font-size:10px;color:var(--cyan-soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
   .mock-title{margin-top:10px;font-size:21px;font-weight:800;line-height:1.3;position:relative}
   .mock-title span{color:var(--cyan-soft)}
-  .mock-line{height:6px;border-radius:3px;background:rgba(157,177,207,.35);margin-top:12px;width:62%}
+  .mock-line{height:6px;border-radius:3px;background:#c9c0ab;margin-top:12px;width:62%}
   .mock-line.short{width:44%;margin-top:7px}
-  .mock-cta{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;color:#03222e;
-    background:linear-gradient(135deg,#0ea5c9,#22d3ee);border-radius:999px;padding:6px 14px}
+  .mock-cta{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;color:#ffffff;
+    background:#0f766e;border-radius:999px;padding:6px 14px}
   .mock-chips{display:flex;gap:6px;margin-top:12px}
   .mock-chips i{height:14px;width:52px;border:1px solid var(--line-soft);border-radius:999px}
 
@@ -410,43 +380,43 @@
   .slide-before{background:#f4f6fa;color:#475569}
   .slide-before .sb-title{font-size:10px;font-weight:700;color:#1e293b;border-bottom:1px solid #cbd5e1;padding-bottom:4px}
   .dense i{display:block;height:3.5px;border-radius:2px;background:#94a3b8;margin-top:4.5px}
-  .slide-after{background:linear-gradient(150deg,#0d1a36,#050a16);border:1px solid var(--line)}
+  .slide-after{background:linear-gradient(150deg,#33424f,#26333f);border:1px solid #43545f;color:#f5f1e8}
   .slide-after .sa-title{font-size:13.5px;font-weight:800;line-height:1.35}
-  .slide-after .sa-title span{color:var(--cyan-soft)}
-  .sa-chart{display:flex;align-items:flex-end;gap:7px;height:32px;margin-top:7px;border-bottom:1px solid rgba(147,167,196,.35);padding:0 2px}
-  .sa-chart i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#67e8f9,#0ea5c9)}
-  .sa-chart i.hot{background:linear-gradient(180deg,#fcd34d,#f59e0b)}
-  .sa-note{margin-top:7px;font-size:10px;color:var(--amber);font-weight:600}
+  .slide-after .sa-title span{color:#8fd3c7}
+  .sa-chart{display:flex;align-items:flex-end;gap:7px;height:32px;margin-top:7px;border-bottom:1px solid rgba(104,120,133,.35);padding:0 2px}
+  .sa-chart i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#5fb3a6,#2a8a7f)}
+  .sa-chart i.hot{background:linear-gradient(180deg,#eebd7a,#d97706)}
+  .sa-note{margin-top:7px;font-size:10px;color:#f0b35e;font-weight:600}
 
   .psf-mock{display:flex;align-items:center;gap:14px;width:100%;justify-content:center}
   .psf-rings{position:relative;width:118px;height:118px;flex:none;border-radius:50%;
-    background:repeating-radial-gradient(circle,rgba(103,232,249,.5) 0 1.5px,transparent 1.5px 11px);
+    background:repeating-radial-gradient(circle,rgba(15,118,110,.45) 0 1.5px,transparent 1.5px 11px);
     -webkit-mask-image:radial-gradient(circle,#000 0 58%,transparent 72%);mask-image:radial-gradient(circle,#000 0 58%,transparent 72%)}
-  .psf-rings::after{content:"";position:absolute;inset:51px;border-radius:50%;background:var(--amber);box-shadow:0 0 22px rgba(251,191,36,.8)}
-  .recon-box{flex:none;width:118px;height:118px;border:1px solid rgba(251,191,36,.45);border-radius:10px;
+  .psf-rings::after{content:"";position:absolute;inset:51px;border-radius:50%;background:#d97706}
+  .recon-box{flex:none;width:118px;height:118px;border:1px solid rgba(194,105,14,.45);border-radius:10px;
     display:flex;align-items:center;justify-content:center;font-size:62px;font-weight:800;color:#fef3c7;
     background:
-      repeating-linear-gradient(0deg,rgba(103,232,249,.14) 0 1px,transparent 1px 12px),
-      repeating-linear-gradient(90deg,rgba(103,232,249,.14) 0 1px,transparent 1px 12px),#081226}
+      repeating-linear-gradient(0deg,rgba(143,211,199,.16) 0 1px,transparent 1px 12px),
+      repeating-linear-gradient(90deg,rgba(143,211,199,.16) 0 1px,transparent 1px 12px),#2c3b47}
   .psf-cap{font-size:11px;color:var(--faint);text-align:center;margin-top:8px;font-family:var(--mono)}
   .try-lab{display:inline-flex;align-items:center;min-height:42px;margin-top:12px;padding:0 16px;border-radius:999px;
-    border:1px dashed rgba(251,191,36,.55);color:var(--amber);text-decoration:none;font-size:13.5px;font-weight:600}
-  .try-lab:hover{background:rgba(251,191,36,.08)}
+    border:1px dashed rgba(194,105,14,.55);color:var(--amber);text-decoration:none;font-size:13.5px;font-weight:600}
+  .try-lab:hover{background:rgba(194,105,14,.08)}
 
-  .mock-term{width:100%;max-width:440px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#04070f}
-  .term-body{padding:13px 15px;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:var(--muted);overflow:hidden}
-  .term-body .cmd{color:var(--cyan-soft)}
+  .mock-term{width:100%;max-width:440px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#2c3b47}
+  .term-body{padding:13px 15px;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#c9d4dd;overflow:hidden}
+  .term-body .cmd{color:#8fd3c7}
   .term-body .messy{color:#8fa3c0;white-space:nowrap}
-  .term-body .step-line{color:var(--amber)}
+  .term-body .step-line{color:#f0b35e}
   .term-body .out{color:#dbeafe;white-space:pre}
-  .term-badge{margin-top:9px;display:inline-block;font-family:var(--sans);font-size:11.5px;font-weight:700;color:#2a1a02;
-    background:linear-gradient(135deg,#f59e0b,#fbbf24);border-radius:999px;padding:3px 11px}
+  .term-badge{margin-top:9px;display:inline-block;font-family:var(--sans);font-size:11.5px;font-weight:700;
+    background:#f7e3c2;color:#8a4a08;border-radius:999px;padding:3px 11px}
 
   .mini-doc{aspect-ratio:3/3.7;border-radius:8px;padding:11px 12px;overflow:hidden}
   .doc-before{background:#f4f6fa;color:#475569}
   .doc-name{font-size:12px;font-weight:800;color:#1e293b}
   .doc-before .dense i{background:#a8b6c8}
-  .doc-after{background:#fbfdff;color:#334155;border:1px solid rgba(103,232,249,.5)}
+  .doc-after{background:#fbfdff;color:#334155;border:1px solid rgba(15,118,110,.5)}
   .doc-after .doc-name{color:#0b1a33}
   .doc-role{font-size:10px;color:#0284c7;font-weight:700;margin-top:2px}
   .doc-cols{display:grid;grid-template-columns:1fr 1.5fr;gap:9px;margin-top:9px}
@@ -454,8 +424,8 @@
   .doc-sec{font-size:9.5px;font-weight:800;color:#0b1a33;letter-spacing:.08em;margin-bottom:2px}
   .quant{margin-top:7px}
   .quant span{display:block;font-size:9.5px;color:#475569}
-  .quant i{display:block;height:6px;border-radius:3px;margin-top:2px;background:linear-gradient(90deg,#22d3ee,#0ea5c9)}
-  .quant i.hot{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+  .quant i{display:block;height:6px;border-radius:3px;margin-top:2px;background:#2a8a7f}
+  .quant i.hot{background:#d97706}
 
   @media (max-width:860px){.case-grid{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:640px){
@@ -470,24 +440,24 @@
 
   /* ---------- case detail pages ---------- */
   .btn-detail{
-    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:16px;
-    border-radius:999px;text-decoration:none;font-size:15.5px;font-weight:700;color:#03222e;
-    background:linear-gradient(135deg,#0ea5c9,#22d3ee);box-shadow:0 8px 26px rgba(34,211,238,.25);
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:14px;
+    border-radius:999px;text-decoration:none;font-size:15.5px;font-weight:700;color:#ffffff;
+    background:#0f766e;box-shadow:0 4px 14px rgba(15,118,110,.2);
   }
-  .btn-detail:hover{background:linear-gradient(135deg,#22d3ee,#67e8f9)}
+  .btn-detail:hover{background:#0b5f59}
   .detail{padding:34px 0 10px}
   .detail[hidden],#detail-root[hidden]{display:none}
   .back-link{
     display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;
     border:1px solid var(--line);color:var(--cyan-soft);text-decoration:none;font-size:14.5px;font-weight:600;
-    background:rgba(34,211,238,.06);
+    background:rgba(15,118,110,.06);
   }
-  .back-link:hover{background:rgba(34,211,238,.14)}
+  .back-link:hover{background:rgba(15,118,110,.14)}
   .d-hero{
     position:relative;overflow:hidden;margin-top:20px;border:1px solid var(--line);border-radius:24px;
     padding:36px 34px;background:
-      radial-gradient(560px 320px at 92% 0%,rgba(34,211,238,.18),transparent 65%),
-      radial-gradient(380px 260px at 0% 110%,rgba(251,191,36,.08),transparent 65%),
+      radial-gradient(560px 320px at 92% 0%,rgba(15,118,110,.08),transparent 65%),
+      radial-gradient(380px 260px at 0% 110%,rgba(194,105,14,.08),transparent 65%),
       linear-gradient(180deg,var(--panel2),var(--panel));
   }
   .d-hero .mock-rings{width:230px;height:230px;right:-60px;top:-60px}
@@ -505,50 +475,50 @@
   .d-steps .step p{font-size:13.5px}
   .showcase{
     margin-top:20px;border:1px solid var(--line);border-radius:22px;padding:24px;
-    background:linear-gradient(180deg,rgba(13,26,54,.75),rgba(5,10,22,.85));
-    box-shadow:0 24px 60px rgba(0,0,0,.4);
+    background:linear-gradient(180deg,#ffffff,#ffffff);
+    box-shadow:0 10px 30px rgba(90,75,50,.08);
   }
   .showcase .mock-browser{max-width:760px;margin:0 auto}
   .feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
-  .feat{border:1px solid var(--line-soft);border-radius:14px;padding:16px;background:rgba(10,21,44,.55)}
+  .feat{border:1px solid var(--line-soft);border-radius:14px;padding:16px;background:#fffdf8}
   .feat h3{margin:0 0 5px;font-size:15px;color:var(--cyan-soft)}
   .feat p{margin:0;font-size:13.5px;color:var(--muted)}
   .tech-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
   .tech-row li{font-family:var(--mono);font-size:12.5px;color:var(--cyan-soft);border:1px solid var(--line);
-    border-radius:999px;padding:5px 13px;background:rgba(34,211,238,.06)}
+    border-radius:999px;padding:5px 13px;background:rgba(15,118,110,.06)}
   .slide-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .big-slide{aspect-ratio:16/10;border-radius:12px;padding:18px;overflow:hidden;position:relative;
-    background:linear-gradient(150deg,#0d1a36,#050a16);border:1px solid var(--line)}
-  .big-slide .bs-tag{font-size:10.5px;letter-spacing:.18em;color:var(--amber);font-weight:700}
+  .big-slide{aspect-ratio:16/10;border-radius:12px;padding:18px;overflow:hidden;position:relative;color:#f5f1e8;
+    background:linear-gradient(150deg,#33424f,#26333f);border:1px solid #43545f}
+  .big-slide .bs-tag{font-size:10.5px;letter-spacing:.18em;color:#f0b35e;font-weight:700}
   .big-slide .bs-title{margin-top:8px;font-size:clamp(17px,2.6vw,23px);font-weight:800;line-height:1.35}
-  .big-slide .bs-title span{color:var(--cyan-soft)}
-  .big-slide .bs-sub{margin-top:8px;font-size:12.5px;color:var(--muted)}
-  .bs-bars{display:flex;align-items:flex-end;gap:9px;height:64px;margin-top:14px;border-bottom:1px solid rgba(147,167,196,.35);padding:0 2px}
-  .bs-bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#67e8f9,#0ea5c9);position:relative}
-  .bs-bars i.hot{background:linear-gradient(180deg,#fcd34d,#f59e0b)}
-  .bs-bars i b{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--cyan-soft);font-family:var(--mono);white-space:nowrap}
-  .bs-bars i.hot b{color:var(--amber)}
-  .bs-points{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px;font-size:13px;color:var(--muted)}
+  .big-slide .bs-title span{color:#8fd3c7}
+  .big-slide .bs-sub{margin-top:8px;font-size:12.5px;color:#c4cfd8}
+  .bs-bars{display:flex;align-items:flex-end;gap:9px;height:64px;margin-top:14px;border-bottom:1px solid rgba(104,120,133,.35);padding:0 2px}
+  .bs-bars i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#5fb3a6,#2a8a7f);position:relative}
+  .bs-bars i.hot{background:linear-gradient(180deg,#eebd7a,#d97706)}
+  .bs-bars i b{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:11px;color:#8fd3c7;font-family:var(--mono);white-space:nowrap}
+  .bs-bars i.hot b{color:#f0b35e}
+  .bs-points{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px;font-size:13px;color:#c4cfd8}
   .bs-points li{padding-left:20px;position:relative}
-  .bs-points li::before{content:"✓";position:absolute;left:2px;color:var(--cyan-soft);font-weight:700}
-  .bs-points b{color:var(--text)}
-  .script-box{margin-top:18px;border:1px dashed rgba(251,191,36,.45);border-radius:14px;padding:18px 20px;background:rgba(251,191,36,.04)}
+  .bs-points li::before{content:"✓";position:absolute;left:2px;color:#8fd3c7;font-weight:700}
+  .bs-points b{color:#ffffff}
+  .script-box{margin-top:18px;border:1px dashed rgba(194,105,14,.45);border-radius:14px;padding:18px 20px;background:rgba(194,105,14,.04)}
   .script-box h3{margin:0 0 8px;font-size:15px;color:var(--amber)}
   .script-box p{margin:0;color:var(--muted);font-size:14.5px}
   .recon-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .recon-cell{text-align:center}
-  .recon-cell .frame{border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:#04070f}
+  .recon-cell .frame{border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:#2c3b47}
   .recon-cell canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated}
   .recon-cell .rc-rate{margin-top:9px;font-family:var(--mono);font-weight:700;color:var(--cyan-soft);font-size:16px}
   .recon-cell .rc-sub{font-size:12px;color:var(--faint)}
   .d-table{margin-top:18px;border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}
   .d-table .tr{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;padding:12px 18px;font-size:14px}
-  .d-table .tr:nth-child(odd){background:rgba(10,21,44,.55)}
+  .d-table .tr:nth-child(odd){background:#fffdf8}
   .d-table .th{color:var(--faint);font-weight:600}
   .d-table .td{color:var(--muted);font-family:var(--mono);font-size:13.5px;word-break:break-word}
-  .code-box{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#04070f}
-  .code-box pre{margin:0;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:var(--muted);white-space:pre-wrap;word-break:break-word}
-  .code-box .kw{color:var(--cyan-soft)} .code-box .cm{color:var(--faint)} .code-box .am{color:var(--amber)}
+  .code-box{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#2c3b47}
+  .code-box pre{margin:0;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#c9d4dd;white-space:pre-wrap;word-break:break-word}
+  .code-box .kw{color:#8fd3c7} .code-box .cm{color:#93a5b3} .code-box .am{color:#f0b35e}
   .tbl-compare{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:6px;align-items:center}
   .tbl-cap{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--faint);text-align:center;margin-bottom:8px}
   .tbl-cap.after{color:var(--cyan-soft)}
@@ -557,25 +527,25 @@
   table.mini.messy{background:#f4f6fa;color:#475569;border-radius:10px;overflow:hidden}
   table.mini.messy th{background:#e2e8f0;color:#334155}
   table.mini.messy td{border-top:1px solid #dde5ef}
-  table.mini.clean{background:rgba(10,21,44,.7);color:var(--muted);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  table.mini.clean th{background:rgba(34,211,238,.12);color:var(--cyan-soft)}
+  table.mini.clean{background:#ffffff;color:var(--muted);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  table.mini.clean th{background:rgba(15,118,110,.12);color:var(--cyan-soft)}
   table.mini.clean td{border-top:1px solid var(--line-soft);font-family:var(--mono);font-size:11.5px}
   .flow-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
-  .flow-row .p-step{font-size:13.5px;color:var(--muted);border:1px solid var(--line-soft);border-radius:999px;padding:7px 15px;background:rgba(5,10,22,.5)}
+  .flow-row .p-step{font-size:13.5px;color:var(--muted);border:1px solid var(--line-soft);border-radius:999px;padding:7px 15px;background:#f3efe4}
   .flow-row .p-arrow{color:var(--cyan);font-size:13px}
   .resume-compare{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:6px;align-items:start}
   .full-doc{border-radius:12px;padding:20px 22px;overflow:hidden}
   .full-doc.before{background:#f4f6fa;color:#475569}
-  .full-doc.after{background:#fbfdff;color:#334155;border:1px solid rgba(103,232,249,.55);box-shadow:0 14px 36px rgba(0,0,0,.35)}
+  .full-doc.after{background:#fbfdff;color:#334155;border:1px solid rgba(15,118,110,.55);box-shadow:0 14px 36px rgba(90,75,50,.12)}
   .full-doc .fd-name{font-size:21px;font-weight:800;color:#0b1a33}
   .full-doc .fd-role{font-size:12.5px;color:#0284c7;font-weight:700;margin-top:3px}
-  .full-doc .fd-sec{margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.1em;color:#0b1a33;border-bottom:2px solid #22d3ee;padding-bottom:4px}
+  .full-doc .fd-sec{margin-top:16px;font-size:12px;font-weight:800;letter-spacing:.1em;color:#0b1a33;border-bottom:2px solid #2a8a7f;padding-bottom:4px}
   .full-doc.before .fd-sec{border-bottom-color:#cbd5e1}
   .full-doc p{margin:8px 0 0;font-size:13px;line-height:1.7}
   .full-doc ul{margin:8px 0 0;padding-left:17px;font-size:13px;line-height:1.75}
   .full-doc b{color:#0b1a33}
   .anno-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-  .anno{border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:16px;background:rgba(251,191,36,.04)}
+  .anno{border:1px solid rgba(194,105,14,.35);border-radius:14px;padding:16px;background:rgba(194,105,14,.04)}
   .anno .anno-no{font-family:var(--mono);color:var(--amber);font-weight:700;font-size:13px}
   .anno h3{margin:7px 0 5px;font-size:15px}
   .anno p{margin:0;font-size:13.5px;color:var(--muted)}
@@ -588,7 +558,7 @@
   .d-panel p{margin:0;font-size:14px;color:var(--muted)}
   .d-cta{
     margin-top:44px;border:1px solid var(--line);border-radius:22px;padding:28px;
-    background:radial-gradient(440px 220px at 90% 0%,rgba(34,211,238,.15),transparent 65%),linear-gradient(180deg,var(--panel2),var(--panel));
+    background:radial-gradient(440px 220px at 90% 0%,rgba(15,118,110,.07),transparent 65%),linear-gradient(180deg,var(--panel2),var(--panel));
   }
   .d-cta h2{font-size:clamp(20px,3.6vw,26px)}
   .d-cta p{margin:10px 0 0;color:var(--muted);font-size:14.5px;max-width:640px}
@@ -596,7 +566,7 @@
   .case-nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
   .case-nav a{
     flex:1;min-height:52px;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:14px;
-    border:1px solid var(--line-soft);color:var(--muted);text-decoration:none;font-size:14px;background:rgba(10,21,44,.55);
+    border:1px solid var(--line-soft);color:var(--muted);text-decoration:none;font-size:14px;background:#fffdf8;
   }
   .case-nav a:hover{border-color:var(--line);color:var(--cyan-soft)}
   .case-nav a.next{justify-content:space-between;text-align:right}
@@ -636,8 +606,7 @@
     .dir-grid{grid-template-columns:minmax(0,1fr)}
   }
   @media (max-width:860px){
-    .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  }
+    }
   @media (max-width:640px){
     section{scroll-margin-top:150px}
     .topbar-in{flex-wrap:wrap;gap:0 14px;padding-top:8px}
@@ -646,7 +615,7 @@
     .hero{padding:44px 0 44px}
     .rings{width:360px;height:360px;right:-150px;top:-70px;opacity:.6}
     .steps{grid-template-columns:minmax(0,1fr)}
-    .ctl-row{grid-template-columns:78px minmax(0,1fr) 76px;gap:8px}
+    .ctl-row{grid-template-columns:70px minmax(0,1fr) 88px;gap:8px}
     .lab-panel{scroll-margin-top:118px}
     .lab-panel{padding:18px 14px}
     .formula{margin-left:0}
@@ -656,9 +625,29 @@
     .cell-sub{font-size:11px}
     .foot-note{margin-left:0}
   }
+
+  /* ---------- price list (compact services) ---------- */
+  .price-list{margin-top:26px;background:#ffffff;border:1px solid var(--line-soft);border-radius:var(--radius);
+    box-shadow:0 6px 20px rgba(90,75,50,.06);overflow:hidden}
+  .price-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 20px;
+    padding:18px 22px;border-top:1px solid var(--line-soft)}
+  .price-row:first-child{border-top:none}
+  .price-row h3{margin:0;font-size:17px}
+  .price-row p{margin:3px 0 0;color:var(--muted);font-size:14px}
+  .price-row .amount{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--amber);white-space:nowrap}
+  .price-row .amount small{font-size:12.5px;color:var(--faint);font-family:var(--sans);font-weight:500}
+  .price-actions{display:flex;gap:8px;align-items:center}
+  .price-actions .svc-link{min-height:44px}
+  .price-actions .xianyu{font-size:13.5px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:10px 4px}
+  .price-actions .xianyu:hover{color:var(--cyan)}
+  .svc-note{margin:14px 2px 0;color:var(--muted);font-size:14px}
+  @media (max-width:640px){
+    .price-row{grid-template-columns:minmax(0,1fr) auto;padding:16px}
+    .price-actions{grid-column:1 / -1}
+    .price-actions .svc-link{flex:1;justify-content:center}
+  }
   @media (max-width:480px){
-    .svc-grid{grid-template-columns:minmax(0,1fr)}
-    .brand small{display:none}
+      .brand small{display:none}
     .nav a{padding:0 5px;font-size:13px}
   }
 </style>
@@ -669,17 +658,16 @@
   <div class="wrap topbar-in">
     <a class="brand" href="#top" aria-label="计算成像研究所">
       <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="17" stroke="#22d3ee" stroke-width="1.6" opacity=".55"/>
-        <circle cx="20" cy="20" r="11.5" stroke="#67e8f9" stroke-width="1.4" opacity=".8"/>
-        <circle cx="20" cy="20" r="5.5" fill="#fbbf24"/>
-        <path d="M20 3v7M20 30v7M3 20h7M30 20h7" stroke="#22d3ee" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="17" stroke="#0f766e" stroke-width="1.6" opacity=".5"/>
+        <circle cx="20" cy="20" r="11.5" stroke="#128277" stroke-width="1.4" opacity=".8"/>
+        <circle cx="20" cy="20" r="5.5" fill="#d97706"/>
+        <path d="M20 3v7M20 30v7M3 20h7M30 20h7" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
       <span>计算成像研究所<small>COMPUTATIONAL IMAGING LAB</small></span>
     </a>
     <nav class="nav" aria-label="站内导航">
       <a href="#lab">实验室</a>
       <a href="#episodes">科普栏目</a>
-      <a href="#research">研究方向</a>
       <a href="#services">接单服务</a>
       <a href="#cases">案例</a>
       <a href="#about">关于</a>
@@ -694,16 +682,16 @@
     <div class="hero-grid" aria-hidden="true"></div>
     <svg class="rings" viewBox="0 0 400 400" fill="none" aria-hidden="true">
       <g class="spin">
-        <circle cx="200" cy="200" r="188" stroke="rgba(103,232,249,.14)" stroke-width="1" stroke-dasharray="3 9"/>
-        <circle cx="200" cy="200" r="152" stroke="rgba(103,232,249,.2)" stroke-width="1"/>
-        <circle cx="200" cy="200" r="118" stroke="rgba(103,232,249,.26)" stroke-width="1" stroke-dasharray="42 14"/>
-        <circle cx="200" cy="200" r="84" stroke="rgba(103,232,249,.34)" stroke-width="1.2"/>
-        <circle cx="200" cy="200" r="52" stroke="rgba(251,191,36,.4)" stroke-width="1.2" stroke-dasharray="20 10"/>
-        <circle cx="200" cy="200" r="26" stroke="rgba(232,242,255,.5)" stroke-width="1.2"/>
-        <circle cx="200" cy="200" r="7" fill="#fbbf24"/>
-        <circle cx="352" cy="200" r="3.5" fill="#67e8f9"/>
-        <circle cx="200" cy="82" r="3" fill="#67e8f9"/>
-        <circle cx="116" cy="284" r="2.6" fill="#fbbf24"/>
+        <circle cx="200" cy="200" r="188" stroke="rgba(15,118,110,.14)" stroke-width="1" stroke-dasharray="3 9"/>
+        <circle cx="200" cy="200" r="152" stroke="rgba(15,118,110,.2)" stroke-width="1"/>
+        <circle cx="200" cy="200" r="118" stroke="rgba(15,118,110,.26)" stroke-width="1" stroke-dasharray="42 14"/>
+        <circle cx="200" cy="200" r="84" stroke="rgba(15,118,110,.34)" stroke-width="1.2"/>
+        <circle cx="200" cy="200" r="52" stroke="rgba(194,105,14,.4)" stroke-width="1.2" stroke-dasharray="20 10"/>
+        <circle cx="200" cy="200" r="26" stroke="rgba(143,211,199,.4)" stroke-width="1.2"/>
+        <circle cx="200" cy="200" r="7" fill="#d97706"/>
+        <circle cx="352" cy="200" r="3.5" fill="#128277"/>
+        <circle cx="200" cy="82" r="3" fill="#128277"/>
+        <circle cx="116" cy="284" r="2.6" fill="#d97706"/>
       </g>
     </svg>
     <div class="wrap hero-in">
@@ -838,9 +826,7 @@
       </div>
 
       <p class="lab-note">
-        这是结构光单像素成像的简化演示：真实 DMD 只能投 0/1 图案，通常用正、负图案差分得到等效的 ±1 测量；
-        这里直接用 ±1 的 Hadamard 图案做逆变换重建，不是压缩感知的优化求解。图案按条纹由疏到密的顺序投影，
-        所以采样率越低，丢掉的细节越多——先丢的正是边缘和笔画。
+简化演示：真实 DMD 用正、负图案差分得到等效 ±1 测量；这里直接用 ±1 Hadamard 图案做逆变换重建。图案由疏到密投影，采样率越低，先丢的正是边缘和笔画。
       </p>
 
       <div class="exp-head">
@@ -925,9 +911,7 @@
       </div>
 
       <p class="lab-note">
-        这是无透镜成像的简化演示：真实系统用扩散片或编码掩模产生 PSF，并提前标定它；
-        这里的 PSF 由程序生成的散斑图案模拟，传感器读数加了少量噪声，重建用频域维纳去卷积。
-        真实产品还会用迭代优化和学习方法把画质再往上推。
+简化演示：真实系统用扩散片或编码掩模产生 PSF 并提前标定；这里 PSF 由程序散斑模拟，读数加了少量噪声，重建用频域维纳去卷积。
       </p>
 
     </div>
@@ -939,7 +923,7 @@
       <div class="sec-head">
         <div class="sec-tag">60-SECOND SERIES</div>
         <h2>科普栏目</h2>
-        <p class="sec-desc">抖音上每期 60 秒，讲清一个成像黑科技：不用出镜，靠动画把数学过程演给你看。</p>
+        <p class="sec-desc">抖音每期 60 秒，不出镜，靠动画把数学过程演给你看。</p>
       </div>
 
       <div class="cards">
@@ -948,27 +932,27 @@
             <svg viewBox="0 0 480 104" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <radialGradient id="blur1" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#67e8f9" stop-opacity=".85"/>
-                  <stop offset="55%" stop-color="#22d3ee" stop-opacity=".28"/>
-                  <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#8fd3c7" stop-opacity=".85"/>
+                  <stop offset="55%" stop-color="#2a8a7f" stop-opacity=".28"/>
+                  <stop offset="100%" stop-color="#2a8a7f" stop-opacity="0"/>
                 </radialGradient>
               </defs>
               <circle cx="150" cy="52" r="46" fill="url(#blur1)"/>
               <circle cx="196" cy="34" r="30" fill="url(#blur1)" opacity=".7"/>
               <circle cx="112" cy="70" r="26" fill="url(#blur1)" opacity=".55"/>
-              <path d="M268 52h44M300 40l14 12-14 12" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <g stroke="rgba(103,232,249,.5)" fill="none">
+              <path d="M268 52h44M300 40l14 12-14 12" stroke="#e8a33d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <g stroke="rgba(143,211,199,.55)" fill="none">
                 <rect x="356" y="18" width="68" height="68" rx="6"/>
                 <path d="M373 18v68M390 18v68M407 18v68M356 35h68M356 52h68M356 69h68"/>
               </g>
-              <rect x="390" y="35" width="17" height="17" fill="#fbbf24" opacity=".9"/>
-              <rect x="373" y="52" width="17" height="17" fill="#67e8f9" opacity=".75"/>
+              <rect x="390" y="35" width="17" height="17" fill="#e8a33d" opacity=".95"/>
+              <rect x="373" y="52" width="17" height="17" fill="#5fb3a6" opacity=".9"/>
             </svg>
           </div>
           <div class="ep-meta"><span class="ep-no">EP.01</span><span class="tag">无透镜成像</span></div>
           <h3>没有镜头，也能拍照？</h3>
-          <p>拿掉镜头，传感器只收到一团模糊的光斑——但光斑里藏着整幅图的信息，靠算法就能把它算回来。</p>
-          <div class="ep-formula">y = h * x<small>一句话原理：模糊不是乱糊，是原图被 PSF 有规律地摊开，知道规律就能反解。</small></div>
+          <p>拿掉镜头只剩一团模糊光斑，靠算法把整幅图算回来。</p>
+          <div class="ep-formula">y = h * x<small>模糊不是乱糊，是被 PSF 有规律地摊开，知道规律就能反解。</small></div>
           <div class="ep-actions">
             <a class="btn btn-ghost" href="https://www.douyin.com/video/7724716335766211882" target="_blank" rel="noopener">去抖音看这一集 ↗</a>
             <a class="btn btn-ghost" href="#lab-lensless">配套演示：无透镜实验室 ↑</a>
@@ -979,28 +963,28 @@
           <div class="ep-visual" aria-hidden="true">
             <svg viewBox="0 0 480 104" preserveAspectRatio="xMidYMid slice">
               <g>
-                <rect x="52" y="14" width="76" height="76" rx="6" fill="none" stroke="rgba(103,232,249,.5)"/>
-                <path d="M52 33h76M52 52h76M52 71h76M71 14v76M90 14v76M109 14v76" stroke="rgba(103,232,249,.35)"/>
-                <rect x="52" y="14" width="19" height="19" fill="#67e8f9" opacity=".85"/>
-                <rect x="90" y="14" width="19" height="19" fill="#67e8f9" opacity=".85"/>
-                <rect x="71" y="33" width="19" height="19" fill="#67e8f9" opacity=".85"/>
-                <rect x="109" y="33" width="19" height="19" fill="#67e8f9" opacity=".85"/>
-                <rect x="52" y="52" width="19" height="19" fill="#67e8f9" opacity=".85"/>
-                <rect x="90" y="52" width="19" height="19" fill="#67e8f9" opacity=".85"/>
-                <rect x="71" y="71" width="19" height="19" fill="#67e8f9" opacity=".85"/>
-                <rect x="109" y="71" width="19" height="19" fill="#67e8f9" opacity=".85"/>
+                <rect x="52" y="14" width="76" height="76" rx="6" fill="none" stroke="rgba(143,211,199,.55)"/>
+                <path d="M52 33h76M52 52h76M52 71h76M71 14v76M90 14v76M109 14v76" stroke="rgba(143,211,199,.4)"/>
+                <rect x="52" y="14" width="19" height="19" fill="#5fb3a6" opacity=".9"/>
+                <rect x="90" y="14" width="19" height="19" fill="#5fb3a6" opacity=".9"/>
+                <rect x="71" y="33" width="19" height="19" fill="#5fb3a6" opacity=".9"/>
+                <rect x="109" y="33" width="19" height="19" fill="#5fb3a6" opacity=".9"/>
+                <rect x="52" y="52" width="19" height="19" fill="#5fb3a6" opacity=".9"/>
+                <rect x="90" y="52" width="19" height="19" fill="#5fb3a6" opacity=".9"/>
+                <rect x="71" y="71" width="19" height="19" fill="#5fb3a6" opacity=".9"/>
+                <rect x="109" y="71" width="19" height="19" fill="#5fb3a6" opacity=".9"/>
               </g>
-              <path d="M160 52h52M200 40l14 12-14 12" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="268" cy="52" r="13" fill="#fbbf24"/>
-              <circle cx="268" cy="52" r="24" fill="none" stroke="rgba(251,191,36,.45)" stroke-dasharray="4 6"/>
-              <path d="M316 52h44M348 40l14 12-14 12" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M160 52h52M200 40l14 12-14 12" stroke="#e8a33d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="268" cy="52" r="13" fill="#e8a33d"/>
+              <circle cx="268" cy="52" r="24" fill="none" stroke="rgba(194,105,14,.45)" stroke-dasharray="4 6"/>
+              <path d="M316 52h44M348 40l14 12-14 12" stroke="#e8a33d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               <text x="392" y="72" font-size="46" font-weight="700" fill="#e8f2ff" font-family="inherit">光</text>
             </svg>
           </div>
           <div class="ep-meta"><span class="ep-no">EP.02</span><span class="tag">单像素相机 + 压缩感知</span><span>已在抖音发布</span></div>
           <h3>1 个像素拍照片？</h3>
-          <p>一个探测器、成千上万次测量，靠数学拼出整张图。上面那个实验室，玩的就是这一集的原理。</p>
-          <div class="ep-formula">y = A x<small>一句话原理：每张图案只换回一个数，攒够足够多的数，就能把整张图反解出来。</small></div>
+          <p>一个探测器、成千上万次测量，靠数学拼出整张图。</p>
+          <div class="ep-formula">y = A x<small>每张图案只换回一个数，攒够了就能反解整张图。</small></div>
           <div class="ep-actions">
             <a class="btn btn-ghost" href="#lab-single">配套演示：单像素实验室 ↑</a>
           </div>
@@ -1011,21 +995,21 @@
             <svg viewBox="0 0 480 104" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <radialGradient id="phase1" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fbbf24" stop-opacity=".9"/>
-                  <stop offset="45%" stop-color="#fbbf24" stop-opacity=".25"/>
-                  <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+                  <stop offset="0%" stop-color="#e8a33d" stop-opacity=".9"/>
+                  <stop offset="45%" stop-color="#e8a33d" stop-opacity=".25"/>
+                  <stop offset="100%" stop-color="#e8a33d" stop-opacity="0"/>
                 </radialGradient>
               </defs>
-              <g fill="none" stroke="rgba(103,232,249,.55)">
+              <g fill="none" stroke="rgba(143,211,199,.55)">
                 <circle cx="150" cy="52" r="14"/>
                 <circle cx="150" cy="52" r="26" stroke-dasharray="5 6"/>
                 <circle cx="150" cy="52" r="38" stroke-dasharray="3 8"/>
                 <circle cx="150" cy="52" r="48" stroke-dasharray="2 10" opacity=".6"/>
               </g>
               <circle cx="150" cy="52" r="10" fill="url(#phase1)"/>
-              <path d="M232 52h44M264 40l14 12-14 12" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M232 52h44M264 40l14 12-14 12" stroke="#e8a33d" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
               <text x="316" y="74" font-size="52" font-weight="700" fill="#e8f2ff" font-family="inherit">?</text>
-              <g fill="#67e8f9" opacity=".8">
+              <g fill="#8fd3c7" opacity=".9">
                 <circle cx="392" cy="30" r="2.4"/><circle cx="414" cy="58" r="1.8"/>
                 <circle cx="398" cy="78" r="2.1"/><circle cx="432" cy="38" r="1.6"/>
               </g>
@@ -1033,40 +1017,11 @@
           </div>
           <div class="ep-meta"><span class="ep-no">EP.03</span><span class="tag">相位恢复</span><span>下一集预告</span></div>
           <h3>相位丢了，图像还能找回来吗？</h3>
-          <p>探测器只能测到光的强度，携带大量信息的相位却测不到。只靠强度、加上几条约束，居然能把相位「猜」回来。</p>
-          <div class="ep-formula">只测到 |·|²，相位 φ 丢了<small>一句话原理：在两个域之间来回投影，强度对上了，相位也就被逼出来了。</small></div>
+          <p>只能测到强度、测不到相位，靠约束把相位「猜」回来。</p>
+          <div class="ep-formula">只测到 |·|²，相位 φ 丢了<small>在两个域之间来回投影，相位被一步步逼出来。</small></div>
           <div class="ep-actions">
             <span class="soon">筹备中，敬请期待</span>
           </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= RESEARCH ================= -->
-  <section class="sec" id="research">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-tag">RESEARCH</div>
-        <h2>研究方向</h2>
-        <p class="sec-desc">一句话：硬件少测一点，算法多算一点。三个方向互相咬合，科普和接单都从这里长出来。</p>
-      </div>
-
-      <div class="dir-grid">
-        <article class="dir">
-          <div class="dir-tag">COMPUTATIONAL IMAGING</div>
-          <h3>计算成像</h3>
-          <p>无透镜、单像素、相位恢复——当传统镜头装不下、太贵，或者某些波段根本没有好镜头时，用编码测量 + 算法重建把图像找回来。</p>
-        </article>
-        <article class="dir">
-          <div class="dir-tag">SIGNAL &amp; IMAGE PROCESSING</div>
-          <h3>信号与图像处理</h3>
-          <p>去噪、去卷积、频域分析：从一堆噪声、模糊和不完整的测量里，把真正有用的信息捞出来，并说清捞不回来的部分为什么捞不回来。</p>
-        </article>
-        <article class="dir">
-          <div class="dir-tag">SIMULATION &amp; REPRODUCTION</div>
-          <h3>仿真与算法复现</h3>
-          <p>把论文里的公式变成能跑的代码，先在仿真里验证、调参、看失效模式，再谈上硬件。MATLAB 与 Python 双栈，上面两个实验室就是这么来的。</p>
         </article>
       </div>
     </div>
@@ -1081,85 +1036,34 @@
         <p class="sec-desc">都在闲鱼上架，先私信聊需求、确认报价再拍，平台担保。价格为起价，具体按需求复杂度定。</p>
       </div>
 
-      <div class="svc-grid">
-        <article class="svc">
-          <div class="icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg>
-          </div>
-          <h3>网站搭建</h3>
-          <p>个人主页、作品集、活动页，响应式适配手机，交付可直接部署的站点。</p>
-          <div class="fit">适合：想有个自己链接的人</div>
-          <div class="deliver"><b>交付：</b>可直接部署的站点文件 + 上线说明</div>
-          <div class="svc-foot">
-            <span class="price">¥299 <small>起</small></span>
-            <a class="svc-link" href="https://www.goofish.com/item?id=1111189990696" target="_blank" rel="noopener">闲鱼查看 ↗</a>
-          </div>
-        </article>
-
-        <article class="svc">
-          <div class="icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>
-          </div>
-          <h3>Python 脚本定制</h3>
-          <p>数据处理、批量文件、爬虫与自动化小工具，附使用说明，跑不通包调试。</p>
-          <div class="fit">适合：重复劳动想一键搞定的人</div>
-          <div class="deliver"><b>交付：</b>脚本源码 + 使用说明</div>
-          <div class="svc-foot">
-            <span class="price">¥99 <small>起</small></span>
-            <a class="svc-link" href="https://www.goofish.com/item?id=1112331621486" target="_blank" rel="noopener">闲鱼查看 ↗</a>
-          </div>
-        </article>
-
-        <article class="svc">
-          <div class="icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7.5 13.5v-3M12 13.5V8M16.5 13.5v-5"/></svg>
-          </div>
-          <h3>PPT 美化 / 路演</h3>
-          <p>版式重排、图表重绘、路演逻辑梳理，交付 PPT + PDF 两个版本。</p>
-          <div class="fit">适合：比赛路演、答辩汇报</div>
-          <div class="deliver"><b>交付：</b>PPT 源文件 + PDF 版</div>
-          <div class="svc-foot">
-            <span class="price">¥199 <small>起</small></span>
-            <a class="svc-link" href="https://www.goofish.com/item?id=1113460436159" target="_blank" rel="noopener">闲鱼查看 ↗</a>
-          </div>
-        </article>
-
-        <article class="svc">
-          <div class="icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 20c4-9 6-13 9-13s5 4 9 13"/><path d="M3 20h18M12 3v4"/></svg>
-          </div>
-          <h3>MATLAB 仿真辅导</h3>
-          <p>信号处理、成像仿真代码讲解与调试，陪你把图跑出来、把原理讲明白。</p>
-          <div class="fit">适合：毕设、课程设计卡在仿真的人</div>
-          <div class="deliver"><b>交付：</b>可运行的代码 + 原理讲解</div>
-          <div class="svc-foot">
-            <span class="price">¥199 <small>起</small></span>
-            <a class="svc-link" href="https://www.goofish.com/item?id=1110217263624" target="_blank" rel="noopener">闲鱼查看 ↗</a>
-          </div>
-        </article>
-
-        <article class="svc">
-          <div class="icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg>
-          </div>
-          <h3>简历优化</h3>
-          <p>结构重排、经历提炼、针对岗位改关键词，交付可编辑源文件。</p>
-          <div class="fit">适合：投递前想把简历磨一遍的人</div>
-          <div class="deliver"><b>交付：</b>可编辑的简历源文件</div>
-          <div class="svc-foot">
-            <span class="price">¥49 <small>起</small></span>
-            <a class="svc-link" href="https://www.goofish.com/item?id=1112332589125" target="_blank" rel="noopener">闲鱼查看 ↗</a>
-          </div>
-        </article>
-
-        <article class="svc" style="justify-content:center;background:radial-gradient(300px 200px at 80% 0%,rgba(34,211,238,.14),transparent 65%),linear-gradient(180deg,var(--panel2),var(--panel))">
-          <h3 style="margin-top:0">没找到对口的？</h3>
-          <p>成像算法复现、代码讲解、数据可视化这类活儿也可以聊——先在闲鱼私信说说你的需求，能做就报价，做不了直说。</p>
-          <div class="svc-foot">
-            <span class="price" style="font-size:15px;font-family:var(--sans);color:var(--muted)">先聊需求，再定价</span>
-          </div>
-        </article>
+      <div class="price-list">
+        <div class="price-row">
+          <div><h3>网站搭建</h3><p>个人主页 / 作品集 / 工具演示站，手机适配，可直接部署。</p></div>
+          <span class="amount">¥299 <small>起</small></span>
+          <div class="price-actions"><a class="svc-link" href="#/case/web">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1111189990696" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div>
+        </div>
+        <div class="price-row">
+          <div><h3>Python 脚本定制</h3><p>数据处理、批量文件、爬虫与自动化小工具，跑不通包调试。</p></div>
+          <span class="amount">¥99 <small>起</small></span>
+          <div class="price-actions"><a class="svc-link" href="#/case/python">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1112331621486" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div>
+        </div>
+        <div class="price-row">
+          <div><h3>PPT 美化 / 路演</h3><p>版式重排、图表重绘、路演逻辑梳理，交付 PPT + PDF。</p></div>
+          <span class="amount">¥199 <small>起</small></span>
+          <div class="price-actions"><a class="svc-link" href="#/case/ppt">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1113460436159" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div>
+        </div>
+        <div class="price-row">
+          <div><h3>MATLAB 仿真辅导</h3><p>信号处理、成像仿真代码讲解与调试，陪你把图跑出来。</p></div>
+          <span class="amount">¥199 <small>起</small></span>
+          <div class="price-actions"><a class="svc-link" href="#/case/matlab">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1110217263624" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div>
+        </div>
+        <div class="price-row">
+          <div><h3>简历优化</h3><p>结构重排、经历提炼、成果量化，交付可编辑源文件。</p></div>
+          <span class="amount">¥49 <small>起</small></span>
+          <div class="price-actions"><a class="svc-link" href="#/case/resume">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1112332589125" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div>
+        </div>
       </div>
+      <p class="svc-note">没找到对口的？成像算法复现、代码讲解、数据可视化也可以在闲鱼私信聊，能做就报价，做不了直说。</p>
 
       <div class="process" aria-label="接单流程">
         <span class="p-title">接单流程</span>
@@ -1175,7 +1079,7 @@
         <div class="sec-head">
           <div class="sec-tag">SHOWCASE</div>
           <h2>案例展示</h2>
-          <p class="sec-desc">以下均为我自制的演示样例，用来展示交付长什么样；真实客户案例经客户同意后陆续补充。看中哪项，点「复制需求模板」填好发到闲鱼私信，交易走闲鱼担保。</p>
+          <p class="sec-desc">均为我自制的演示样例，展示交付长什么样；真实客户案例经同意后陆续补充。点进详情看做法与成果，交易走闲鱼担保。</p>
         </div>
 
         <div class="case-grid">
@@ -1198,19 +1102,9 @@
                 </div>
               </div>
             </div>
-            <ul class="case-deliver">
-              <li>个人主页 / 作品集 / 工具演示站，含互动演示</li>
-              <li>移动端适配，手机打开不挤不变形</li>
-              <li>HTTPS + 自定义域名绑定，交付可直接部署的站点</li>
-            </ul>
             <div class="case-foot">
               <span class="case-price">¥299 <small>起</small></span>
               <a class="btn-detail" href="#/case/web">查看案例详情 →</a>
-              <div class="case-btns">
-                <a class="btn btn-primary" href="https://www.goofish.com/item?id=1111189990696" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
-                <button class="btn btn-copy" type="button" data-copy>复制需求模板</button>
-              </div>
-              <textarea class="tpl-box" readonly aria-label="网站搭建需求模板">我想做网站：类型（个人主页/作品集/工具站）｜参考样式：｜需要哪些页面/功能：｜截止时间：</textarea>
             </div>
           </article>
 
@@ -1246,19 +1140,9 @@
                 </div>
               </div>
             </div>
-            <ul class="case-deliver">
-              <li>PPT 源文件（可编辑，图表可改数据）</li>
-              <li>PDF 版，比赛现场打开不跑版</li>
-              <li>讲稿提纲，照着讲不卡壳</li>
-            </ul>
             <div class="case-foot">
               <span class="case-price">¥199 <small>起</small></span>
               <a class="btn-detail" href="#/case/ppt">查看案例详情 →</a>
-              <div class="case-btns">
-                <a class="btn btn-primary" href="https://www.goofish.com/item?id=1113460436159" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
-                <button class="btn btn-copy" type="button" data-copy>复制需求模板</button>
-              </div>
-              <textarea class="tpl-box" readonly aria-label="PPT 需求模板">我想做PPT：用途（比赛路演/答辩/汇报）｜页数：｜已有材料（文案/数据/旧稿）：｜截止时间：</textarea>
             </div>
           </article>
 
@@ -1284,19 +1168,9 @@
                 </div>
               </div>
             </div>
-            <ul class="case-deliver">
-              <li>仿真代码 + 逐段注释，能自己改参数</li>
-              <li>结果图，可直接放进论文 / 报告</li>
-              <li>原理讲解，陪你把图跑出来、讲明白</li>
-            </ul>
             <div class="case-foot">
               <span class="case-price">¥199 <small>起</small></span>
               <a class="btn-detail" href="#/case/matlab">查看案例详情 →</a>
-              <div class="case-btns">
-                <a class="btn btn-primary" href="https://www.goofish.com/item?id=1110217263624" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
-                <button class="btn btn-copy" type="button" data-copy>复制需求模板</button>
-              </div>
-              <textarea class="tpl-box" readonly aria-label="MATLAB 仿真需求模板">我想做仿真：方向/题目：｜已有代码或论文：｜要交付什么（代码/图/讲解）：｜截止时间：</textarea>
             </div>
           </article>
 
@@ -1319,19 +1193,9 @@
                 </div>
               </div>
             </div>
-            <ul class="case-deliver">
-              <li>批量处理 / 爬虫 / 办公自动化脚本源码</li>
-              <li>使用说明，照着敲命令就能跑</li>
-              <li>跑不通包调试，不交付半成品</li>
-            </ul>
             <div class="case-foot">
               <span class="case-price">¥99 <small>起</small></span>
               <a class="btn-detail" href="#/case/python">查看案例详情 →</a>
-              <div class="case-btns">
-                <a class="btn btn-primary" href="https://www.goofish.com/item?id=1112331621486" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
-                <button class="btn btn-copy" type="button" data-copy>复制需求模板</button>
-              </div>
-              <textarea class="tpl-box" readonly aria-label="Python 脚本需求模板">我想做脚本：要处理什么数据：｜输入格式：｜期望输出：｜截止时间：</textarea>
             </div>
           </article>
 
@@ -1379,19 +1243,9 @@
                 </div>
               </div>
             </div>
-            <ul class="case-deliver">
-              <li>结构重排 + 经历提炼，重点一眼可见</li>
-              <li>成果量化表达，针对岗位改关键词</li>
-              <li>可编辑的简历源文件，自己能继续改</li>
-            </ul>
             <div class="case-foot">
               <span class="case-price">¥49 <small>起</small></span>
               <a class="btn-detail" href="#/case/resume">查看案例详情 →</a>
-              <div class="case-btns">
-                <a class="btn btn-primary" href="https://www.goofish.com/item?id=1112332589125" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
-                <button class="btn btn-copy" type="button" data-copy>复制需求模板</button>
-              </div>
-              <textarea class="tpl-box" readonly aria-label="简历优化需求模板">我想优化简历：目标岗位：｜现有简历情况：｜截止时间：</textarea>
             </div>
           </article>
 
@@ -1416,32 +1270,44 @@
     </div>
   </section>
 
-  <!-- ================= ABOUT ================= -->
+  <!-- ================= ABOUT / RESEARCH ================= -->
   <section class="sec" id="about">
     <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-tag">ABOUT</div>
+      <div class="sec-head" id="research" style="scroll-margin-top:76px">
+        <div class="sec-tag">ABOUT &amp; RESEARCH</div>
         <h2>关于研究所</h2>
+        <p class="sec-desc">
+          我是<strong>通信工程在读</strong>，方向是<strong>计算成像</strong>。科普栏目不出镜，AI 配音 + 真动画；
+          一句话概括研究：<strong>硬件少测一点，算法多算一点</strong>。
+        </p>
       </div>
 
-      <div class="about-panel">
-        <p>
-          我是<strong>通信工程在读</strong>，方向是<strong>计算成像</strong>。抖音上的科普栏目不出镜：
-          <strong>AI 配音 + 真动画</strong>，每期 60 秒把一个成像原理的数学过程演出来，而不是念稿子配图片。
-        </p>
-        <p>
-          这个网站本身也是作品之一：上面两个互动演示都不是录像——滑杆每动一下，
-          浏览器都在现场做 Hadamard 逆变换和维纳去卷积。想验证？把采样率拖到 1%，再一点点拖回来。
-        </p>
-        <ul class="toolbox" aria-label="工具箱">
-          <li>Python</li>
-          <li>MATLAB</li>
-          <li>信号处理</li>
-          <li>图像重建</li>
-          <li>前端可视化</li>
-          <li>PPT 设计</li>
-        </ul>
+      <div class="dir-grid">
+        <article class="dir">
+          <div class="dir-tag">COMPUTATIONAL IMAGING</div>
+          <h3>计算成像</h3>
+          <p>无透镜、单像素、相位恢复：镜头装不下或太贵时，用编码测量 + 算法重建把图像找回来。</p>
+        </article>
+        <article class="dir">
+          <div class="dir-tag">SIGNAL &amp; IMAGE PROCESSING</div>
+          <h3>信号与图像处理</h3>
+          <p>去噪、去卷积、频域分析：从噪声、模糊和不完整的测量里捞出有用信息。</p>
+        </article>
+        <article class="dir">
+          <div class="dir-tag">SIMULATION &amp; REPRODUCTION</div>
+          <h3>仿真与算法复现</h3>
+          <p>把论文公式变成能跑的代码，先仿真验证再谈硬件。MATLAB 与 Python 双栈。</p>
+        </article>
       </div>
+
+      <ul class="toolbox" aria-label="工具箱">
+        <li>Python</li>
+        <li>MATLAB</li>
+        <li>信号处理</li>
+        <li>图像重建</li>
+        <li>前端可视化</li>
+        <li>PPT 设计</li>
+      </ul>
     </div>
   </section>
 
@@ -1460,7 +1326,6 @@
         <p class="d-value">一个链接装下科普栏目、互动实验室和接单店面——观众和客户打开就能玩、能看案例、能下单。</p>
         <div class="d-hero-foot">
           <span class="d-price">¥299 <small>起</small></span>
-          <a class="btn btn-primary" href="https://www.goofish.com/item?id=1111189990696" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
         </div>
       </div>
 
@@ -1473,7 +1338,7 @@
         <h2>我的做法</h2>
         <div class="d-steps">
           <div class="step"><span class="no">1</span><h3>定位与信息架构</h3><p>先定清楚三类访客（观众、客户、同行）各自要找什么，再排页面顺序：先玩演示，再看服务，最后看案例。</p></div>
-          <div class="step"><span class="no">2</span><h3>视觉设计</h3><p>深蓝实验室风：衍射环、点阵网格、青色 + 琥珀双色，和科普视频的画面语言保持一致，一眼认得出。</p></div>
+          <div class="step"><span class="no">2</span><h3>视觉设计</h3><p>暖纸白 + 深青的护眼配色，衍射环、点阵网格点缀，和科普视频的画面语言一致，久看不累。</p></div>
           <div class="step"><span class="no">3</span><h3>互动演示开发</h3><p>单像素与无透镜两个演示不是录像：浏览器现场做 Hadamard 逆变换和维纳去卷积，拖滑杆实时算。</p></div>
           <div class="step"><span class="no">4</span><h3>域名 HTTPS 上线</h3><p>绑定自定义域名、开启 HTTPS、配好分享卡片图和 SEO 标签，发到微信 / 闲鱼都有像样的预览。</p></div>
         </div>
@@ -1526,7 +1391,7 @@
 
       <div class="d-sec">
         <h2>报价说明</h2>
-        <p><strong>¥299 起</strong>。最终报价看：页面数量、要不要互动功能（演示 / 计算器 / 表单）、文案图片是否齐全、要不要绑域名。需求越具体，报价越准，确认后再拍。</p>
+        <p>最终报价看：页面数量、要不要互动功能（演示 / 计算器 / 表单）、文案图片是否齐全、要不要绑域名。需求越具体，报价越准，确认后再拍。</p>
       </div>
 
       <div class="d-cta">
@@ -1557,7 +1422,6 @@
         <p class="d-value">14 页路演稿，从「材料堆满每页」改到「一页只讲一个观点」——评委不用读字，听你讲就行。</p>
         <div class="d-hero-foot">
           <span class="d-price">¥199 <small>起</small></span>
-          <a class="btn btn-primary" href="https://www.goofish.com/item?id=1113460436159" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
         </div>
       </div>
 
@@ -1658,7 +1522,7 @@
 
       <div class="d-sec">
         <h2>报价说明</h2>
-        <p><strong>¥199 起</strong>。最终报价看：页数、图表数量、是纯美化还是要梳理逻辑、截止时间。把现有稿子发我看一眼，报价最准。</p>
+        <p>最终报价看：页数、图表数量、是纯美化还是要梳理逻辑、截止时间。把现有稿子发我看一眼，报价最准。</p>
       </div>
 
       <div class="d-cta">
@@ -1689,7 +1553,6 @@
         <p class="d-value">从公式 y = Ax 到重建出图，完整跑通一遍结构光单像素成像——代码能改参数、图能进论文、原理能讲清。</p>
         <div class="d-hero-foot">
           <span class="d-price">¥199 <small>起</small></span>
-          <a class="btn btn-primary" href="https://www.goofish.com/item?id=1110217263624" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
         </div>
       </div>
 
@@ -1767,7 +1630,7 @@
 
       <div class="d-sec">
         <h2>报价说明</h2>
-        <p><strong>¥199 起</strong>。最终报价看：是调试已有代码还是从零复现、算法复杂度、要不要对比实验和讲解。把题目或论文发我，先判断能不能做。</p>
+        <p>最终报价看：是调试已有代码还是从零复现、算法复杂度、要不要对比实验和讲解。把题目或论文发我，先判断能不能做。</p>
       </div>
 
       <div class="d-cta">
@@ -1798,7 +1661,6 @@
         <p class="d-value">每周手动整理几千行乱格式数据，改成一条命令跑完——日期、金额、空行、重复，全部自动对齐。</p>
         <div class="d-hero-foot">
           <span class="d-price">¥99 <small>起</small></span>
-          <a class="btn btn-primary" href="https://www.goofish.com/item?id=1112331621486" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
         </div>
       </div>
 
@@ -1879,7 +1741,7 @@
 
       <div class="d-sec">
         <h2>报价说明</h2>
-        <p><strong>¥99 起</strong>。最终报价看：数据格式复杂度、清洗规则条数、要不要带汇总报表或定时运行。发一份脱敏样例数据，报价最准。</p>
+        <p>最终报价看：数据格式复杂度、清洗规则条数、要不要带汇总报表或定时运行。发一份脱敏样例数据，报价最准。</p>
       </div>
 
       <div class="d-cta">
@@ -1910,7 +1772,6 @@
         <p class="d-value">经历不少，却写成流水账——改完之后，HR 扫一眼就抓到岗位关键词和量化成果。</p>
         <div class="d-hero-foot">
           <span class="d-price">¥49 <small>起</small></span>
-          <a class="btn btn-primary" href="https://www.goofish.com/item?id=1112332589125" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
         </div>
       </div>
 
@@ -1986,7 +1847,7 @@
 
       <div class="d-sec">
         <h2>报价说明</h2>
-        <p><strong>¥49 起</strong>。最终报价看：是只改版式还是连经历一起重写、要不要针对多个岗位出多个版本。把现有简历和目标岗位发我看。</p>
+        <p>最终报价看：是只改版式还是连经历一起重写、要不要针对多个岗位出多个版本。把现有简历和目标岗位发我看。</p>
       </div>
 
       <div class="d-cta">
@@ -2015,7 +1876,6 @@
     <span class="domain">cczzqqyy999.me</span>
     <span>计算成像研究所</span>
     <span>每期 60 秒，讲清一个成像黑科技</span>
-    <span class="foot-note">演示均为浏览器现场计算</span>
   </div>
 </footer>
 
@@ -2141,7 +2001,7 @@
 
   paint(cvTarget, function(i){
     var t = clamp01(target[i]);
-    return [10 + 215*t, 18 + 228*t, 34 + 221*t];
+    return [44 + 199*t, 59 + 187*t, 71 + 173*t];
   });
 
   function captionFor(pct){
@@ -2158,25 +2018,25 @@
     var u = order[idx][0], v = order[idx][1];
     paint(cvPattern, function(i){
       var s = sign[u][i % N] * sign[v][(i / N) | 0];
-      return s > 0 ? [34, 211, 238] : [9, 20, 42];
+      return s > 0 ? [95, 179, 166] : [44, 59, 71];
     });
     paint(cvRecon, function(i){
       var t = clamp01(recon[i]);
-      return [8 + 247*t, 12 + 232*t, 24 + 196*t];
+      return [44 + 211*t, 59 + 193*t, 71 + 153*t];
     });
 
     /* measurement strip */
     var g = strip.getContext("2d");
     var W = strip.width, H = strip.height, mid = H / 2;
     g.clearRect(0, 0, W, H);
-    g.strokeStyle = "rgba(147,167,196,.35)";
+    g.strokeStyle = "rgba(201,212,221,.4)";
     g.lineWidth = 1;
     g.beginPath(); g.moveTo(0, mid); g.lineTo(W, mid); g.stroke();
     for (var i = 0; i < curK; i++){
       var val = readings[i];
       var mag = Math.min(1, Math.abs(val) / (maxReading || 1));
       var hgt = Math.max(2, Math.sqrt(mag) * (mid - 4));
-      g.fillStyle = val >= 0 ? "rgba(34,211,238,.85)" : "rgba(251,191,36,.9)";
+      g.fillStyle = val >= 0 ? "rgba(95,179,166,.9)" : "rgba(232,163,61,.95)";
       if (val >= 0) g.fillRect(i, mid - hgt, 1, hgt);
       else g.fillRect(i, mid, 1, hgt);
     }
@@ -2422,7 +2282,7 @@
   }
   paint(cvT, function(i){
     var t = clamp01(target[i]);
-    return [10 + 215*t, 18 + 228*t, 34 + 221*t];
+    return [44 + 199*t, 59 + 187*t, 71 + 173*t];
   });
 
   function lambdaOf(t){ return Math.pow(10, -0.5 - 4.5 * t / 100); }
@@ -2441,11 +2301,11 @@
 
     paint(cvS, function(i){
       var v = clamp01(sensor[i] / 0.75);
-      return [6 + 60*v, 12 + 190*v, 26 + 212*v];
+      return [44 + 51*v, 59 + 150*v, 71 + 168*v];
     });
     paint(cvR, function(i){
       var v = clamp01(recon[i]);
-      return [8 + 247*v, 12 + 232*v, 24 + 196*v];
+      return [44 + 211*v, 59 + 193*v, 71 + 153*v];
     });
     /* PSF thumbnail: fftshift so the center is in the middle */
     var pmax = 0;
@@ -2454,7 +2314,7 @@
       /* zoom into the central 36x36 so the spread is visible */
       var x = Math.round(((i % N) - N/2) * 36 / N), y = Math.round((((i / N) | 0) - N/2) * 36 / N);
       var v = Math.pow(clamp01(psf[((y + N) % N)*N + ((x + N) % N)] / (pmax || 1)), 0.35);
-      return [6 + 40*v, 12 + 199*v, 26 + 212*v];
+      return [44 + 51*v, 59 + 159*v, 71 + 168*v];
     });
 
     var mse = 0;
@@ -2610,7 +2470,7 @@
     var img = g.createImageData(N, N), d = img.data;
     for (var j = 0; j < TOTAL; j++){
       var t = recon[j] < 0 ? 0 : recon[j] > 1 ? 1 : recon[j];
-      d[j*4] = 8 + 247*t; d[j*4+1] = 12 + 232*t; d[j*4+2] = 24 + 196*t; d[j*4+3] = 255;
+      d[j*4] = 44 + 211*t; d[j*4+1] = 59 + 193*t; d[j*4+2] = 71 + 153*t; d[j*4+3] = 255;
     }
     g.putImageData(img, 0, 0);
   }
