@@ -712,22 +712,24 @@
   /* ---------- price list (compact services) ---------- */
   .price-list{margin-top:26px;background:#ffffff;border:1px solid var(--line-soft);border-radius:var(--radius);
     box-shadow:0 6px 20px rgba(90,75,50,.06);overflow:hidden}
-  .price-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px 20px;
+  /* 右侧三列固定宽度：价格 96 / 看案例 88 / 闲鱼咨询 84，每行严格对齐 */
+  .price-row{display:grid;grid-template-columns:minmax(0,1fr) 96px 184px;align-items:center;gap:8px 16px;
     padding:18px 22px;border-top:1px solid var(--line-soft)}
   .price-row:first-child{border-top:none}
   .price-row h3{margin:0;font-size:17px}
   .price-row p{margin:3px 0 0;color:var(--muted);font-size:14px}
-  .price-row .amount{font-family:var(--mono);font-size:20px;font-weight:700;color:var(--amber);white-space:nowrap}
+  .price-row .amount{width:96px;text-align:right;font-family:var(--mono);font-size:20px;font-weight:700;color:var(--amber);white-space:nowrap}
   .price-row .amount small{font-size:12.5px;color:var(--faint);font-family:var(--sans);font-weight:500}
-  .price-actions{display:flex;gap:8px;align-items:center}
-  .price-actions .svc-link{min-height:44px}
-  .price-actions .xianyu{font-size:13.5px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:10px 4px}
+  .price-actions{display:grid;grid-template-columns:88px 84px;gap:12px;align-items:center;width:184px}
+  .price-actions .svc-link{width:88px;min-height:44px;padding:0;justify-content:center}
+  .price-actions .xianyu{width:84px;font-size:13.5px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:10px 0}
   .price-actions .xianyu:hover{color:var(--cyan)}
   .svc-note{margin:14px 2px 0;color:var(--muted);font-size:14px}
   @media (max-width:640px){
-    .price-row{grid-template-columns:minmax(0,1fr) auto;padding:16px}
-    .price-actions{grid-column:1 / -1}
-    .price-actions .svc-link{flex:1;justify-content:center}
+    /* 窄屏统一两行：标题+价格一行，按钮+闲鱼链接右对齐一行，各行一致不挤压 */
+    .price-row{grid-template-columns:minmax(0,1fr) 84px;padding:16px}
+    .price-row .amount{width:84px}
+    .price-actions{grid-column:1 / -1;justify-self:end}
   }
   @media (max-width:480px){
       .brand small{display:none}
@@ -789,9 +791,8 @@
     .entry-visual{height:96px}
     .mini-case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .home-sec{padding:30px 0 4px}
-    .home-price .price-row{padding:12px 14px;grid-template-columns:minmax(0,1fr) auto auto}
+    .home-price .price-row{padding:12px 14px}
     .home-price .price-row p{display:none}
-    .home-price .price-actions{grid-column:auto}
   }
 </style>
 <script>document.documentElement.className+=" routing";setTimeout(function(){document.documentElement.classList.remove("routing")},1600);</script>
@@ -904,13 +905,13 @@
       <div class="wrap">
         <div class="home-head"><h2>接单服务</h2><a class="more-link" href="#/services">流程与常见问题 →</a></div>
         <div class="price-list home-price">
-          <div class="price-row"><div><h3>网站搭建</h3><p>个人主页 / 作品集 / 工具演示站，手机适配。</p></div><span class="amount">¥299 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/web">看案例</a></div></div>
-          <div class="price-row"><div><h3>Python 脚本定制</h3><p>数据处理、批量文件、自动化小工具。</p></div><span class="amount">¥99 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/python">看案例</a></div></div>
-          <div class="price-row"><div><h3>PPT 美化 / 路演</h3><p>版式重排、图表重绘、路演逻辑梳理。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/ppt">看案例</a></div></div>
-          <div class="price-row"><div><h3>MATLAB 仿真辅导</h3><p>图像 / 计算成像仿真：重建、去卷积与算法复现讲解。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/matlab">看案例</a></div></div>
+          <div class="price-row"><div><h3>网站搭建</h3><p>个人主页 / 作品集 / 工具演示站，手机适配。</p></div><span class="amount">¥299 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/web">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1111189990696" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div></div>
+          <div class="price-row"><div><h3>Python 脚本定制</h3><p>数据处理、批量文件、自动化小工具。</p></div><span class="amount">¥99 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/python">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1112331621486" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div></div>
+          <div class="price-row"><div><h3>PPT 美化 / 路演</h3><p>版式重排、图表重绘、路演逻辑梳理。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/ppt">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1113460436159" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div></div>
+          <div class="price-row"><div><h3>MATLAB 仿真辅导</h3><p>图像 / 计算成像仿真：重建、去卷积与算法复现讲解。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/matlab">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1110217263624" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div></div>
           <div class="price-row"><div><h3>STM32 / 单片机仿真辅导</h3><p>Proteus 仿真、传感器采集、串口与显示调试讲解。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/stm32">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1111365038643" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div></div>
           <div class="price-row"><div><h3>通信系统仿真</h3><p>调制解调、星座图、误码率曲线、OFDM 基础仿真讲解。</p></div><span class="amount">¥199 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/comm">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1112506549247" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div></div>
-          <div class="price-row"><div><h3>简历优化</h3><p>结构重排、经历提炼、成果量化。</p></div><span class="amount">¥49 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/resume">看案例</a></div></div>
+          <div class="price-row"><div><h3>简历优化</h3><p>结构重排、经历提炼、成果量化。</p></div><span class="amount">¥49 <small>起</small></span><div class="price-actions"><a class="svc-link" href="#/case/resume">看案例</a><a class="xianyu" href="https://www.goofish.com/item?id=1112332589125" target="_blank" rel="noopener">闲鱼咨询 ↗</a></div></div>
         </div>
         <p class="svc-note">先私信聊需求、确认报价再拍，闲鱼平台担保。价格为起价，具体按需求复杂度定。</p>
       </div>
