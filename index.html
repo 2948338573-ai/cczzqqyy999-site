@@ -344,6 +344,130 @@
     border-radius:999px;padding:6px 15px;background:rgba(34,211,238,.06);font-family:var(--mono);
   }
 
+  /* ---------- cases ---------- */
+  .cases{margin-top:60px;scroll-margin-top:76px}
+  .case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+  .case-card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;scroll-margin-top:76px;min-width:0;
+  }
+  .case-card:target{border-color:rgba(251,191,36,.65);box-shadow:0 0 0 1px rgba(251,191,36,.3),0 18px 44px rgba(0,0,0,.4)}
+  .case-tag{
+    align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.14em;color:#2a1a02;
+    background:linear-gradient(135deg,#f59e0b,#fbbf24);border-radius:999px;padding:4px 12px;
+  }
+  .case-card h3{margin:12px 0 6px;font-size:19px;line-height:1.35}
+  .case-scene{margin:0;color:var(--muted);font-size:14px}
+  .case-visual{
+    margin-top:16px;border:1px solid var(--line-soft);border-radius:14px;background:#04070f;
+    min-height:198px;padding:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .case-deliver{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
+  .case-deliver li{padding-left:22px;position:relative}
+  .case-deliver li::before{content:"✓";position:absolute;left:2px;color:var(--cyan-soft);font-weight:700}
+  .case-foot{margin-top:auto;padding-top:18px}
+  .case-price{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--amber)}
+  .case-price small{font-size:12.5px;color:var(--faint);font-family:var(--sans);font-weight:500}
+  .case-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .case-btns .btn{min-height:46px;padding:0 18px;font-size:14.5px;flex:1 1 140px}
+  .btn-copy{background:rgba(13,26,54,.6);color:var(--text);border-color:var(--line)}
+  .btn-copy:hover{border-color:rgba(103,232,249,.45);color:var(--cyan-soft)}
+  .btn-copy.copied{background:rgba(34,211,238,.16);color:var(--cyan-soft);border-color:rgba(103,232,249,.55)}
+  .tpl-box{
+    display:none;width:100%;margin-top:12px;min-height:64px;resize:vertical;
+    background:rgba(5,10,22,.7);color:var(--text);border:1px dashed rgba(103,232,249,.45);
+    border-radius:12px;padding:10px 12px;font-family:inherit;font-size:13.5px;line-height:1.6;
+  }
+  .tpl-box.show{display:block}
+
+  /* mini mockups (pure CSS) */
+  .mock-browser{width:100%;max-width:420px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#081226}
+  .mock-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:rgba(13,26,54,.9);border-bottom:1px solid var(--line-soft)}
+  .mock-bar i{width:9px;height:9px;border-radius:50%;background:rgba(147,167,196,.45);flex:none}
+  .mock-bar i:first-child{background:#f87171}.mock-bar i:nth-child(2){background:#fbbf24}.mock-bar i:nth-child(3){background:#34d399}
+  .mock-url{margin-left:6px;flex:1;min-width:0;font-family:var(--mono);font-size:11px;color:var(--faint);
+    background:rgba(5,10,22,.65);border-radius:999px;padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mock-hero{position:relative;padding:20px 18px 18px;overflow:hidden;
+    background:radial-gradient(220px 150px at 88% 20%,rgba(34,211,238,.22),transparent 65%),linear-gradient(180deg,#0a1730,#050a16)}
+  .mock-rings{position:absolute;right:-34px;top:-34px;width:150px;height:150px;border-radius:50%;
+    border:1px solid rgba(103,232,249,.4);box-shadow:0 0 0 18px rgba(34,211,238,.05),0 0 0 38px rgba(34,211,238,.04),inset 0 0 0 16px rgba(34,211,238,.06)}
+  .mock-rings::after{content:"";position:absolute;inset:58px;border-radius:50%;background:var(--amber)}
+  .mock-eyebrow{display:inline-block;font-size:10px;color:var(--cyan-soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+  .mock-title{margin-top:10px;font-size:21px;font-weight:800;line-height:1.3;position:relative}
+  .mock-title span{color:var(--cyan-soft)}
+  .mock-line{height:6px;border-radius:3px;background:rgba(157,177,207,.35);margin-top:12px;width:62%}
+  .mock-line.short{width:44%;margin-top:7px}
+  .mock-cta{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;color:#03222e;
+    background:linear-gradient(135deg,#0ea5c9,#22d3ee);border-radius:999px;padding:6px 14px}
+  .mock-chips{display:flex;gap:6px;margin-top:12px}
+  .mock-chips i{height:14px;width:52px;border:1px solid var(--line-soft);border-radius:999px}
+
+  .ba{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:6px;align-items:center;width:100%}
+  .ba-arrow{text-align:center;color:var(--amber);font-size:17px;font-weight:700}
+  .ba-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--faint);text-align:center;margin-bottom:7px}
+  .ba-label.after{color:var(--cyan-soft)}
+  .mini-slide{aspect-ratio:16/10.5;border-radius:8px;padding:10px 11px;overflow:hidden}
+  .slide-before{background:#f4f6fa;color:#475569}
+  .slide-before .sb-title{font-size:10px;font-weight:700;color:#1e293b;border-bottom:1px solid #cbd5e1;padding-bottom:4px}
+  .dense i{display:block;height:3.5px;border-radius:2px;background:#94a3b8;margin-top:4.5px}
+  .slide-after{background:linear-gradient(150deg,#0d1a36,#050a16);border:1px solid var(--line)}
+  .slide-after .sa-title{font-size:13.5px;font-weight:800;line-height:1.35}
+  .slide-after .sa-title span{color:var(--cyan-soft)}
+  .sa-chart{display:flex;align-items:flex-end;gap:7px;height:32px;margin-top:7px;border-bottom:1px solid rgba(147,167,196,.35);padding:0 2px}
+  .sa-chart i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#67e8f9,#0ea5c9)}
+  .sa-chart i.hot{background:linear-gradient(180deg,#fcd34d,#f59e0b)}
+  .sa-note{margin-top:7px;font-size:10px;color:var(--amber);font-weight:600}
+
+  .psf-mock{display:flex;align-items:center;gap:14px;width:100%;justify-content:center}
+  .psf-rings{position:relative;width:118px;height:118px;flex:none;border-radius:50%;
+    background:repeating-radial-gradient(circle,rgba(103,232,249,.5) 0 1.5px,transparent 1.5px 11px);
+    -webkit-mask-image:radial-gradient(circle,#000 0 58%,transparent 72%);mask-image:radial-gradient(circle,#000 0 58%,transparent 72%)}
+  .psf-rings::after{content:"";position:absolute;inset:51px;border-radius:50%;background:var(--amber);box-shadow:0 0 22px rgba(251,191,36,.8)}
+  .recon-box{flex:none;width:118px;height:118px;border:1px solid rgba(251,191,36,.45);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;font-size:62px;font-weight:800;color:#fef3c7;
+    background:
+      repeating-linear-gradient(0deg,rgba(103,232,249,.14) 0 1px,transparent 1px 12px),
+      repeating-linear-gradient(90deg,rgba(103,232,249,.14) 0 1px,transparent 1px 12px),#081226}
+  .psf-cap{font-size:11px;color:var(--faint);text-align:center;margin-top:8px;font-family:var(--mono)}
+  .try-lab{display:inline-flex;align-items:center;min-height:42px;margin-top:12px;padding:0 16px;border-radius:999px;
+    border:1px dashed rgba(251,191,36,.55);color:var(--amber);text-decoration:none;font-size:13.5px;font-weight:600}
+  .try-lab:hover{background:rgba(251,191,36,.08)}
+
+  .mock-term{width:100%;max-width:440px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#04070f}
+  .term-body{padding:13px 15px;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:var(--muted);overflow:hidden}
+  .term-body .cmd{color:var(--cyan-soft)}
+  .term-body .messy{color:#8fa3c0;white-space:nowrap}
+  .term-body .step-line{color:var(--amber)}
+  .term-body .out{color:#dbeafe;white-space:pre}
+  .term-badge{margin-top:9px;display:inline-block;font-family:var(--sans);font-size:11.5px;font-weight:700;color:#2a1a02;
+    background:linear-gradient(135deg,#f59e0b,#fbbf24);border-radius:999px;padding:3px 11px}
+
+  .mini-doc{aspect-ratio:3/3.7;border-radius:8px;padding:11px 12px;overflow:hidden}
+  .doc-before{background:#f4f6fa;color:#475569}
+  .doc-name{font-size:12px;font-weight:800;color:#1e293b}
+  .doc-before .dense i{background:#a8b6c8}
+  .doc-after{background:#fbfdff;color:#334155;border:1px solid rgba(103,232,249,.5)}
+  .doc-after .doc-name{color:#0b1a33}
+  .doc-role{font-size:10px;color:#0284c7;font-weight:700;margin-top:2px}
+  .doc-cols{display:grid;grid-template-columns:1fr 1.5fr;gap:9px;margin-top:9px}
+  .doc-cols .dense i{background:#b6c6da}
+  .doc-sec{font-size:9.5px;font-weight:800;color:#0b1a33;letter-spacing:.08em;margin-bottom:2px}
+  .quant{margin-top:7px}
+  .quant span{display:block;font-size:9.5px;color:#475569}
+  .quant i{display:block;height:6px;border-radius:3px;margin-top:2px;background:linear-gradient(90deg,#22d3ee,#0ea5c9)}
+  .quant i.hot{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+
+  @media (max-width:860px){.case-grid{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:640px){
+    .cases{scroll-margin-top:150px}
+    .case-card{scroll-margin-top:150px;padding:18px 16px}
+    .case-visual{min-height:0;padding:13px 11px}
+    .psf-rings,.recon-box{width:96px;height:96px}
+    .psf-rings::after{inset:41px}
+    .recon-box{font-size:50px}
+    .term-body{font-size:10.5px;padding:11px 12px}
+  }
+
   footer{
     margin-top:64px;border-top:1px solid var(--line-soft);padding:28px 0 40px;
     color:var(--faint);font-size:13.5px;
@@ -360,10 +484,10 @@
     .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:640px){
-    section{scroll-margin-top:118px}
+    section{scroll-margin-top:150px}
     .topbar-in{flex-wrap:wrap;gap:0 14px;padding-top:8px}
-    .nav{order:2;width:100%;margin-left:0;justify-content:space-between;overflow-x:visible}
-    .nav a{padding:0 8px;font-size:14px}
+    .nav{order:2;width:100%;margin-left:0;justify-content:space-between;overflow-x:visible;flex-wrap:wrap}
+    .nav a{padding:0 6px;font-size:13.5px}
     .hero{padding:44px 0 44px}
     .rings{width:360px;height:360px;right:-150px;top:-70px;opacity:.6}
     .steps{grid-template-columns:minmax(0,1fr)}
@@ -380,7 +504,7 @@
   @media (max-width:480px){
     .svc-grid{grid-template-columns:minmax(0,1fr)}
     .brand small{display:none}
-    .nav a{padding:0 9px;font-size:13.5px}
+    .nav a{padding:0 5px;font-size:13px}
   }
 </style>
 </head>
@@ -402,6 +526,7 @@
       <a href="#episodes">科普栏目</a>
       <a href="#research">研究方向</a>
       <a href="#services">接单服务</a>
+      <a href="#cases">案例</a>
       <a href="#about">关于</a>
     </nav>
   </div>
@@ -888,6 +1013,229 @@
         <span class="p-step">交初稿</span><span class="p-arrow">→</span>
         <span class="p-step">修改</span><span class="p-arrow">→</span>
         <span class="p-step">交付</span>
+      </div>
+
+      <!-- ================= CASES ================= -->
+      <div class="cases" id="cases">
+        <div class="sec-head">
+          <div class="sec-tag">SHOWCASE</div>
+          <h2>案例展示</h2>
+          <p class="sec-desc">以下均为我自制的演示样例，用来展示交付长什么样；真实客户案例经客户同意后陆续补充。看中哪项，点「复制需求模板」填好发到闲鱼私信，交易走闲鱼担保。</p>
+        </div>
+
+        <div class="case-grid">
+
+          <article class="case-card" id="case-web">
+            <span class="case-tag">演示样例</span>
+            <h3>网站搭建：本站就是样例</h3>
+            <p class="case-scene">你正在看的「计算成像研究所」就是我自己搭的：个人主页 + 作品集 + 可交互的工具演示，一个链接全装下。</p>
+            <div class="case-visual" aria-hidden="true">
+              <div class="mock-browser">
+                <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">cczzqqyy999.me</span></div>
+                <div class="mock-hero">
+                  <div class="mock-rings"></div>
+                  <span class="mock-eyebrow">通信工程在读 · 计算成像方向</span>
+                  <div class="mock-title">没有镜头，<br />也能<span>拍照</span>。</div>
+                  <div class="mock-line"></div>
+                  <div class="mock-line short"></div>
+                  <span class="mock-cta">进入实验室 ↓</span>
+                  <div class="mock-chips"><i></i><i></i><i></i></div>
+                </div>
+              </div>
+            </div>
+            <ul class="case-deliver">
+              <li>个人主页 / 作品集 / 工具演示站，含互动演示</li>
+              <li>移动端适配，手机打开不挤不变形</li>
+              <li>HTTPS + 自定义域名绑定，交付可直接部署的站点</li>
+            </ul>
+            <div class="case-foot">
+              <span class="case-price">¥299 <small>起</small></span>
+              <div class="case-btns">
+                <a class="btn btn-primary" href="https://www.goofish.com/item?id=1111189990696" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
+                <button class="btn btn-copy" type="button" data-copy>复制需求模板</button>
+              </div>
+              <textarea class="tpl-box" readonly aria-label="网站搭建需求模板">我想做网站：类型（个人主页/作品集/工具站）｜参考样式：｜需要哪些页面/功能：｜截止时间：</textarea>
+            </div>
+          </article>
+
+          <article class="case-card" id="case-ppt">
+            <span class="case-tag">演示样例</span>
+            <h3>PPT 美化 / 路演：改前改后</h3>
+            <p class="case-scene">虚构比赛路演样例：把密密麻麻的文字稿，重排成一页只讲一个观点、图表自己会说话的路演稿。</p>
+            <div class="case-visual" aria-hidden="true">
+              <div class="ba">
+                <div>
+                  <div class="ba-label">改前</div>
+                  <div class="mini-slide slide-before">
+                    <div class="sb-title">项目背景与市场分析综述</div>
+                    <div class="dense">
+                      <i style="width:96%"></i><i style="width:88%"></i><i style="width:93%"></i>
+                      <i style="width:79%"></i><i style="width:95%"></i><i style="width:86%"></i>
+                      <i style="width:91%"></i><i style="width:74%"></i><i style="width:89%"></i>
+                      <i style="width:83%"></i><i style="width:94%"></i><i style="width:68%"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="ba-arrow">→</div>
+                <div>
+                  <div class="ba-label after">改后</div>
+                  <div class="mini-slide slide-after">
+                    <div class="sa-title">市场在涨，<br /><span>缺口在我们这儿</span></div>
+                    <div class="sa-chart">
+                      <i style="height:34%"></i><i style="height:48%"></i><i style="height:62%"></i>
+                      <i style="height:80%"></i><i class="hot" style="height:100%"></i>
+                    </div>
+                    <div class="sa-note">一页一个观点 · 结论先行</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ul class="case-deliver">
+              <li>PPT 源文件（可编辑，图表可改数据）</li>
+              <li>PDF 版，比赛现场打开不跑版</li>
+              <li>讲稿提纲，照着讲不卡壳</li>
+            </ul>
+            <div class="case-foot">
+              <span class="case-price">¥199 <small>起</small></span>
+              <div class="case-btns">
+                <a class="btn btn-primary" href="https://www.goofish.com/item?id=1113460436159" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
+                <button class="btn btn-copy" type="button" data-copy>复制需求模板</button>
+              </div>
+              <textarea class="tpl-box" readonly aria-label="PPT 需求模板">我想做PPT：用途（比赛路演/答辩/汇报）｜页数：｜已有材料（文案/数据/旧稿）：｜截止时间：</textarea>
+            </div>
+          </article>
+
+          <article class="case-card" id="case-matlab">
+            <span class="case-tag">演示样例</span>
+            <h3>MATLAB 仿真：成像算法复现</h3>
+            <p class="case-scene">单像素 / 无透镜成像仿真：从 PSF 建模到重建出图，上面实验室里两个演示就是这类活儿的成品。</p>
+            <div class="case-visual">
+              <div>
+                <div class="psf-mock" aria-hidden="true">
+                  <div>
+                    <div class="psf-rings"></div>
+                    <div class="psf-cap">PSF 衍射环</div>
+                  </div>
+                  <div class="ba-arrow">→</div>
+                  <div>
+                    <div class="recon-box">光</div>
+                    <div class="psf-cap">算法重建结果</div>
+                  </div>
+                </div>
+                <div style="text-align:center">
+                  <a class="try-lab" href="#lab">亲手试：上方实验室演示 ↑</a>
+                </div>
+              </div>
+            </div>
+            <ul class="case-deliver">
+              <li>仿真代码 + 逐段注释，能自己改参数</li>
+              <li>结果图，可直接放进论文 / 报告</li>
+              <li>原理讲解，陪你把图跑出来、讲明白</li>
+            </ul>
+            <div class="case-foot">
+              <span class="case-price">¥199 <small>起</small></span>
+              <div class="case-btns">
+                <a class="btn btn-primary" href="https://www.goofish.com/item?id=1110217263624" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
+                <button class="btn btn-copy" type="button" data-copy>复制需求模板</button>
+              </div>
+              <textarea class="tpl-box" readonly aria-label="MATLAB 仿真需求模板">我想做仿真：方向/题目：｜已有代码或论文：｜要交付什么（代码/图/讲解）：｜截止时间：</textarea>
+            </div>
+          </article>
+
+          <article class="case-card" id="case-python">
+            <span class="case-tag">演示样例</span>
+            <h3>Python 脚本：数据清洗自动化</h3>
+            <p class="case-scene">样例数据演示：一堆日期、金额格式全乱的 CSV，一条命令清洗去重，输出整齐表格。</p>
+            <div class="case-visual" aria-hidden="true">
+              <div class="mock-term">
+                <div class="mock-bar"><i></i><i></i><i></i><span class="mock-url">clean.py — 样例数据</span></div>
+                <div class="term-body">
+                  <div><span class="cmd">$ python clean.py orders.csv</span></div>
+                  <div class="messy">输入：2026/12/30 , 订单A , ￥1,299</div>
+                  <div class="messy">　　　30-12-2026,,订单B,899元</div>
+                  <div class="step-line">↓ 统一日期与金额 · 去空行去重</div>
+                  <div class="out">日期        订单    金额
+2026-12-30  订单A   1299.00
+2026-12-30  订单B    899.00</div>
+                  <span class="term-badge">样例示意 · 约 3 秒处理 10,000 行</span>
+                </div>
+              </div>
+            </div>
+            <ul class="case-deliver">
+              <li>批量处理 / 爬虫 / 办公自动化脚本源码</li>
+              <li>使用说明，照着敲命令就能跑</li>
+              <li>跑不通包调试，不交付半成品</li>
+            </ul>
+            <div class="case-foot">
+              <span class="case-price">¥99 <small>起</small></span>
+              <div class="case-btns">
+                <a class="btn btn-primary" href="https://www.goofish.com/item?id=1112331621486" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
+                <button class="btn btn-copy" type="button" data-copy>复制需求模板</button>
+              </div>
+              <textarea class="tpl-box" readonly aria-label="Python 脚本需求模板">我想做脚本：要处理什么数据：｜输入格式：｜期望输出：｜截止时间：</textarea>
+            </div>
+          </article>
+
+          <article class="case-card" id="case-resume">
+            <span class="case-tag">演示样例</span>
+            <h3>简历优化：段落堆砌 → 量化成果</h3>
+            <p class="case-scene">虚构人物「示例同学」的改前改后：经历从流水账段落，改成分栏排版 + 成果量化，HR 扫一眼就抓到重点。</p>
+            <div class="case-visual" aria-hidden="true">
+              <div class="ba">
+                <div>
+                  <div class="ba-label">改前</div>
+                  <div class="mini-doc doc-before">
+                    <div class="doc-name">示例同学</div>
+                    <div class="dense">
+                      <i style="width:94%"></i><i style="width:88%"></i><i style="width:96%"></i>
+                      <i style="width:82%"></i><i style="width:93%"></i><i style="width:87%"></i>
+                      <i style="width:95%"></i><i style="width:79%"></i><i style="width:90%"></i>
+                      <i style="width:85%"></i><i style="width:92%"></i><i style="width:76%"></i>
+                      <i style="width:89%"></i><i style="width:84%"></i><i style="width:70%"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="ba-arrow">→</div>
+                <div>
+                  <div class="ba-label after">改后</div>
+                  <div class="mini-doc doc-after">
+                    <div class="doc-name">示例同学</div>
+                    <div class="doc-role">目标岗位 · 信号处理工程师</div>
+                    <div class="doc-cols">
+                      <div>
+                        <div class="doc-sec">技能</div>
+                        <div class="dense">
+                          <i style="width:90%"></i><i style="width:75%"></i>
+                          <i style="width:85%"></i><i style="width:65%"></i>
+                        </div>
+                      </div>
+                      <div>
+                        <div class="doc-sec">项目成果（示例）</div>
+                        <div class="quant"><span>处理效率提升 30%</span><i style="width:78%"></i></div>
+                        <div class="quant"><span>重建质量 PSNR +4 dB</span><i class="hot" style="width:62%"></i></div>
+                        <div class="quant"><span>脚本节省人工 5 小时/周</span><i style="width:88%"></i></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ul class="case-deliver">
+              <li>结构重排 + 经历提炼，重点一眼可见</li>
+              <li>成果量化表达，针对岗位改关键词</li>
+              <li>可编辑的简历源文件，自己能继续改</li>
+            </ul>
+            <div class="case-foot">
+              <span class="case-price">¥49 <small>起</small></span>
+              <div class="case-btns">
+                <a class="btn btn-primary" href="https://www.goofish.com/item?id=1112332589125" target="_blank" rel="noopener">去闲鱼咨询 ↗</a>
+                <button class="btn btn-copy" type="button" data-copy>复制需求模板</button>
+              </div>
+              <textarea class="tpl-box" readonly aria-label="简历优化需求模板">我想优化简历：目标岗位：｜现有简历情况：｜截止时间：</textarea>
+            </div>
+          </article>
+
+        </div>
       </div>
 
       <div class="faq">
@@ -1404,6 +1752,48 @@
   blurSlider.addEventListener("input", render);
   regSlider.addEventListener("input", render);
   render();
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var btns = document.querySelectorAll("[data-copy]");
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener("click", function(){
+      var btn = this;
+      var card = btn.closest(".case-card");
+      var box = card ? card.querySelector(".tpl-box") : null;
+      if (!box) return;
+      var text = box.value;
+      var original = "复制需求模板";
+      function done(){
+        btn.textContent = "已复制，去闲鱼粘贴";
+        btn.classList.add("copied");
+        setTimeout(function(){
+          btn.textContent = original;
+          btn.classList.remove("copied");
+        }, 2200);
+      }
+      function fallback(){
+        box.classList.add("show");
+        box.focus();
+        box.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        if (ok){ done(); }
+        else {
+          btn.textContent = "已选中，长按复制";
+          setTimeout(function(){ btn.textContent = original; }, 2600);
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
 })();
 </script>
 </body>
